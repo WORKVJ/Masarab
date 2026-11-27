@@ -379,7 +379,7 @@ function MovingCard4() {
       {/* Number in Middle */}
       <div>
         <span className="text-2xl font-normal text-slate-800 font-mono tracking-tight block leading-none">
-          08
+          {String(CATEGORIES.length).padStart(2, '0')}
         </span>
         <span className="text-xs text-slate-500 font-mono font-normal block mt-1">
           Product Disciplines

@@ -16,7 +16,6 @@ const GROUP_LABEL: Record<RangeGroup, string> = {
   piping: 'Pipes & Fittings',
   drainage: 'Drainage',
   valves: 'Valves',
-  civil: 'Civil Products',
   accessories: 'Accessories',
   chemicals: 'Industrial Chemicals',
   ventilation: 'Ventilation Fans',
@@ -40,7 +39,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
     title: fitTitle(`${p.name} Supplier in Saudi Arabia`, `${p.name} in Saudi Arabia`, p.name),
     description: p.items?.length
       ? fitDescription(`${p.name}: ${p.items.join(', ')} — industrial chemicals from Masar Arabia, supplied across Saudi Arabia. Request a quote.`)
-      : `${p.name} from the Masar Arabia product range — pipes, fittings, valves and civil products supplied across Saudi Arabia. Request a quote.`,
+      : `${p.name} from the Masar Arabia product range — pipes, fittings and valves supplied across Saudi Arabia. Request a quote.`,
     path: rangeHref(p.id),
     image: p.image ? { url: p.image, alt: `${p.name} — Masar Arabia` } : undefined,
   });
@@ -66,7 +65,7 @@ export default async function RangeProductPage({ params }: { params: Promise<Par
         intro={
           p.items?.length
             ? `${p.items.join(', ')}. Supplied by Masar Arabia across Saudi Arabia — contact us for grades, packing and pricing.`
-            : `${p.name} — part of the Masar Arabia product range of pipes, fittings, valves and civil products. Contact us for sizes, specifications and pricing.`
+            : `${p.name} — part of the Masar Arabia product range of pipes, fittings and valves. Contact us for sizes, specifications and pricing.`
         }
         crumbs={[
           { label: 'Product Range', href: '/product-range' },

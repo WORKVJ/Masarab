@@ -65,12 +65,12 @@ export function pageMetadata({
   };
 }
 
-/** Search titles + descriptions for the 8 category pages (keyword-first, within Google's display limits). */
+/** Search titles + descriptions for the category pages (keyword-first, within Google's display limits). */
 export const CATEGORY_SEO: Record<string, { title: string; description: string }> = {
   cooling: {
     title: 'FRP Cooling Towers & Fans | Industrial Ventilation',
     description:
-      'Cooling towers, chillers and portable ventilation / exhaust fans, including SODECA axial fans, for industrial and commercial plants in Saudi Arabia.',
+      'Cooling towers, chillers and portable ventilation / exhaust fans for industrial and commercial plants in Saudi Arabia.',
   },
   water: {
     title: 'Water Treatment Systems in Saudi Arabia',
@@ -96,11 +96,6 @@ export const CATEGORY_SEO: Record<string, { title: string; description: string }
     title: 'Expansion Joints, Valves & Actuators',
     description:
       'Metallic, rubber and PTFE expansion joints, valves and actuators — precision-engineered mechanical components for industrial plants in Saudi Arabia.',
-  },
-  'pipe-fittings': {
-    title: 'Pipe Fittings, Plates & Alloys Supplier in KSA',
-    description:
-      'Plates and sheets, special fittings, nuts and bolts — durable pipe fittings and alloys for industrial piping systems across Saudi Arabia.',
   },
   safety: {
     title: 'Safety Equipment Suppliers in Saudi Arabia',

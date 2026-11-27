@@ -9,7 +9,7 @@ import ClientsSection from '@/components/sections/ClientsSection';
 import CtaBand from '@/components/sections/CtaBand';
 
 const DESCRIPTION =
-  'Leading industrial supplier in Saudi Arabia: cooling towers, water treatment, chemicals, electrical, instrumentation, mechanical, pipe fittings & safety gear.';
+  'Leading industrial supplier in Saudi Arabia: cooling towers, water treatment, chemicals, electrical, instrumentation, mechanical products & safety gear.';
 
 export const metadata: Metadata = pageMetadata({ title: 'Leading Industrial Supplier in Saudi Arabia | Masar Arabia', absoluteTitle: true, description: DESCRIPTION, path: '/' });
 
@@ -21,10 +21,10 @@ export default function HomePage() {
       {/* Client request: the client logos come straight after the hero */}
       <ClientsSection />
 
-      {/* The 8 divisions; each card opens its own division page (/products/<slug>) */}
+      {/* The divisions; each card opens its own division page (/products/<slug>) */}
       <CategoryCards eyebrow="Our Divisions" label="Divisions" />
 
-      {/* …then the products: the showroom board's 16 lines + chemical categories + new fan lines */}
+      {/* …then the products: the Product Range board (showroom lines + chemical categories + new fan line) */}
       <ProductRangeSection />
 
       {/* About + the industries served, in one section */}

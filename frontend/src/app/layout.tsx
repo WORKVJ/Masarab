@@ -18,7 +18,7 @@ export const viewport: Viewport = {
 };
 
 const SITE_DESCRIPTION =
-  "Leading industrial supplier in Saudi Arabia: cooling towers, water treatment, chemicals, electrical, instrumentation, mechanical, pipe fittings & safety gear.";
+  "Leading industrial supplier in Saudi Arabia: cooling towers, water treatment, chemicals, electrical, instrumentation, mechanical products & safety gear.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -39,7 +39,6 @@ export const metadata: Metadata = {
     "chemical suppliers Saudi Arabia",
     "safety equipment suppliers Saudi Arabia",
     "instrumentation supplier Jeddah",
-    "pipe fittings and alloys Jeddah",
   ],
   authors: [{ name: "Masar Arabia First Trading Company" }],
   openGraph: {

@@ -35,7 +35,7 @@ const RING_TEXT = 'TRUSTED INDUSTRIAL PARTNER • JEDDAH • KSA • ';
 /** circumference of the r=47 ring path — the text is stretched to exactly this length so it never overlaps */
 const RING_LENGTH = 2 * Math.PI * 47;
 
-/** "08 Product Disciplines" tile: counts up, then gently rolls through the real category names. */
+/** "Product Disciplines" count tile: counts up, then gently rolls through the real category names. */
 function RangeTile() {
   const ref = useRef<HTMLAnchorElement>(null);
   const inView = useInView(ref, 0.3);

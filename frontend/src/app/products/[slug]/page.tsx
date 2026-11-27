@@ -15,7 +15,7 @@ import CtaBand from '@/components/sections/CtaBand';
 
 type Params = { slug: string };
 
-/** Pre-render all 8 category pages at build time. */
+/** Pre-render every category page at build time. */
 export function generateStaticParams(): Params[] {
   return CATEGORIES.map((c) => ({ slug: c.slug }));
 }

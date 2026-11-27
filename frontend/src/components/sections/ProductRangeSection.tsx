@@ -1,23 +1,22 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowRight, ArrowUpRight, CircleDot, Cylinder, Package, PaintBucket, PhoneCall, type LucideIcon } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Package, PhoneCall } from 'lucide-react';
 import { PRODUCT_RANGE, CONTACT_INTRO } from '@/lib/masarContent';
 import { getSiteContact } from '@/lib/siteSettings';
 import { quoteHref, rangeHref } from '@/lib/routes';
 
 /**
- * Product Range — the client's showroom display board (16 lines) plus the chemical categories and the new fan lines,
+ * Product Range — lines from the client's showroom display board plus the chemical categories and the new fan line,
  * laid out like the board: a centred title and one catalogue board (round photo + name per cell) split by hairlines.
  * Each cell opens that product's page (/product-range/<id>, or the product page it points to).
  * Server-rendered and static: hover effects are plain CSS transitions and nothing loops,
  * so the section costs nothing while scrolling.
  */
-/** Lines the client's photos don't show yet: an icon in the circle instead of a wrong picture. */
-const NO_PHOTO_ICONS: Record<string, LucideIcon> = { adhesives: PaintBucket, 'test-plugs': CircleDot, abs: Cylinder };
 
 /** `excludeId`: leave one product out (on that product's own page). */
 export default async function ProductRangeSection({ excludeId }: { excludeId?: string } = {}) {
   const CONTACT = await getSiteContact();
+  const shown = PRODUCT_RANGE.map((p, i) => ({ p, i })).filter(({ p }) => p.id !== excludeId);
   return (
     <section
       id="product-range"
@@ -58,7 +57,7 @@ export default async function ProductRangeSection({ excludeId }: { excludeId?: s
           className="mt-12 sm:mt-16 rounded-[28px] overflow-hidden bg-white border border-slate-200/80 shadow-[0_40px_80px_-50px_rgba(13,124,174,0.45)]"
         >
           <ul className="grid grid-cols-2 lg:grid-cols-4 gap-px bg-slate-200/70">
-            {PRODUCT_RANGE.map((p, i) => ({ p, i })).filter(({ p }) => p.id !== excludeId).map(({ p, i }) => (
+            {shown.map(({ p, i }) => (
               <li key={p.id} className="bg-white">
                 <Link
                   href={p.href ?? rangeHref(p.id)}
@@ -77,7 +76,7 @@ export default async function ProductRangeSection({ excludeId }: { excludeId?: s
                         className="object-cover transition-[scale] duration-500 ease-out group-hover:scale-110"
                       />
                     ) : (
-                      <NoPhotoIcon id={p.id} />
+                      <NoPhotoIcon />
                     )}
                   </span>
 
@@ -92,6 +91,13 @@ export default async function ProductRangeSection({ excludeId }: { excludeId?: s
                   </span>
                 </Link>
               </li>
+            ))}
+            {/* blank white cells to finish the last row (2 columns on small screens, 4 on large) */}
+            {Array.from({ length: (2 - (shown.length % 2)) % 2 }, (_, k) => (
+              <li key={`pad2-${k}`} aria-hidden="true" className="bg-white lg:hidden" />
+            ))}
+            {Array.from({ length: (4 - (shown.length % 4)) % 4 }, (_, k) => (
+              <li key={`pad4-${k}`} aria-hidden="true" className="hidden lg:block bg-white" />
             ))}
           </ul>
         </div>
@@ -127,8 +133,9 @@ export default async function ProductRangeSection({ excludeId }: { excludeId?: s
   );
 }
 
-function NoPhotoIcon({ id }: { id: string }) {
-  const Icon = NO_PHOTO_ICONS[id] ?? Package;
+/** A line without a photo yet: an icon in the circle instead of a wrong picture. */
+function NoPhotoIcon() {
+  const Icon = Package;
   return (
     <span className="absolute inset-0 grid place-items-center text-[#0d7cae]">
       <Icon className="h-8 w-8" strokeWidth={1.5} />

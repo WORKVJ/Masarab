@@ -31,8 +31,8 @@ export interface ProductDetail {
   intro: DetailBlock[];
   /** tabbed sections (benefits, how it works, uses …) */
   sections?: DetailSection[];
-  /** sub-types shown as a photo grid (expansion joints, plates, fans …) */
-  range?: { name: string; image: string; description?: string }[];
+  /** sub-types shown as a photo grid (expansion joints, valves …) */
+  range?: { name: string; image: string }[];
 }
 
 /** Portable ducted fan details: shown on Safety → Portable Ventilation Exhaust Fan Ducted and Cooling → Portable Ventilation / Exhaust Fans. */
@@ -102,55 +102,8 @@ export const PRODUCT_DETAILS: ProductDetail[] = [
     "category": "cooling",
     "product": "Portable Ventilation / Exhaust Fans",
     "intro": [
-      { "type": "p", "text": "Masar Arabia supplies portable ventilation and exhaust fans for fresh-air supply, spot cooling and the extraction of hot, stale or fume-laden air, from portable ducted fans for confined spaces to SODECA wall-mounted, tubular and large-diameter axial fans for plants, workshops, ovens and marine use." },
-      { "type": "list", "items": ["Portable ducted fans, 8–20 inch, with flexible duct", "SODECA wall-mounted and tubular axial fans", "High-temperature and marine-duty versions", "High-efficiency EC (IE5) motor options"] }
-    ],
-    "range": [
-      {
-        "name": "SODECA HEP",
-        "image": "/images/masar/products/cooling-and-frp/sodeca/hep.webp",
-        "description": "Wall-mounted axial fans with a fibreglass-reinforced polyamide impeller and IP65 motor, for air from -25 °C to +60 °C."
-      },
-      {
-        "name": "SODECA HC/EC",
-        "image": "/images/masar/products/cooling-and-frp/sodeca/hc-ec.webp",
-        "description": "Wall-mounted axial fans with a high-efficiency EC (IE5) motor, speed control by 0–10 V or 4–20 mA, and Modbus on three-phase models."
-      },
-      {
-        "name": "SODECA HBA",
-        "image": "/images/masar/products/cooling-and-frp/sodeca/hba.webp",
-        "description": "Bifurcated tubular axial fans with the motor outside the airflow, for air up to 150 °C continuous and 200 °C occasional."
-      },
-      {
-        "name": "SODECA HPX/SEC",
-        "image": "/images/masar/products/cooling-and-frp/sodeca/hpx-sec.webp",
-        "description": "Heavy-duty tubular fans for ovens, dryers and other hot, humid processes, handling air from -25 °C to +120 °C."
-      },
-      {
-        "name": "SODECA HGT",
-        "image": "/images/masar/products/cooling-and-frp/sodeca/hgt.webp",
-        "description": "Large-diameter tubular axial fans with direct-drive motors and 6- or 9-blade cast aluminium impellers at adjustable angles."
-      },
-      {
-        "name": "SODECA HGT/CL",
-        "image": "/images/masar/products/cooling-and-frp/sodeca/hgt-cl.webp",
-        "description": "Long-casing version of the HGT large-diameter tubular fan, with an inspection hatch and adjustable 6- or 9-blade impellers."
-      },
-      {
-        "name": "SODECA CJHGT",
-        "image": "/images/masar/products/cooling-and-frp/sodeca/cjhgt.webp",
-        "description": "Large-diameter tubular axial fans in an acoustically insulated galvanised box, with 6-, 9- or 12-blade impellers."
-      },
-      {
-        "name": "SODECA HGTX",
-        "image": "/images/masar/products/cooling-and-frp/sodeca/hgtx.webp",
-        "description": "Large-diameter tubular axial fans with the motor outside the airflow, for air from -25 °C to +120 °C."
-      },
-      {
-        "name": "SODECA HCT/MAR",
-        "image": "/images/masar/products/cooling-and-frp/sodeca/hct-mar.webp",
-        "description": "Hot-dip galvanised tubular duct extractor fans with marine-service motors, built for ships and offshore installations."
-      }
+      { "type": "p", "text": "Masar Arabia supplies portable ventilation and exhaust fans for fresh-air supply, spot cooling and the extraction of hot, stale or fume-laden air in plants, workshops, tanks and other confined spaces." },
+      { "type": "list", "items": ["Portable ducted fans, 8–20 inch, with flexible duct", "Air supply and exhaust where ceiling fans cannot be used", "Steel housing protecting the motor", "110 / 220 / 240 V, 50 / 60 Hz"] }
     ],
     "sections": PORTABLE_FAN_SECTIONS
   },
@@ -1321,76 +1274,6 @@ export const PRODUCT_DETAILS: ProductDetail[] = [
       {
         "name": "PTFE Bellows & Belt",
         "image": "/images/masar/live/products/mechanical/icons/expansion-joints/ptfe-bellows-belt.webp"
-      }
-    ]
-  },
-  {
-    "slug": "plates-and-sheets",
-    "category": "pipe-fittings",
-    "product": "Plates & Sheets",
-    "intro": [
-      {
-        "type": "p",
-        "text": "Masar Arabia delivers a wide range of Plates and Sheets crafted to meet the needs of modern industries. Our products porfolio includes Super Alloys, Stainless Steel, Clad Metals, Titanium and Duplex and Super Duplex Stainless Steel, manufactured for superior strength, maximum durability exceptional performance."
-      },
-      {
-        "type": "p",
-        "text": "These products are ideal for high-performance applications across industries such as Construction, Oil & Gas, Power, Chemical and Marine. Precision-made to meet the highest standards, our plates and sheets ensure reliability in the most challenging environments."
-      }
-    ],
-    "range": [
-      {
-        "name": "Super Alloys",
-        "image": "/images/masar/live/products/pipefittings/icons/plates-and-sheets/super-alloy.webp"
-      },
-      {
-        "name": "Stainless Steel",
-        "image": "/images/masar/live/products/pipefittings/icons/plates-and-sheets/stainless-steel.webp"
-      },
-      {
-        "name": "Clad Metals",
-        "image": "/images/masar/live/products/pipefittings/icons/plates-and-sheets/clad-metals.webp"
-      },
-      {
-        "name": "Titanium",
-        "image": "/images/masar/live/products/pipefittings/icons/plates-and-sheets/titanium.webp"
-      },
-      {
-        "name": "Duplex and Super Duplex Stainless Steel",
-        "image": "/images/masar/live/products/pipefittings/icons/plates-and-sheets/duplex-and-super-duplex-stainless-steel.webp"
-      }
-    ]
-  },
-  {
-    "slug": "special-fittings",
-    "category": "pipe-fittings",
-    "product": "Special Fittings",
-    "intro": [
-      {
-        "type": "p",
-        "text": "Masar Arabia specializes in high-quality Special Fittings crafted for durability and precision in industrial piping systems. Our product range includes Pipes, Flanges, Tees and Round Bars, meticulously crafted to meet rigorous industry standards and diverse requirements."
-      },
-      {
-        "type": "p",
-        "text": "Whether for critical operations in Oil & Gas, Power, Chemical, or Construction industries, our special fittings ensure seamless integration, enhanced performance and reliability. Designed for superior strength and adaptability, they deliver exceptional value and efficiency under challenging conditions."
-      }
-    ],
-    "range": [
-      {
-        "name": "Pipe",
-        "image": "/images/masar/live/products/pipefittings/icons/special-fittings/pipe.webp"
-      },
-      {
-        "name": "Flange",
-        "image": "/images/masar/live/products/pipefittings/icons/special-fittings/flange.webp"
-      },
-      {
-        "name": "Tee",
-        "image": "/images/masar/live/products/pipefittings/icons/special-fittings/tee.webp"
-      },
-      {
-        "name": "Round Bars",
-        "image": "/images/masar/live/products/pipefittings/icons/special-fittings/round-bars.webp"
       }
     ]
   },
@@ -2933,42 +2816,6 @@ export const IMAGE_SIZES: Record<string, [number, number]> = {
   "/images/masar/live/products/mechanical/icons/expansion-joints/ptfe-bellows-belt.webp": [
     300,
     300
-  ],
-  "/images/masar/live/products/pipefittings/icons/plates-and-sheets/super-alloy.webp": [
-    200,
-    200
-  ],
-  "/images/masar/live/products/pipefittings/icons/plates-and-sheets/stainless-steel.webp": [
-    201,
-    200
-  ],
-  "/images/masar/live/products/pipefittings/icons/plates-and-sheets/clad-metals.webp": [
-    201,
-    200
-  ],
-  "/images/masar/live/products/pipefittings/icons/plates-and-sheets/titanium.webp": [
-    200,
-    200
-  ],
-  "/images/masar/live/products/pipefittings/icons/plates-and-sheets/duplex-and-super-duplex-stainless-steel.webp": [
-    201,
-    200
-  ],
-  "/images/masar/live/products/pipefittings/icons/special-fittings/pipe.webp": [
-    201,
-    200
-  ],
-  "/images/masar/live/products/pipefittings/icons/special-fittings/flange.webp": [
-    201,
-    200
-  ],
-  "/images/masar/live/products/pipefittings/icons/special-fittings/tee.webp": [
-    200,
-    200
-  ],
-  "/images/masar/live/products/pipefittings/icons/special-fittings/round-bars.webp": [
-    201,
-    200
   ],
   "/images/masar/live/products/mechanical/valves/triple-duty-check-valve-angle-type/triple-duty-check-valve-angle-type.webp": [
     370,

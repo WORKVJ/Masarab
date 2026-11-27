@@ -15,9 +15,6 @@ import { NAV, categoryHref, isActive } from '@/lib/routes';
 import RollText from '@/components/motion/RollText';
 
 /** One-line summary per division in the Products dropdown (icon + colour come from the division themes). */
-/** Divisions left out of the Products dropdown (client request; their pages stay online). */
-const MENU_HIDDEN = new Set(['pipe-fittings']);
-
 const CATEGORY_DESC: Record<string, string> = {
   cooling: 'Cooling Towers, Chillers & Ventilation Fans',
   water: 'EDI, EDR & Membrane Degassing',
@@ -25,7 +22,6 @@ const CATEGORY_DESC: Record<string, string> = {
   electrical: 'Gratings, Breakers & VFDs',
   instrumentation: 'Flow, Gas, Gauges & Test Instruments',
   mechanical: 'Expansion Joints, Valves & Actuators',
-  'pipe-fittings': 'Plates, Sheets & Special Fittings',
   safety: 'PPE, Fall Protection & FR Gear',
 };
 
@@ -203,7 +199,7 @@ export default function Navbar() {
                     {solutionsOpen && (
                       <div className="absolute top-full left-1/2 -translate-x-1/2 pt-2 w-[340px] mx-dropdown-in">
                         <div className="bg-white rounded-2xl p-2.5 border border-slate-200/90 shadow-xl grid grid-cols-1 gap-1">
-                          {CATEGORIES.filter((c) => !MENU_HIDDEN.has(c.id)).map((c, i) => {
+                          {CATEGORIES.map((c, i) => {
                             const theme = DIVISION_THEMES[c.id];
                             const Icon = theme.icon;
                             const here = pathname === categoryHref(c.slug);

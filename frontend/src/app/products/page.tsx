@@ -1,13 +1,14 @@
 import type { Metadata } from 'next';
 import { pageMetadata } from '@/lib/seo';
+import { CATEGORIES } from '@/lib/masarContent';
 import PageHero from '@/components/sections/PageHero';
 import SolutionsExplorer from '@/components/sections/SolutionsExplorer';
 import CtaBand from '@/components/sections/CtaBand';
 
 const DESCRIPTION =
-  "Explore Masar Arabia's industrial products: cooling solutions, water treatment, chemicals, electrical, instrumentation, mechanical, pipe fittings & safety.";
+  "Explore Masar Arabia's industrial products: cooling solutions, water treatment, chemicals, electrical, instrumentation, mechanical and safety equipment.";
 
-export const metadata: Metadata = pageMetadata({ title: 'Industrial Products Catalog – 8 Disciplines', description: DESCRIPTION, path: '/products' });
+export const metadata: Metadata = pageMetadata({ title: `Industrial Products Catalog – ${CATEGORIES.length} Disciplines`, description: DESCRIPTION, path: '/products' });
 
 export default function ProductsPage() {
   return (

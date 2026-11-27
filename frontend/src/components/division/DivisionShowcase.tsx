@@ -6,7 +6,6 @@ import ChemicalShowcase from './showcases/ChemicalShowcase';
 import ElectricalShowcase from './showcases/ElectricalShowcase';
 import InstrumentationShowcase from './showcases/InstrumentationShowcase';
 import MechanicalShowcase from './showcases/MechanicalShowcase';
-import PipeShowcase from './showcases/PipeShowcase';
 import SafetyShowcase from './showcases/SafetyShowcase';
 import { productLink } from '@/lib/productRoutes';
 
@@ -14,7 +13,7 @@ import { productLink } from '@/lib/productRoutes';
  * Each division presents its products in its own layout:
  * cooling → icy bento gallery · water → purification flow · chemical → periodic table ·
  * electrical → switchgear panel · instrumentation → instrument panel + catalogue · mechanical → blueprint sheets ·
- * pipe fittings → steel catalogue · safety → searchable PPE catalogue.
+ * safety → searchable PPE catalogue.
  */
 export default function DivisionShowcase({ category }: { category: Category }) {
   switch (category.id) {
@@ -30,8 +29,6 @@ export default function DivisionShowcase({ category }: { category: Category }) {
       return <InstrumentationShowcase category={category} />;
     case 'mechanical':
       return <MechanicalShowcase category={category} />;
-    case 'pipe-fittings':
-      return <PipeShowcase category={category} />;
     case 'safety':
       return (
         <SafetyShowcase

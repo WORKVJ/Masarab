@@ -109,7 +109,6 @@ const water = photo('water-treatment');
 const chem = photo('chemical');
 const elec = photo('electrical');
 const mech = photo('mechanical');
-const pipe = photo('pipefittings');
 const safe = photo('safety-equipment');
 const instr = (file: string) => `/images/masar/live/products/instrumentation/${file}`;
 
@@ -128,7 +127,7 @@ export const CATEGORIES: Category[] = [
     products: [
       { name: 'Cooling Towers', image: cooling('cooling-towers.webp'), description: 'Energy-efficient cooling towers ensure optimal heat exchange, supporting industrial and HVAC systems with durable designs for maximum performance and cost savings.' },
       { name: 'Chiller', image: cooling('chiller.webp'), description: 'Masar Arabia supplies energy-efficient chillers for precise temperature control for industrial & commercial applications. Ensure reliable performance, reduced energy costs and durability for optimal cooling solutions.' },
-      { name: 'Portable Ventilation / Exhaust Fans', image: safe('portable-ventilation-exhaust-fan-ducted.webp'), description: 'Portable ducted fans and SODECA wall-mounted, tubular and large-diameter axial fans for fresh-air supply, spot cooling and the extraction of hot or stale air in plants, workshops and confined spaces.' },
+      { name: 'Portable Ventilation / Exhaust Fans', image: safe('portable-ventilation-exhaust-fan-ducted.webp'), description: 'Portable ducted ventilation and exhaust fans for fresh-air supply, spot cooling and the extraction of hot or stale air in plants, workshops and confined spaces.' },
     ],
   },
   {
@@ -241,23 +240,6 @@ export const CATEGORIES: Category[] = [
     ],
   },
   {
-    id: 'pipe-fittings',
-    slug: 'pipe-fittings-alloys',
-    name: 'Pipe Fittings and Alloys',
-    headline: 'Elevate Your Piping Systems',
-    summary:
-      'Premium Pipe Fittings and Alloys, including Plates and Sheets, designed for seamless integration, durability, and optimal performance in industrial piping systems across diverse industries.',
-    intro: [
-      "Elevate your industrial piping systems with Masar Arabia's premium Pipe Fittings and Alloys solutions. Our comprehensive range includes Plates and Sheets, as well as specialized fittings tailored to your unique requirements. With a commitment to quality and precision, our offerings ensure seamless integration and optimal performance in diverse industries. Rely on Masar Arabia as your trusted partner for durable and reliable piping solutions that redefine excellence.",
-    ],
-    image: '/images/masar/pipe-fittings.webp',
-    products: [
-      { name: 'Plates & Sheets', image: pipe('plates-and-sheets.png'), description: 'Masar Arabia provides high-quality Plates and Sheets, ensuring durability and precision for seamless integration in industrial piping systems.' },
-      { name: 'Special Fittings', image: pipe('special-fittings.png'), description: "Optimize your piping solutions with Masar Arabia's specialized fittings, tailored for exceptional performance and reliability in diverse applications." },
-      { name: 'Nuts and Bolts', image: pipe('nuts-and-bolts.webp'), description: "Strengthen your systems with Masar Arabia's high-quality nuts and bolts, engineered for superior durability, precision, and reliability in a wide range of applications." },
-    ],
-  },
-  {
     id: 'safety',
     slug: 'safety-equipment',
     name: 'Safety Equipments',
@@ -321,7 +303,7 @@ export const CATEGORIES: Category[] = [
  * Product Range — the 16 lines on the client's showroom display board, in the same 4×4 order.
  * `image` is the product photo shown in the grid (none yet for lines the board has no picture of).
  */
-export type RangeGroup = 'piping' | 'drainage' | 'valves' | 'civil' | 'accessories' | 'chemicals' | 'ventilation';
+export type RangeGroup = 'piping' | 'drainage' | 'valves' | 'accessories' | 'chemicals' | 'ventilation';
 
 export interface RangeProduct {
   id: string;
@@ -358,15 +340,6 @@ const CHEMICAL_RANGE: RangeProduct[] = (CATEGORIES.find((c) => c.id === 'chemica
 }));
 
 export const PRODUCT_RANGE: RangeProduct[] = [
-  { id: 'pvc-cpvc', image: '/images/products/range/pvc-cpvc.webp', name: 'PVC CPVC Pipes & Fittings', group: 'piping' },
-  { id: 'pph-hdpe', image: '/images/products/range/pph-hdpe.webp', name: 'PPH PPS ECTFE HDPE Pipes & Fittings', group: 'piping' },
-  { id: 'ppr', image: '/images/products/range/ppr.webp', name: 'PPR Pipes & Fittings', group: 'piping' },
-  { id: 'manhole', image: '/images/products/range/manhole.webp', name: 'Manhole Covers, Gratings & Gullies', group: 'civil' },
-  { id: 'pvc-drainage', image: '/images/products/range/pvc-drainage.webp', name: 'PVC Drainage Fittings', group: 'drainage' },
-  { id: 'abs', name: 'ABS Pipes & Fittings', group: 'piping' },
-  { id: 'adhesives', name: 'PVC CPVC Adhesives', group: 'accessories' },
-  { id: 'test-plugs', name: 'Test Plugs', group: 'civil' },
-  { id: 'cast-iron', image: '/images/products/range/cast-iron.webp', name: 'Cast Iron Pipes & Fittings', group: 'drainage' },
   { id: 'pvdf', image: '/images/products/range/pvdf.webp', name: 'PVDF Pipes & Fittings', group: 'piping' },
   { id: 'couplings', image: '/images/products/range/couplings.webp', name: 'Mechanical Coupling & Flange Adaptors', group: 'accessories' },
   { id: 'pressure', image: '/images/products/range/pressure.webp', name: 'Pressure Reducing & Vacuum Breakers', group: 'valves' },
@@ -375,20 +348,13 @@ export const PRODUCT_RANGE: RangeProduct[] = [
   { id: 'metal-valves', image: '/images/products/range/metal-valves.webp', name: 'Metal Valves', group: 'valves' },
   { id: 'fire-fighting', image: '/images/products/range/fire-fighting.webp', name: 'Fire Fighting Valves', group: 'valves' },
   ...CHEMICAL_RANGE,
-  // recently added fan lines: they open the Cooling Solutions product page
+  // recently added fan line: opens the Cooling Solutions product page
   {
     id: 'portable-ventilation-fans',
     image: '/images/masar/products/safety-equipment/portable-ventilation-exhaust-fan-ducted.webp',
     name: 'Portable Ventilation / Exhaust Fans',
     group: 'ventilation',
     href: '/products/cooling-solutions/portable-ventilation-exhaust-fans',
-  },
-  {
-    id: 'sodeca-axial-fans',
-    image: '/images/masar/products/cooling-and-frp/sodeca/hgt.webp',
-    name: 'SODECA Axial Fans',
-    group: 'ventilation',
-    href: '/products/cooling-solutions/portable-ventilation-exhaust-fans#range',
   },
 ];
 

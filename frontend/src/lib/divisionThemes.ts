@@ -1,5 +1,5 @@
 import type { CSSProperties } from 'react';
-import { Cog, Droplets, FlaskConical, Gauge, HardHat, Snowflake, Wrench, Zap, type LucideIcon } from 'lucide-react';
+import { Cog, Droplets, FlaskConical, Gauge, HardHat, Snowflake, Zap, type LucideIcon } from 'lucide-react';
 
 /**
  * Visual identity for each division page (/products/<slug>), keyed by Category.id.
@@ -42,7 +42,6 @@ const PATTERNS = {
   // gear wheels
   gears: svg(70, 70, `<circle cx='35' cy='35' r='13' stroke-width='5' stroke-dasharray='4.2 3'/><circle cx='35' cy='35' r='6'/>`),
   // pipe runs with flanged joints
-  pipes: svg(80, 48, `<path d='M0 14h80M0 34h80'/><path d='M30 9v10M34 9v10M64 29v10M68 29v10'/>`),
   // diagonal hazard tape
   hazard: 'repeating-linear-gradient(-45deg, rgba(255,255,255,0.9) 0 10px, transparent 10px 28px)',
 } as const;
@@ -71,10 +70,6 @@ export const DIVISION_THEMES: Record<string, DivisionTheme> = {
   mechanical: {
     accent: '#4f46e5', light: '#a5b4fc', soft: '#eef2ff', deep: '30,27,75',
     icon: Cog, pattern: PATTERNS.gears, patternSize: '70px 70px',
-  },
-  'pipe-fittings': {
-    accent: '#475569', light: '#cbd5e1', soft: '#f1f5f9', deep: '15,23,42',
-    icon: Wrench, pattern: PATTERNS.pipes, patternSize: '80px 48px',
   },
   safety: {
     accent: '#ea580c', light: '#fdba74', soft: '#fff7ed', deep: '67,20,7',

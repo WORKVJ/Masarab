@@ -176,7 +176,7 @@ export default function SolutionsExplorer() {
           ))}
         </div>
 
-        {/* All 8 category panels are rendered (so every product is in the HTML for search engines);
+        {/* All category panels are rendered (so every product is in the HTML for search engines);
             inactive panels are simply hidden, and their images are lazy so they don't load until shown. */}
         {CATEGORIES.map((c) => {
           const isActive = c.id === activeId;
