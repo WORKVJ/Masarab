@@ -3129,31 +3129,31 @@ export const IMAGE_SIZES: Record<string, [number, number]> = {
     350,
     350
   ],
-  "/images/masar/live/products/instrumentation/flow-meters-analyzers.webp": [
+  "/images/masar/products/instrumentation/flow-meters-analyzers.webp": [
     1250,
     835
   ],
-  "/images/masar/live/products/instrumentation/gas-detector.webp": [
+  "/images/masar/products/instrumentation/gas-detector.webp": [
     1250,
     835
   ],
-  "/images/masar/live/products/instrumentation/gauges.webp": [
+  "/images/masar/products/instrumentation/gauges.webp": [
     1250,
     835
   ],
-  "/images/masar/live/products/instrumentation/level-measurements.webp": [
+  "/images/masar/products/instrumentation/level-measurements.webp": [
     1250,
     835
   ],
-  "/images/masar/live/products/instrumentation/pressure-measurment.webp": [
+  "/images/masar/products/instrumentation/pressure-measurement.webp": [
     1250,
     835
   ],
-  "/images/masar/live/products/instrumentation/temprature-monitoring.webp": [
+  "/images/masar/products/instrumentation/temperature-monitoring.webp": [
     1250,
     835
   ],
-  "/images/masar/live/products/instrumentation/positioners-valves-ip-converters.webp": [
+  "/images/masar/products/instrumentation/positioners-valves-ip-converters.webp": [
     1250,
     835
   ],

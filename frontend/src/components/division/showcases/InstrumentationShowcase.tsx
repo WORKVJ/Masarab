@@ -64,7 +64,7 @@ export default function InstrumentationShowcase({ category }: { category: Catego
                       href={productLink(category, p.name)}
                       className="group h-full flex flex-col rounded-[20px] bg-[#f8fafc] border border-slate-200/70 p-2.5 hover:bg-white hover:border-[var(--accent-light)] hover:shadow-[0_18px_36px_-24px_rgba(5,150,105,0.6)] transition-[background-color,border-color,box-shadow] duration-300"
                     >
-                      <span className="relative block aspect-[4/3] rounded-[14px] overflow-hidden bg-white">
+                      <span className="relative block aspect-[4/3] rounded-[14px] overflow-hidden bg-[radial-gradient(75%_75%_at_50%_45%,#f0fdf7,#d1fae5)]">
                         {p.image && (
                           <Image
                             src={p.image}

@@ -195,7 +195,7 @@ export default function PageHero({ eyebrow, title, intro, crumbs, image, backgro
 
         {image && (
           <div className="lg:col-span-5" data-anim="right">
-            <div className="relative aspect-[4/3] rounded-[28px] overflow-hidden shadow-[0_30px_60px_-30px_rgba(13,124,174,0.55)]">
+            <div className="relative aspect-[4/3] rounded-[28px] overflow-hidden bg-[#eef6fb] shadow-[0_30px_60px_-30px_rgba(13,124,174,0.55)]">
               <div data-parallax-img className="absolute -inset-y-[10%] inset-x-0">
                 <Image src={image.src} alt={image.alt} fill priority sizes="(min-width: 1024px) 40vw, 100vw" className="object-cover" />
               </div>

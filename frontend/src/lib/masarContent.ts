@@ -110,7 +110,7 @@ const chem = photo('chemical');
 const elec = photo('electrical');
 const mech = photo('mechanical');
 const safe = photo('safety-equipment');
-const instr = (file: string) => `/images/masar/live/products/instrumentation/${file}`;
+const instr = photo('instrumentation');
 
 export const CATEGORIES: Category[] = [
   {
@@ -218,8 +218,8 @@ export const CATEGORIES: Category[] = [
       { name: 'Gas Detector', image: instr('gas-detector.webp'), description: 'Enhance workplace safety with advanced Gas Detectors from Masar Arabia, designed to provide accurate, real-time detection of hazardous gases.' },
       { name: 'Gauges', image: instr('gauges.webp'), description: "Monitor pressure, temperature, and other critical parameters with Masar Arabia's durable and precision-engineered gauges for consistent performance." },
       { name: 'Level Measurements', image: instr('level-measurements.webp'), description: 'Optimize processes with reliable Level Measurement tools, delivering accurate monitoring and control of fluid levels across various applications.' },
-      { name: 'Pressure Measurement', image: instr('pressure-measurment.webp'), description: "Achieve superior accuracy and control with Masar Arabia's robust Pressure Measurement instruments, designed for diverse industrial needs." },
-      { name: 'Temperature Monitoring', image: instr('temprature-monitoring.webp'), description: 'Maintain operational efficiency with advanced Temperature Monitoring systems, ensuring precise and consistent thermal regulation.' },
+      { name: 'Pressure Measurement', image: instr('pressure-measurement.webp'), description: "Achieve superior accuracy and control with Masar Arabia's robust Pressure Measurement instruments, designed for diverse industrial needs." },
+      { name: 'Temperature Monitoring', image: instr('temperature-monitoring.webp'), description: 'Maintain operational efficiency with advanced Temperature Monitoring systems, ensuring precise and consistent thermal regulation.' },
       { name: 'Positioners, Valves & IP Converters', image: instr('positioners-valves-ip-converters.webp'), description: "Maximize control and reliability with Masar Arabia's Positioners, Valves, and IP Converters, engineered for seamless industrial automation." },
     ],
   },
