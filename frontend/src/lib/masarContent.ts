@@ -84,6 +84,8 @@ export interface CategoryProduct {
   description: string;
   /** the client's product photo */
   image?: string;
+  /** the individual products in this category (shown as a list on the card) */
+  items?: string[];
 }
 
 export interface Category {
@@ -165,17 +167,20 @@ export const CATEGORIES: Category[] = [
     ],
     image: '/images/masar/chemical.webp',
     products: [
-      { name: 'Alcohol', image: chem('alcohol.webp'), description: 'Offering a wide range of industrial-grade alcohols, ensuring quality and consistency for chemical, pharmaceutical, and manufacturing applications.' },
-      { name: 'Aromatics', image: chem('aromatics.jpg'), description: 'High-purity aromatic solvents designed for industries requiring precision in chemical formulations and manufacturing processes.' },
-      { name: 'Ketones', image: chem('ketones.jpg'), description: 'Reliable ketone solutions tailored for industrial coatings, adhesives, and chemical synthesis needs.' },
-      { name: 'Oleo Chemicals', image: chem('oleo-chemicals.jpg'), description: 'Sustainable oleo chemicals, ideal for industrial applications in lubricants, surfactants, and personal care products.' },
-      { name: 'Chlorinated Solvents', image: chem('chlorinated-solvents.webp'), description: 'Premium chlorinated solvents engineered for cleaning, degreasing, and advanced chemical processing.' },
-      { name: 'Esters', image: chem('esters.webp'), description: 'Top-quality esters perfect for use in industrial formulations like coatings, adhesives, and plastic manufacturing.' },
-      { name: 'Aliphatics', image: chem('aliphatics.webp'), description: 'High-performance aliphatic solvents catering to the needs of paints, coatings, and agrochemical industries.' },
-      { name: 'Plasticizer', image: chem('plasticizer.jpg'), description: 'Durable plasticizers enhancing flexibility, durability, and resilience in a variety of industrial plastic products.' },
-      { name: 'Glycols', image: chem('glycols.jpg'), description: 'Industrial-grade glycols for applications in antifreeze, resins, and diverse chemical formulations.' },
-      { name: 'Other Chemicals', image: chem('other-chemicals.jpg'), description: 'Comprehensive chemical solutions for diverse industrial needs, ensuring quality and reliability.' },
-      { name: 'Glycol Ethers', image: chem('glycol-ethers.jpg'), description: 'Superior glycol ethers for use in paints, coatings, and advanced cleaning formulations.' },
+      { name: 'Alcohols', image: chem('alcohols.webp'), description: 'Offering a wide range of industrial-grade alcohols, ensuring quality and consistency for chemical, pharmaceutical, and manufacturing applications.', items: ['Methanol', 'Ethanol', 'Isopropyl Alcohol (IPA)', 'n-Butanol'] },
+      { name: 'Aromatics', image: chem('aromatics.webp'), description: 'High-purity aromatic solvents designed for industries requiring precision in chemical formulations and manufacturing processes.', items: ['Toluene', 'Xylene (Mixed / o-Xylene)', 'Ethylbenzene', 'Styrene Monomer', 'Aromatic Solvent 100'] },
+      { name: 'Ketones', image: chem('ketones.webp'), description: 'Reliable ketone solutions tailored for industrial coatings, adhesives, and chemical synthesis needs.', items: ['Acetone', 'Methyl Ethyl Ketone (MEK)', 'Methyl Isobutyl Ketone', 'Cyclohexanone'] },
+      { name: 'Oleo Chemicals', image: chem('oleo-chemicals.webp'), description: 'Sustainable oleo chemicals, ideal for industrial applications in lubricants, surfactants, and personal care products.', items: ['Glycerine'] },
+      { name: 'Chlorinated Solvents', image: chem('chlorinated-solvents.webp'), description: 'Premium chlorinated solvents engineered for cleaning, degreasing, and advanced chemical processing.', items: ['Methylene Chloride (DCM)', 'Trichloroethylene (TCE)', 'Perchloroethylene (PCE)', 'Chloroform'] },
+      { name: 'Esters', image: chem('esters.webp'), description: 'Top-quality esters perfect for use in industrial formulations like coatings, adhesives, and plastic manufacturing.', items: ['Ethyl Acetate', 'Butyl Acetate', 'Methyl Acetate', 'Isopropyl Acetate', 'Methyl Methacrylate (MMA)'] },
+      { name: 'Aliphatics', image: chem('aliphatics.webp'), description: 'High-performance aliphatic solvents catering to the needs of paints, coatings, and agrochemical industries.', items: ['n-Hexane', 'n-Heptane', 'White Spirit'] },
+      { name: 'Plasticizers', image: chem('plasticizers.webp'), description: 'Durable plasticizers enhancing flexibility, durability, and resilience in a variety of industrial plastic products.', items: ['DOP (DEHP)', 'DOTP', 'DINP', 'DBP', 'DOA'] },
+      { name: 'Glycols', image: chem('glycols.webp'), description: 'Industrial-grade glycols for applications in antifreeze, resins, and diverse chemical formulations.', items: ['Mono Ethylene Glycol (MEG)', 'Diethylene Glycol (DEG)', 'Triethylene Glycol (TEG)', 'Propylene Glycol (PG)', 'Butylene Glycol'] },
+      { name: 'Other Chemicals', image: chem('other-chemicals.webp'), description: 'Comprehensive chemical solutions for diverse industrial needs, ensuring quality and reliability.', items: ['EDTA-2Na', 'Sodium Metabisulphite', 'Process Additives', 'Surfactants'] },
+      { name: 'Glycol Ethers', image: chem('glycol-ethers.webp'), description: 'Superior glycol ethers for use in paints, coatings, and advanced cleaning formulations.', items: ['Butyl Glycol (EGBE)', 'Butyl Diglycol (DEGBE)'] },
+      { name: 'Inorganic Chemicals', image: chem('inorganic-chemicals.webp'), description: 'Industrial inorganic salts and minerals for water treatment, detergents, glass, food processing and chemical manufacturing.', items: ['Sodium Sulphate', 'Sodium Carbonate', 'Calcium Chloride', 'Ammonium Chloride', 'Sodium Metabisulphite'] },
+      { name: 'Acids & Alkalis', image: chem('acids-alkalis.webp'), description: 'Industrial acids and alkalis for pH control, cleaning, metal treatment and chemical processing.', items: ['Hydrochloric Acid (HCl)', 'Sulphuric Acid (H₂SO₄)', 'Nitric Acid (HNO₃)', 'Phosphoric Acid (H₃PO₄)', 'Sodium Hydroxide (NaOH)', 'Potassium Hydroxide (KOH)', 'Soda Ash / Sodium Bicarbonate'] },
+      { name: 'Water Treatment Chemicals', image: chem('water-treatment-chemicals.webp'), description: 'Chemicals for disinfection, clarification and scale and corrosion control in cooling, boiler and process water systems.', items: ['Sodium Hypochlorite', 'Coagulants (PAC, Alum)', 'Flocculants (Polymer)', 'Antiscalants', 'Corrosion Inhibitors', 'Biocides', 'Oxygen Scavengers'] },
     ],
   },
   {

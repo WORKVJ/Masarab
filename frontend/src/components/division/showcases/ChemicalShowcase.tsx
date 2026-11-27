@@ -30,7 +30,7 @@ export default function ChemicalShowcase({ category }: { category: Category }) {
           intro={category.summary}
         />
 
-        <ul className="mt-12 sm:mt-14 grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6">
+        <ul className="mt-12 sm:mt-14 grid grid-cols-1 min-[480px]:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-5">
           {category.products.map((p, i) => (
             <li key={p.name} data-anim="up">
               <Link
@@ -44,7 +44,7 @@ export default function ChemicalShowcase({ category }: { category: Category }) {
                       src={p.image}
                       alt={p.name}
                       fill
-                      sizes="(min-width: 1024px) 33vw, 50vw"
+                      sizes="(min-width: 1280px) 25vw, (min-width: 1024px) 33vw, (min-width: 480px) 50vw, 100vw"
                       className="object-cover transition-transform duration-700 group-hover:scale-105"
                     />
                   )}
@@ -56,12 +56,22 @@ export default function ChemicalShowcase({ category }: { category: Category }) {
                     {String(i + 1).padStart(2, '0')}
                   </span>
                 </span>
-                <span className="flex flex-1 flex-col p-4 sm:p-6">
+                <span className="flex flex-1 flex-col p-4 sm:p-5">
                   <span className="text-[15px] sm:text-lg font-bold leading-snug text-slate-900 group-hover:text-[var(--accent)] transition-colors">
                     {p.name}
                   </span>
-                  {p.description && (
-                    <span className="mt-2 text-sm leading-relaxed text-slate-500">{p.description}</span>
+                  {p.items?.length ? (
+                    // the chemicals in this category (client mock-up)
+                    <span role="list" aria-label={`${p.name} products`} className="mt-3 flex flex-col gap-1.5">
+                      {p.items.map((item) => (
+                        <span role="listitem" key={item} className="flex items-start gap-2 text-[13px] sm:text-sm leading-snug text-slate-600">
+                          <span aria-hidden="true" className="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent)]" />
+                          {item}
+                        </span>
+                      ))}
+                    </span>
+                  ) : (
+                    p.description && <span className="mt-2 text-sm leading-relaxed text-slate-500">{p.description}</span>
                   )}
                   <span className="mt-auto pt-4 inline-flex items-center gap-1 text-xs sm:text-sm font-bold text-[var(--accent)]">
                     Enquire <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover:rotate-45" />

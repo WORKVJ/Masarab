@@ -80,7 +80,7 @@ export const CATEGORY_SEO: Record<string, { title: string; description: string }
   chemical: {
     title: 'Industrial Chemicals Supplier in Saudi Arabia',
     description:
-      'Alcohols, aromatics, ketones, oleo chemicals, chlorinated solvents, esters, glycols and plasticizers — industrial chemicals supplied across Saudi Arabia.',
+      'Alcohols, aromatics, ketones, solvents, esters, glycols, plasticizers, inorganic chemicals, acids, alkalis and water treatment chemicals across Saudi Arabia.',
   },
   electrical: {
     title: 'Electrical Equipment & Gratings Supplier in KSA',
