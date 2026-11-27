@@ -38,7 +38,7 @@ export const ALL_ROUTES = [
   ]),
   ...VALVES.map((v) => valveHref(v.slug)),
   '/product-range',
-  ...PRODUCT_RANGE.map((p) => rangeHref(p.id)),
+  ...PRODUCT_RANGE.filter((p) => !p.href).map((p) => rangeHref(p.id)),
   '/industries',
   '/brands',
   '/clients',

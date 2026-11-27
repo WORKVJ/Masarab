@@ -321,14 +321,41 @@ export const CATEGORIES: Category[] = [
  * Product Range — the 16 lines on the client's showroom display board, in the same 4×4 order.
  * `image` is the product photo shown in the grid (none yet for lines the board has no picture of).
  */
-export type RangeGroup = 'piping' | 'drainage' | 'valves' | 'civil' | 'accessories';
+export type RangeGroup = 'piping' | 'drainage' | 'valves' | 'civil' | 'accessories' | 'chemicals' | 'ventilation';
 
 export interface RangeProduct {
   id: string;
   name: string;
   group: RangeGroup;
   image?: string;
+  /** CSS object-position for the round photo on the board (default: centre) */
+  focus?: string;
+  /** the individual products in this line (chemical categories) */
+  items?: string[];
+  /** opens this existing product page instead of a /product-range page */
+  href?: string;
 }
+
+const rangeId = (name: string) =>
+  name.toLowerCase().replace(/&/g, ' ').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+
+/** where the subject sits in a chemical photo, for the round crop on the board */
+const CHEMICAL_FOCUS: Record<string, string> = {
+  'Oleo Chemicals': '30% 50%',
+  Plasticizers: '0% 50%',
+  'Inorganic Chemicals': '35% 60%',
+  Ketones: '55% 50%',
+};
+
+/** The chemical categories from the client's mock-up, as Product Range lines (same names, photos and lists as the Chemical page). */
+const CHEMICAL_RANGE: RangeProduct[] = (CATEGORIES.find((c) => c.id === 'chemical')?.products ?? []).map((p) => ({
+  id: rangeId(p.name),
+  name: p.name,
+  group: 'chemicals',
+  image: p.image,
+  focus: CHEMICAL_FOCUS[p.name],
+  items: p.items,
+}));
 
 export const PRODUCT_RANGE: RangeProduct[] = [
   { id: 'pvc-cpvc', image: '/images/products/range/pvc-cpvc.webp', name: 'PVC CPVC Pipes & Fittings', group: 'piping' },
@@ -347,6 +374,22 @@ export const PRODUCT_RANGE: RangeProduct[] = [
   { id: 'copper', image: '/images/products/range/copper.webp', name: 'Copper Pipes & Fittings', group: 'piping' },
   { id: 'metal-valves', image: '/images/products/range/metal-valves.webp', name: 'Metal Valves', group: 'valves' },
   { id: 'fire-fighting', image: '/images/products/range/fire-fighting.webp', name: 'Fire Fighting Valves', group: 'valves' },
+  ...CHEMICAL_RANGE,
+  // recently added fan lines: they open the Cooling Solutions product page
+  {
+    id: 'portable-ventilation-fans',
+    image: '/images/masar/products/safety-equipment/portable-ventilation-exhaust-fan-ducted.webp',
+    name: 'Portable Ventilation / Exhaust Fans',
+    group: 'ventilation',
+    href: '/products/cooling-solutions/portable-ventilation-exhaust-fans',
+  },
+  {
+    id: 'sodeca-axial-fans',
+    image: '/images/masar/products/cooling-and-frp/sodeca/hgt.webp',
+    name: 'SODECA Axial Fans',
+    group: 'ventilation',
+    href: '/products/cooling-solutions/portable-ventilation-exhaust-fans#range',
+  },
 ];
 
 export const INDUSTRIES = [

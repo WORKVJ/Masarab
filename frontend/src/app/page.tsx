@@ -24,7 +24,7 @@ export default function HomePage() {
       {/* The 8 divisions; each card opens its own division page (/products/<slug>) */}
       <CategoryCards eyebrow="Our Divisions" label="Divisions" />
 
-      {/* …then the products: showroom product range (16 lines from the client's display board) */}
+      {/* …then the products: the showroom board's 16 lines + chemical categories + new fan lines */}
       <ProductRangeSection />
 
       {/* About + the industries served, in one section */}

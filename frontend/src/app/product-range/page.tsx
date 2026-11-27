@@ -1,13 +1,14 @@
 import type { Metadata } from 'next';
 import { pageMetadata } from '@/lib/seo';
+import { PRODUCT_RANGE } from '@/lib/masarContent';
 import PageHero from '@/components/sections/PageHero';
 import ProductRangeSection from '@/components/sections/ProductRangeSection';
 import CtaBand from '@/components/sections/CtaBand';
 
 const DESCRIPTION =
-  'PVC, CPVC, PPR, PVDF, ABS, copper and cast iron pipes & fittings, drainage, manhole covers, test plugs, couplings and valves — supplied across Saudi Arabia.';
+  'Pipes & fittings, drainage, valves, couplings, manhole covers and test plugs, plus industrial chemicals and ventilation fans — supplied across Saudi Arabia.';
 
-export const metadata: Metadata = pageMetadata({ title: 'Pipes, Fittings, Valves & Civil Products', description: DESCRIPTION, path: '/product-range' });
+export const metadata: Metadata = pageMetadata({ title: 'Product Range: Pipes, Valves, Chemicals & Fans', description: DESCRIPTION, path: '/product-range' });
 
 export default function ProductRangePage() {
   return (
@@ -16,10 +17,10 @@ export default function ProductRangePage() {
         eyebrow="Product Range"
         title={
           <>
-            Pipes, Fittings, Valves &amp; <span className="text-[#0d7cae]">Civil Products</span>
+            Pipes, Valves, Chemicals &amp; <span className="text-[#0d7cae]">More</span>
           </>
         }
-        intro="Sixteen product lines covering thermoplastic and metal piping, drainage, valves, couplings, adhesives, access covers and test plugs."
+        intro={`${PRODUCT_RANGE.length} product lines: thermoplastic and metal piping, drainage, valves, couplings, adhesives, access covers and test plugs, plus industrial chemicals and ventilation fans.`}
         crumbs={[{ label: 'Product Range', href: '/product-range' }]}
         image={{ src: '/images/valves-industrial.jpg', alt: 'Industrial valves and piping' }}
       />

@@ -6,9 +6,9 @@ import { getSiteContact } from '@/lib/siteSettings';
 import { quoteHref, rangeHref } from '@/lib/routes';
 
 /**
- * Product Range — the 16 lines from the client's showroom display board, laid out like the board:
- * a centred title and one catalogue board of 16 cells (round photo + name) split by hairlines.
- * Each cell opens that product's page (/product-range/<id>).
+ * Product Range — the client's showroom display board (16 lines) plus the chemical categories and the new fan lines,
+ * laid out like the board: a centred title and one catalogue board (round photo + name per cell) split by hairlines.
+ * Each cell opens that product's page (/product-range/<id>, or the product page it points to).
  * Server-rendered and static: hover effects are plain CSS transitions and nothing loops,
  * so the section costs nothing while scrolling.
  */
@@ -61,7 +61,7 @@ export default async function ProductRangeSection({ excludeId }: { excludeId?: s
             {PRODUCT_RANGE.map((p, i) => ({ p, i })).filter(({ p }) => p.id !== excludeId).map(({ p, i }) => (
               <li key={p.id} className="bg-white">
                 <Link
-                  href={rangeHref(p.id)}
+                  href={p.href ?? rangeHref(p.id)}
                   title={p.name}
                   className="group h-full flex flex-col sm:flex-row items-center gap-3 sm:gap-4 px-3 py-6 sm:px-6 sm:py-7 text-center sm:text-left hover:bg-[#f4f9fd] transition-colors duration-300"
                 >
@@ -73,6 +73,7 @@ export default async function ProductRangeSection({ excludeId }: { excludeId?: s
                         alt={p.name}
                         fill
                         sizes="96px"
+                        style={p.focus ? { objectPosition: p.focus } : undefined}
                         className="object-cover transition-[scale] duration-500 ease-out group-hover:scale-110"
                       />
                     ) : (

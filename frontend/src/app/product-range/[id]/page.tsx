@@ -1,10 +1,10 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { ArrowLeft, ArrowUpRight, PhoneCall } from 'lucide-react';
+import { ArrowLeft, ArrowUpRight, Check, PhoneCall } from 'lucide-react';
 import { PRODUCT_RANGE, type RangeGroup } from '@/lib/masarContent';
-import { quoteHref, rangeHref, SITE_URL } from '@/lib/routes';
-import { fitTitle, pageMetadata } from '@/lib/seo';
+import { categoryHref, quoteHref, rangeHref, SITE_URL } from '@/lib/routes';
+import { fitDescription, fitTitle, pageMetadata } from '@/lib/seo';
 import { getSiteContact } from '@/lib/siteSettings';
 import PageHero from '@/components/sections/PageHero';
 import ProductRangeSection from '@/components/sections/ProductRangeSection';
@@ -18,22 +18,29 @@ const GROUP_LABEL: Record<RangeGroup, string> = {
   valves: 'Valves',
   civil: 'Civil Products',
   accessories: 'Accessories',
+  chemicals: 'Industrial Chemicals',
+  ventilation: 'Ventilation Fans',
 };
 
-/** One page per Product Range line (all 16 pre-rendered). */
+/** Lines with their own page here (the fan lines open the Cooling Solutions product page instead). */
+const PAGES = PRODUCT_RANGE.filter((p) => !p.href);
+
+/** One page per Product Range line (all pre-rendered). */
 export function generateStaticParams(): Params[] {
-  return PRODUCT_RANGE.map((p) => ({ id: p.id }));
+  return PAGES.map((p) => ({ id: p.id }));
 }
 export const dynamicParams = false;
 
-const find = (id: string) => PRODUCT_RANGE.find((p) => p.id === id);
+const find = (id: string) => PAGES.find((p) => p.id === id);
 
 export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
   const p = find((await params).id);
   if (!p) return {};
   return pageMetadata({
     title: fitTitle(`${p.name} Supplier in Saudi Arabia`, `${p.name} in Saudi Arabia`, p.name),
-    description: `${p.name} from the Masar Arabia product range — pipes, fittings, valves and civil products supplied across Saudi Arabia. Request a quote.`,
+    description: p.items?.length
+      ? fitDescription(`${p.name}: ${p.items.join(', ')} — industrial chemicals from Masar Arabia, supplied across Saudi Arabia. Request a quote.`)
+      : `${p.name} from the Masar Arabia product range — pipes, fittings, valves and civil products supplied across Saudi Arabia. Request a quote.`,
     path: rangeHref(p.id),
     image: p.image ? { url: p.image, alt: `${p.name} — Masar Arabia` } : undefined,
   });
@@ -56,7 +63,11 @@ export default async function RangeProductPage({ params }: { params: Promise<Par
             <span className="text-[#0d7cae]">{last}</span>
           </>
         }
-        intro={`${p.name} — part of the Masar Arabia product range of pipes, fittings, valves and civil products. Contact us for sizes, specifications and pricing.`}
+        intro={
+          p.items?.length
+            ? `${p.items.join(', ')}. Supplied by Masar Arabia across Saudi Arabia — contact us for grades, packing and pricing.`
+            : `${p.name} — part of the Masar Arabia product range of pipes, fittings, valves and civil products. Contact us for sizes, specifications and pricing.`
+        }
         crumbs={[
           { label: 'Product Range', href: '/product-range' },
           { label: p.name, href: rangeHref(p.id) },
@@ -80,6 +91,36 @@ export default async function RangeProductPage({ params }: { params: Promise<Par
           <ArrowLeft className="w-4 h-4" /> All products
         </Link>
       </PageHero>
+
+      {/* chemical lines: the chemicals in this category */}
+      {p.items?.length ? (
+        <section id="range-items" data-label="Products" className="relative py-14 sm:py-20 bg-white border-t border-slate-200/70">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 className="text-[26px] sm:text-4xl font-black uppercase tracking-[-0.025em] leading-[1.05] text-slate-950">
+              {p.name} <span className="text-[#0d7cae]">We Supply</span>
+            </h2>
+            <ul className="mt-8 grid grid-cols-1 min-[480px]:grid-cols-2 lg:grid-cols-3 gap-3">
+              {p.items.map((item) => (
+                <li key={item}>
+                  <Link
+                    href={quoteHref(item)}
+                    className="group flex items-center gap-3 rounded-2xl border border-slate-200/80 bg-[#f6f9fc] px-4 py-3.5 text-[15px] font-semibold text-slate-800 hover:border-[#0d7cae] hover:bg-white transition-colors"
+                  >
+                    <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-[#0d7cae]/10 text-[#0d7cae]">
+                      <Check className="h-4 w-4" />
+                    </span>
+                    <span className="min-w-0 flex-1">{item}</span>
+                    <span className="text-xs font-bold text-[#0d7cae] opacity-0 group-hover:opacity-100 transition-opacity">Enquire</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            <Link href={categoryHref('chemical')} className="mt-8 inline-flex items-center gap-2 text-sm font-bold text-[#0d7cae] hover:underline">
+              See all chemical categories <ArrowUpRight className="h-4 w-4" />
+            </Link>
+          </div>
+        </section>
+      ) : null}
 
       {/* the rest of the range, same board as on the home page */}
       <ProductRangeSection excludeId={p.id} />
