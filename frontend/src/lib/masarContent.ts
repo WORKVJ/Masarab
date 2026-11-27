@@ -126,12 +126,7 @@ export const CATEGORIES: Category[] = [
     products: [
       { name: 'Cooling Towers', image: cooling('cooling-towers.webp'), description: 'Energy-efficient cooling towers ensure optimal heat exchange, supporting industrial and HVAC systems with durable designs for maximum performance and cost savings.' },
       { name: 'Chiller', image: cooling('chiller.webp'), description: 'Masar Arabia supplies energy-efficient chillers for precise temperature control for industrial & commercial applications. Ensure reliable performance, reduced energy costs and durability for optimal cooling solutions.' },
-      { name: 'Air Handling Units', image: cooling('air-handing-units.webp'), description: 'High-performance air handling units ensure superior indoor air quality and climate control. Made for industrial and commercial applications. AHUs assure durable designs, optimized airflow and cost-effective performance.' },
-      { name: 'VRF', image: cooling('VRF.webp'), description: 'Advanced VRF systems deliver precise climate control with flexible zoning, exceptional energy efficiency and reliable performance. Ideal for modern industrial and commercial applications.' },
-      { name: 'FAHU', image: cooling('FAHU.webp'), description: 'Our innovative Fresh Air Handling Units deliver superior fresh air ventilation and filtration, ensuring optimal indoor air quality, energy-efficient performance and reliable operation for various commercial and industrial environments.' },
-      { name: 'FCU', image: cooling('FCU.webp'), description: 'Compact and efficient Fan Coil Units. Provides precise temperature control and quiet operation. Ensures reliable performance, energy savings and comfort for commercial and industrial spaces.' },
-      { name: 'Exhaust Fan', image: cooling('exhaust-fan.webp'), description: 'Reliable exhaust fans ensure effective ventilation by removing stale air, odours and pollutants. Assures durable performance, energy efficiency and improved indoor air quality for various applications.' },
-      { name: 'Heat Exchangers', image: cooling('heat-exchangers.webp'), description: 'High-efficiency heat exchangers ensure optimal thermal transfer, assuring reliable performance, energy savings and durability for industrial and commercial applications.' },
+      { name: 'Portable Ventilation / Exhaust Fans', image: safe('portable-ventilation-exhaust-fan-ducted.webp'), description: 'Portable ducted fans and SODECA wall-mounted, tubular and large-diameter axial fans for fresh-air supply, spot cooling and the extraction of hot or stale air in plants, workshops and confined spaces.' },
     ],
   },
   {
@@ -221,7 +216,6 @@ export const CATEGORIES: Category[] = [
       { name: 'Level Measurements', image: instr('level-measurements.webp'), description: 'Optimize processes with reliable Level Measurement tools, delivering accurate monitoring and control of fluid levels across various applications.' },
       { name: 'Pressure Measurement', image: instr('pressure-measurment.webp'), description: "Achieve superior accuracy and control with Masar Arabia's robust Pressure Measurement instruments, designed for diverse industrial needs." },
       { name: 'Temperature Monitoring', image: instr('temprature-monitoring.webp'), description: 'Maintain operational efficiency with advanced Temperature Monitoring systems, ensuring precise and consistent thermal regulation.' },
-      { name: 'Sensors, Accelerometers, Probe Sets, Test & Measurements', image: instr('sensors-accelerometers-probe-sets-test-measurements.webp'), description: 'Discover cutting-edge Sensors, Accelerometers, and Test & Measurement devices for accurate data acquisition and enhanced performance monitoring.' },
       { name: 'Positioners, Valves & IP Converters', image: instr('positioners-valves-ip-converters.webp'), description: "Maximize control and reliability with Masar Arabia's Positioners, Valves, and IP Converters, engineered for seamless industrial automation." },
     ],
   },
@@ -237,9 +231,7 @@ export const CATEGORIES: Category[] = [
     ],
     image: '/images/masar/mechanical.webp',
     products: [
-      { name: 'Ball Joint', image: mech('ball_joint.webp'), description: "Ensure smooth and flexible movement with Masar Arabia's durable Ball Joints, designed for precision and long-lasting performance." },
-      { name: 'Expansion Joints', image: mech('expansion_joints.webp'), description: "Absorb thermal expansion and reduce mechanical stress with Masar Arabia's adaptable Expansion Joints for reliable industrial applications." },
-      { name: 'Pumps', image: mech('pumps.webp'), description: "Enhance fluid transfer efficiency with Masar Arabia's high-performance Pumps, built for durability and operational excellence." },
+      { name: 'Expansion Joints', image: mech('expansion-joints-inside.webp'), description: "Absorb thermal expansion and reduce mechanical stress with Masar Arabia's adaptable Expansion Joints for reliable industrial applications." },
       { name: 'Valves & Actuators', image: mech('valves-and-actuators.webp'), description: "Achieve precise flow control and automation with Masar Arabia's robust Valves and Actuators, engineered for peak industrial performance." },
     ],
   },

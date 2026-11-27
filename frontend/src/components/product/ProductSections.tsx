@@ -70,7 +70,7 @@ export async function ProductOverview({
 }
 
 /** Sub-types of a product line (ball joints, pumps, plates …) as a photo grid. */
-export function ProductRange({ name, range }: { name: string; range: { name: string; image: string }[] }) {
+export function ProductRange({ name, range }: { name: string; range: { name: string; image: string; description?: string }[] }) {
   return (
     <section id="range" data-label="Range" className="relative py-16 sm:py-24 bg-[var(--accent-soft)]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -87,10 +87,11 @@ export function ProductRange({ name, range }: { name: string; range: { name: str
                 <div className="relative aspect-square rounded-2xl overflow-hidden bg-slate-50">
                   <Image src={r.image} alt={r.name} fill sizes="(min-width: 1024px) 280px, (min-width: 768px) 30vw, 45vw" className="object-contain p-2 transition-transform duration-500 group-hover:scale-105" />
                 </div>
-                <div className="mt-3 flex flex-1 items-start justify-between gap-2">
+                <div className="mt-3 flex items-start justify-between gap-2">
                   <span className="text-[14px] sm:text-[15px] font-bold leading-snug text-slate-900">{r.name}</span>
                   <ArrowUpRight className="w-4 h-4 shrink-0 mt-0.5 text-slate-400 group-hover:text-[var(--accent)] group-hover:rotate-45 transition-[color,rotate] duration-300" />
                 </div>
+                {r.description && <p className="mt-1.5 text-[12.5px] sm:text-[13px] leading-relaxed text-slate-500">{r.description}</p>}
               </Link>
             </li>
           ))}

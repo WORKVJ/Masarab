@@ -70,7 +70,7 @@ export const CATEGORY_SEO: Record<string, { title: string; description: string }
   cooling: {
     title: 'FRP Cooling Towers & Fans | Industrial Ventilation',
     description:
-      'Cooling towers, FRP fans, chillers, AHUs, VRF, FAHU, FCU, exhaust fans and heat exchangers for industrial and commercial plants in Saudi Arabia.',
+      'Cooling towers, chillers and portable ventilation / exhaust fans, including SODECA axial fans, for industrial and commercial plants in Saudi Arabia.',
   },
   water: {
     title: 'Water Treatment Systems in Saudi Arabia',
@@ -90,12 +90,12 @@ export const CATEGORY_SEO: Record<string, { title: string; description: string }
   instrumentation: {
     title: 'Precision Instruments & Industrial Instrumentation',
     description:
-      'Flow meters, gas detectors, gauges, level, pressure and temperature instruments, sensors, positioners and test & measurement equipment from Masar Arabia, Saudi Arabia.',
+      'Flow meters, gas detectors, gauges, level, pressure and temperature instruments, positioners, valves and IP converters from Masar Arabia, Saudi Arabia.',
   },
   mechanical: {
-    title: 'Pumps, Valves, Actuators & Expansion Joints',
+    title: 'Expansion Joints, Valves & Actuators',
     description:
-      'Ball joints, expansion joints, pumps, valves and actuators — precision-engineered mechanical components for industrial plants in Saudi Arabia.',
+      'Metallic, rubber and PTFE expansion joints, valves and actuators — precision-engineered mechanical components for industrial plants in Saudi Arabia.',
   },
   'pipe-fittings': {
     title: 'Pipe Fittings, Plates & Alloys Supplier in KSA',

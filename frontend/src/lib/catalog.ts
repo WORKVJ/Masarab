@@ -31,11 +31,129 @@ export interface ProductDetail {
   intro: DetailBlock[];
   /** tabbed sections (benefits, how it works, uses …) */
   sections?: DetailSection[];
-  /** sub-types shown as a photo grid (ball joints, pumps, plates …) */
-  range?: { name: string; image: string }[];
+  /** sub-types shown as a photo grid (expansion joints, plates, fans …) */
+  range?: { name: string; image: string; description?: string }[];
 }
 
+/** Portable ducted fan details: shown on Safety → Portable Ventilation Exhaust Fan Ducted and Cooling → Portable Ventilation / Exhaust Fans. */
+const PORTABLE_FAN_SECTIONS: DetailSection[] = [
+  {
+    "title": "Description",
+    "blocks": [
+      { "type": "heading", "text": "8-16 Inch 220V Portable Ventilation Exhaust Fan Ducted Fan Flexible Duct Small Volume Ventilation Fan" },
+      { "type": "p", "text": "The portable ventilation fan is used along with flexible ventilation ducts to circulate fresh air or remove unwanted air, and it may also be used to maintain a suitable working temperature. Ducts connect to the ventilator through a strap system. It can be used apart from ducts for the same purposes. The steel housing protects the motor and other interior parts, ensuring safe operation." },
+      { "type": "p", "text": "The vent fan can safely be used for air supply and exhaust in deep working spaces where ceiling fans are non applicable, especially for cable maintenance, ship building, municipal underground engineering, and chemical or industrial factories." },
+      { "type": "p", "text": "The ventilator can also be used for drying." },
+      { "type": "gallery", "images": ["/images/masar/live/products/safety-equipment/portable-ventilation-exhaust-fan-ducted-detail.webp"] }
+    ]
+  },
+  {
+    "title": "Product Parameters",
+    "blocks": [
+      {
+        "type": "table",
+        "head": ["Specification (mm)", "Volt (V)", "Cycle (Hz)", "Air Volume Max (m³/min)", "Total Pressure Max (Pa)", "Power (W)", "Rotation Speed (r/min)", "Blade Num"],
+        "rows": [
+          ["PV-20 (8\")", "110/220/240", "50/60", "25 / 35", "250 / 420", "150 / 200", "2900 / 3300", "7"],
+          ["PV-25 (10\")", "110/220/240", "50/60", "45 / 55", "300 / 450", "350 / 400", "2900 / 3300", "7"],
+          ["PV-30 (12\")", "110/220/240", "50/60", "62 / 72", "350 / 500", "550 / 600", "2900 / 3300", "7"],
+          ["PV-35 (14\")", "110/220/240", "50/60", "85 / 102", "380 / 550", "750 / 900", "2900 / 3300", "6"],
+          ["PV-40 (16\")", "110/220/240", "50/60", "128 / 154", "450 / 600", "1100 / 1500", "2900 / 3300", "6"],
+          ["PV-40S (16\")", "110/220/240", "50/60", "96 / 115", "149 / 208", "550 / 750", "1450 / 1750", "8"],
+          ["PV-45 (18\")", "220/240", "50", "225", "798", "1500", "2900", "6"],
+          ["PV-45S (18\")", "110/220/240", "50/60", "133 / 160", "160 / 224", "650 / 850", "1450 / 1750", "8"],
+          ["PV-50 (20\")", "220/240", "50", "330", "986", "2200", "2900", "6"],
+          ["PV-50S (20\")", "110/220/240", "50/60", "175 / 210", "200 / 288", "750 / 1100", "1450 / 1750", "8"]
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Installation Dimensions",
+    "blocks": [
+      { "type": "gallery", "images": ["/images/masar/live/products/safety-equipment/portable-ventilation-exhaust-fan-ducted-dimensions.webp"] },
+      {
+        "type": "table",
+        "head": ["Model", "ΦA", "ΦB", "ΦC", "L", "H", "H1"],
+        "rows": [
+          ["PV-20", "200", "210", "245", "280", "342", "154"],
+          ["PV-25", "250", "260", "598", "315", "373", "178"],
+          ["PV-30", "280", "292", "345", "350", "402", "196"],
+          ["PV-35", "350", "365", "420", "350", "478", "235"],
+          ["PV-40", "395", "415", "475", "400", "518", "281"],
+          ["PV-40(1)", "395", "415", "475", "400", "548", "281"],
+          ["PV-45", "440", "460", "515", "400", "555", "298"],
+          ["PV-50", "490", "515", "570", "400", "592", "307"]
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Detail Images",
+    "blocks": [
+      { "type": "gallery", "images": ["/images/masar/live/products/safety-equipment/portable-ventilation-exhaust-fan-ducted-1.webp", "/images/masar/live/products/safety-equipment/portable-ventilation-exhaust-fan-ducted-2.webp", "/images/masar/live/products/safety-equipment/portable-ventilation-exhaust-fan-ducted-3.webp", "/images/masar/live/products/safety-equipment/portable-ventilation-exhaust-fan-ducted-4.webp", "/images/masar/live/products/safety-equipment/portable-ventilation-exhaust-fan-ducted-5.webp", "/images/masar/live/products/safety-equipment/portable-ventilation-exhaust-fan-ducted-6.webp"] }
+    ]
+  }
+];
+
 export const PRODUCT_DETAILS: ProductDetail[] = [
+  {
+    "slug": "portable-ventilation-exhaust-fans",
+    "category": "cooling",
+    "product": "Portable Ventilation / Exhaust Fans",
+    "intro": [
+      { "type": "p", "text": "Masar Arabia supplies portable ventilation and exhaust fans for fresh-air supply, spot cooling and the extraction of hot, stale or fume-laden air, from portable ducted fans for confined spaces to SODECA wall-mounted, tubular and large-diameter axial fans for plants, workshops, ovens and marine use." },
+      { "type": "list", "items": ["Portable ducted fans, 8–20 inch, with flexible duct", "SODECA wall-mounted and tubular axial fans", "High-temperature and marine-duty versions", "High-efficiency EC (IE5) motor options"] }
+    ],
+    "range": [
+      {
+        "name": "SODECA HEP",
+        "image": "/images/masar/products/cooling-and-frp/sodeca/hep.webp",
+        "description": "Wall-mounted axial fans with a fibreglass-reinforced polyamide impeller and IP65 motor, for air from -25 °C to +60 °C."
+      },
+      {
+        "name": "SODECA HC/EC",
+        "image": "/images/masar/products/cooling-and-frp/sodeca/hc-ec.webp",
+        "description": "Wall-mounted axial fans with a high-efficiency EC (IE5) motor, speed control by 0–10 V or 4–20 mA, and Modbus on three-phase models."
+      },
+      {
+        "name": "SODECA HBA",
+        "image": "/images/masar/products/cooling-and-frp/sodeca/hba.webp",
+        "description": "Bifurcated tubular axial fans with the motor outside the airflow, for air up to 150 °C continuous and 200 °C occasional."
+      },
+      {
+        "name": "SODECA HPX/SEC",
+        "image": "/images/masar/products/cooling-and-frp/sodeca/hpx-sec.webp",
+        "description": "Heavy-duty tubular fans for ovens, dryers and other hot, humid processes, handling air from -25 °C to +120 °C."
+      },
+      {
+        "name": "SODECA HGT",
+        "image": "/images/masar/products/cooling-and-frp/sodeca/hgt.webp",
+        "description": "Large-diameter tubular axial fans with direct-drive motors and 6- or 9-blade cast aluminium impellers at adjustable angles."
+      },
+      {
+        "name": "SODECA HGT/CL",
+        "image": "/images/masar/products/cooling-and-frp/sodeca/hgt-cl.webp",
+        "description": "Long-casing version of the HGT large-diameter tubular fan, with an inspection hatch and adjustable 6- or 9-blade impellers."
+      },
+      {
+        "name": "SODECA CJHGT",
+        "image": "/images/masar/products/cooling-and-frp/sodeca/cjhgt.webp",
+        "description": "Large-diameter tubular axial fans in an acoustically insulated galvanised box, with 6-, 9- or 12-blade impellers."
+      },
+      {
+        "name": "SODECA HGTX",
+        "image": "/images/masar/products/cooling-and-frp/sodeca/hgtx.webp",
+        "description": "Large-diameter tubular axial fans with the motor outside the airflow, for air from -25 °C to +120 °C."
+      },
+      {
+        "name": "SODECA HCT/MAR",
+        "image": "/images/masar/products/cooling-and-frp/sodeca/hct-mar.webp",
+        "description": "Hot-dip galvanised tubular duct extractor fans with marine-service motors, built for ships and offshore installations."
+      }
+    ],
+    "sections": PORTABLE_FAN_SECTIONS
+  },
   {
     "slug": "portable-ventilation-exhaust-fan-ducted",
     "category": "safety",
@@ -46,65 +164,7 @@ export const PRODUCT_DETAILS: ProductDetail[] = [
         "items": ["4–28 inch portable ventilation exhaust fan", "Ducted fan with flexible duct", "Suitable for small volume ventilation", "Voltage: 220 V", "Frequency: 50/60 Hz"]
       }
     ],
-    "sections": [
-      {
-        "title": "Description",
-        "blocks": [
-          { "type": "heading", "text": "8-16 Inch 220V Portable Ventilation Exhaust Fan Ducted Fan Flexible Duct Small Volume Ventilation Fan" },
-          { "type": "p", "text": "The portable ventilation fan is used along with flexible ventilation ducts to circulate fresh air or remove unwanted air, and it may also be used to maintain a suitable working temperature. Ducts connect to the ventilator through a strap system. It can be used apart from ducts for the same purposes. The steel housing protects the motor and other interior parts, ensuring safe operation." },
-          { "type": "p", "text": "The vent fan can safely be used for air supply and exhaust in deep working spaces where ceiling fans are non applicable, especially for cable maintenance, ship building, municipal underground engineering, and chemical or industrial factories." },
-          { "type": "p", "text": "The ventilator can also be used for drying." },
-          { "type": "gallery", "images": ["/images/masar/live/products/safety-equipment/portable-ventilation-exhaust-fan-ducted-detail.webp"] }
-        ]
-      },
-      {
-        "title": "Product Parameters",
-        "blocks": [
-          {
-            "type": "table",
-            "head": ["Specification (mm)", "Volt (V)", "Cycle (Hz)", "Air Volume Max (m³/min)", "Total Pressure Max (Pa)", "Power (W)", "Rotation Speed (r/min)", "Blade Num"],
-            "rows": [
-              ["PV-20 (8\")", "110/220/240", "50/60", "25 / 35", "250 / 420", "150 / 200", "2900 / 3300", "7"],
-              ["PV-25 (10\")", "110/220/240", "50/60", "45 / 55", "300 / 450", "350 / 400", "2900 / 3300", "7"],
-              ["PV-30 (12\")", "110/220/240", "50/60", "62 / 72", "350 / 500", "550 / 600", "2900 / 3300", "7"],
-              ["PV-35 (14\")", "110/220/240", "50/60", "85 / 102", "380 / 550", "750 / 900", "2900 / 3300", "6"],
-              ["PV-40 (16\")", "110/220/240", "50/60", "128 / 154", "450 / 600", "1100 / 1500", "2900 / 3300", "6"],
-              ["PV-40S (16\")", "110/220/240", "50/60", "96 / 115", "149 / 208", "550 / 750", "1450 / 1750", "8"],
-              ["PV-45 (18\")", "220/240", "50", "225", "798", "1500", "2900", "6"],
-              ["PV-45S (18\")", "110/220/240", "50/60", "133 / 160", "160 / 224", "650 / 850", "1450 / 1750", "8"],
-              ["PV-50 (20\")", "220/240", "50", "330", "986", "2200", "2900", "6"],
-              ["PV-50S (20\")", "110/220/240", "50/60", "175 / 210", "200 / 288", "750 / 1100", "1450 / 1750", "8"]
-            ]
-          }
-        ]
-      },
-      {
-        "title": "Installation Dimensions",
-        "blocks": [
-          { "type": "gallery", "images": ["/images/masar/live/products/safety-equipment/portable-ventilation-exhaust-fan-ducted-dimensions.webp"] },
-          {
-            "type": "table",
-            "head": ["Model", "ΦA", "ΦB", "ΦC", "L", "H", "H1"],
-            "rows": [
-              ["PV-20", "200", "210", "245", "280", "342", "154"],
-              ["PV-25", "250", "260", "598", "315", "373", "178"],
-              ["PV-30", "280", "292", "345", "350", "402", "196"],
-              ["PV-35", "350", "365", "420", "350", "478", "235"],
-              ["PV-40", "395", "415", "475", "400", "518", "281"],
-              ["PV-40(1)", "395", "415", "475", "400", "548", "281"],
-              ["PV-45", "440", "460", "515", "400", "555", "298"],
-              ["PV-50", "490", "515", "570", "400", "592", "307"]
-            ]
-          }
-        ]
-      },
-      {
-        "title": "Detail Images",
-        "blocks": [
-          { "type": "gallery", "images": ["/images/masar/live/products/safety-equipment/portable-ventilation-exhaust-fan-ducted-1.webp", "/images/masar/live/products/safety-equipment/portable-ventilation-exhaust-fan-ducted-2.webp", "/images/masar/live/products/safety-equipment/portable-ventilation-exhaust-fan-ducted-3.webp", "/images/masar/live/products/safety-equipment/portable-ventilation-exhaust-fan-ducted-4.webp", "/images/masar/live/products/safety-equipment/portable-ventilation-exhaust-fan-ducted-5.webp", "/images/masar/live/products/safety-equipment/portable-ventilation-exhaust-fan-ducted-6.webp"] }
-        ]
-      }
-    ]
+    "sections": PORTABLE_FAN_SECTIONS
   },
   {
     "slug": "cooling-towers",
@@ -1220,39 +1280,6 @@ export const PRODUCT_DETAILS: ProductDetail[] = [
     ]
   },
   {
-    "slug": "ball-joints",
-    "category": "mechanical",
-    "product": "Ball Joint",
-    "intro": [
-      {
-        "type": "p",
-        "text": "Masar Arabia offers premium quality Ball Joints, Rotary Joints, and Swivel Ball Joints, crafted for unparalleled precision and exceptional performance. Our products are highly reliable as well. Designed to withstand challenging industrial applications, our products assure seamless fluid transfer, mechanical alignment, and long-term durability in high-pressure and high-temperature environments. Whether in Oil & Gas, Power, Water & Desalination, Cement, Steel, or other industries, our products are made to meet rigorous quality standards. Rotary Joint Steam Drivers are manufactured for efficiency, ensuring optimal steam distribution and enhanced performance."
-      },
-      {
-        "type": "p",
-        "text": "Masar Arabia is dedicated to provide innovative products at competitive price. And we always ensure timely delivery. No wonder, Masar Arabia is truly your trusted partner in delivering excellence for your industrial needs."
-      }
-    ],
-    "range": [
-      {
-        "name": "Fourwents Ball Joints",
-        "image": "/images/masar/live/products/mechanical/icons/ball-joints/fourwents-ball-joints.webp"
-      },
-      {
-        "name": "Rotary Joints",
-        "image": "/images/masar/live/products/mechanical/icons/ball-joints/rotory-joints.webp"
-      },
-      {
-        "name": "Swivel Ball Joint",
-        "image": "/images/masar/live/products/mechanical/icons/ball-joints/swvel-ball-joint.webp"
-      },
-      {
-        "name": "Rotary Joint Steam Driver",
-        "image": "/images/masar/live/products/mechanical/icons/ball-joints/rotory-joint-steam-driver.webp"
-      }
-    ]
-  },
-  {
     "slug": "expansion-joints",
     "category": "mechanical",
     "product": "Expansion Joints",
@@ -1294,55 +1321,6 @@ export const PRODUCT_DETAILS: ProductDetail[] = [
       {
         "name": "PTFE Bellows & Belt",
         "image": "/images/masar/live/products/mechanical/icons/expansion-joints/ptfe-bellows-belt.webp"
-      },
-      {
-        "name": "Butterfly Dampers",
-        "image": "/images/masar/live/products/mechanical/icons/expansion-joints/butterfly-dampers.webp"
-      },
-      {
-        "name": "Inlet Vane Dampers",
-        "image": "/images/masar/live/products/mechanical/icons/expansion-joints/inlet-vane-dampers.webp"
-      },
-      {
-        "name": "Slide Gate Dampers",
-        "image": "/images/masar/live/products/mechanical/icons/expansion-joints/slide-gate-dampers.webp"
-      }
-    ]
-  },
-  {
-    "slug": "pumps",
-    "category": "mechanical",
-    "product": "Pumps",
-    "intro": [
-      {
-        "type": "p",
-        "text": "Masar Arabia supplies a diverse range of high-performance Pumps, designed to meet the stringent needs of industrial and process applications. Our selection includes Dynamic Sealing Pumps, Centrifugal Pumps, Torque Flow Pumps, Suction Pumps and Chemical Pumps, made for precision and durability."
-      },
-      {
-        "type": "p",
-        "text": "Whether for fluid handling, chemical transfer, or process optimization, our pumps are designed to deliver reliable performance. Our products are made with cutting-edge technology to ensure efficiency, reduced downtime and durability."
-      }
-    ],
-    "range": [
-      {
-        "name": "Dynamic Sealing Pump",
-        "image": "/images/masar/live/products/mechanical/icons/pumps/dynamic-sealing-pump.webp"
-      },
-      {
-        "name": "Centrifugal Pump",
-        "image": "/images/masar/live/products/mechanical/icons/pumps/chemical-pumps.webp"
-      },
-      {
-        "name": "Torque Flow Pump",
-        "image": "/images/masar/live/products/mechanical/icons/pumps/torque-flow-pump.webp"
-      },
-      {
-        "name": "Suction pump",
-        "image": "/images/masar/live/products/mechanical/icons/pumps/suction-pump.webp"
-      },
-      {
-        "name": "Chemical Pumps",
-        "image": "/images/masar/live/products/mechanical/icons/pumps/chemical-pumps.webp"
       }
     ]
   },
@@ -1416,81 +1394,6 @@ export const PRODUCT_DETAILS: ProductDetail[] = [
       }
     ]
   },
-  {
-    "slug": "sensors",
-    "category": "instrumentation",
-    "product": "Sensors, Accelerometers, Probe Sets, Test & Measurements",
-    "intro": [
-      {
-        "type": "p",
-        "text": "Explore precision and reliability with our sensors, Accelerometers, Probe Sets, and Test & Measurement solutions. It’s engineered for accuracy and these specialized sensors and accelerometers are suitable for observing vibration, motion, and environmental changes across the industries. Our advanced probe sets provide remarkable results in critical testing environments, securing reliable data collection and analysis. Whether you're running laboratory experiments or industrial diagnostics, our cutting-edge test and measurement products are tailored to meet various application needs. Driven by innovative technology these products strengthen the firm to enhance performance and ensure wellness."
-      },
-      {
-        "type": "p",
-        "text": "Masar Arabia is dedicated to provide innovative products at competitive price. And we always ensure timely delivery. No wonder, Masar Arabia is truly your trusted partner in delivering excellence for your industrial needs."
-      }
-    ],
-    "sections": [
-      {
-        "title": "CTC",
-        "blocks": [
-          {
-            "type": "items",
-            "items": [
-              {
-                "name": "Cables & Connectors",
-                "image": "/images/masar/live/products/instrumentation/icons/ctc/cables-connectors.webp"
-              },
-              {
-                "name": "Junction Boxes & Mounting Hardwares",
-                "image": "/images/masar/live/products/instrumentation/icons/ctc/junction-boxes.webp"
-              },
-              {
-                "name": "Sensors, Accelerometers",
-                "image": "/images/masar/live/products/instrumentation/icons/ctc/sensors-accelerometers.webp"
-              },
-              {
-                "name": "Signal Conditioners & Enclosures",
-                "image": "/images/masar/live/products/instrumentation/icons/ctc/signal-conditioners-enclosures.webp"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "title": "PRO",
-        "blocks": [
-          {
-            "type": "items",
-            "items": [
-              {
-                "name": "Hazardous-area Approved Pro Proximity Probe Sets",
-                "image": "/images/masar/live/products/instrumentation/icons/pro/hazardous-area-approved-pro-proximity-probe-sets.webp"
-              },
-              {
-                "name": "Proximity Probe Sets",
-                "image": "/images/masar/live/products/instrumentation/icons/pro/proximity-probe-sets.webp"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "title": "TMP",
-        "blocks": [
-          {
-            "type": "items",
-            "items": [
-              {
-                "name": "Test & Measurement Products",
-                "image": "/images/masar/live/products/instrumentation/icons/tmp/test-measurement-products.webp"
-              }
-            ]
-          }
-        ]
-      }
-    ]
-  }
 ];
 
 export const VALVE_GROUPS = [
@@ -3007,22 +2910,6 @@ export const IMAGE_SIZES: Record<string, [number, number]> = {
     1400,
     791
   ],
-  "/images/masar/live/products/mechanical/icons/ball-joints/fourwents-ball-joints.webp": [
-    300,
-    300
-  ],
-  "/images/masar/live/products/mechanical/icons/ball-joints/rotory-joints.webp": [
-    300,
-    300
-  ],
-  "/images/masar/live/products/mechanical/icons/ball-joints/swvel-ball-joint.webp": [
-    300,
-    300
-  ],
-  "/images/masar/live/products/mechanical/icons/ball-joints/rotory-joint-steam-driver.webp": [
-    300,
-    300
-  ],
   "/images/masar/live/products/mechanical/icons/expansion-joints/metallic-expansion.webp": [
     300,
     300
@@ -3046,34 +2933,6 @@ export const IMAGE_SIZES: Record<string, [number, number]> = {
   "/images/masar/live/products/mechanical/icons/expansion-joints/ptfe-bellows-belt.webp": [
     300,
     300
-  ],
-  "/images/masar/live/products/mechanical/icons/expansion-joints/butterfly-dampers.webp": [
-    300,
-    300
-  ],
-  "/images/masar/live/products/mechanical/icons/expansion-joints/inlet-vane-dampers.webp": [
-    300,
-    300
-  ],
-  "/images/masar/live/products/mechanical/icons/expansion-joints/slide-gate-dampers.webp": [
-    300,
-    300
-  ],
-  "/images/masar/live/products/mechanical/icons/pumps/dynamic-sealing-pump.webp": [
-    345,
-    235
-  ],
-  "/images/masar/live/products/mechanical/icons/pumps/chemical-pumps.webp": [
-    498,
-    339
-  ],
-  "/images/masar/live/products/mechanical/icons/pumps/torque-flow-pump.webp": [
-    345,
-    235
-  ],
-  "/images/masar/live/products/mechanical/icons/pumps/suction-pump.webp": [
-    345,
-    235
   ],
   "/images/masar/live/products/pipefittings/icons/plates-and-sheets/super-alloy.webp": [
     200,
@@ -3110,34 +2969,6 @@ export const IMAGE_SIZES: Record<string, [number, number]> = {
   "/images/masar/live/products/pipefittings/icons/special-fittings/round-bars.webp": [
     201,
     200
-  ],
-  "/images/masar/live/products/instrumentation/icons/ctc/cables-connectors.webp": [
-    201,
-    201
-  ],
-  "/images/masar/live/products/instrumentation/icons/ctc/junction-boxes.webp": [
-    201,
-    201
-  ],
-  "/images/masar/live/products/instrumentation/icons/ctc/sensors-accelerometers.webp": [
-    201,
-    201
-  ],
-  "/images/masar/live/products/instrumentation/icons/ctc/signal-conditioners-enclosures.webp": [
-    201,
-    201
-  ],
-  "/images/masar/live/products/instrumentation/icons/pro/hazardous-area-approved-pro-proximity-probe-sets.webp": [
-    201,
-    201
-  ],
-  "/images/masar/live/products/instrumentation/icons/pro/proximity-probe-sets.webp": [
-    201,
-    201
-  ],
-  "/images/masar/live/products/instrumentation/icons/tmp/test-measurement-products.webp": [
-    201,
-    201
   ],
   "/images/masar/live/products/mechanical/valves/triple-duty-check-valve-angle-type/triple-duty-check-valve-angle-type.webp": [
     370,
@@ -3472,10 +3303,6 @@ export const IMAGE_SIZES: Record<string, [number, number]> = {
     835
   ],
   "/images/masar/live/products/instrumentation/temprature-monitoring.webp": [
-    1250,
-    835
-  ],
-  "/images/masar/live/products/instrumentation/sensors-accelerometers-probe-sets-test-measurements.webp": [
     1250,
     835
   ],
