@@ -6,7 +6,8 @@ import { getSiteContact } from '@/lib/siteSettings';
 import { quoteHref, rangeHref } from '@/lib/routes';
 
 /**
- * Product Range — lines from the client's showroom display board plus the chemical categories and the new fan line,
+ * Product Range — lines from the client's showroom display board plus the instrumentation products, the chemical
+ * categories and the new fan line,
  * laid out like the board: a centred title and one catalogue board (round photo + name per cell) split by hairlines.
  * Each cell opens that product's page (/product-range/<id>, or the product page it points to).
  * Server-rendered and static: hover effects are plain CSS transitions and nothing loops,

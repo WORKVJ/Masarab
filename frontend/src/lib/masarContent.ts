@@ -303,7 +303,7 @@ export const CATEGORIES: Category[] = [
  * Product Range — the 16 lines on the client's showroom display board, in the same 4×4 order.
  * `image` is the product photo shown in the grid (none yet for lines the board has no picture of).
  */
-export type RangeGroup = 'piping' | 'drainage' | 'valves' | 'accessories' | 'chemicals' | 'ventilation';
+export type RangeGroup = 'piping' | 'drainage' | 'valves' | 'accessories' | 'instrumentation' | 'chemicals' | 'ventilation';
 
 export interface RangeProduct {
   id: string;
@@ -314,12 +314,26 @@ export interface RangeProduct {
   focus?: string;
   /** the individual products in this line (chemical categories) */
   items?: string[];
+  /** short text for the line's page (instrumentation lines) */
+  description?: string;
+  /** a related page linked from the line's page */
+  more?: { label: string; href: string };
   /** opens this existing product page instead of a /product-range page */
   href?: string;
 }
 
 const rangeId = (name: string) =>
   name.toLowerCase().replace(/&/g, ' ').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+
+/** The Instrumentation products as Product Range lines (same names, photos and text as the Instrumentation page). */
+const INSTRUMENT_RANGE: RangeProduct[] = (CATEGORIES.find((c) => c.id === 'instrumentation')?.products ?? []).map((p) => ({
+  id: rangeId(p.name),
+  name: p.name,
+  group: 'instrumentation',
+  image: p.image,
+  description: p.description,
+  more: { label: 'Instrument catalogue', href: '/products/instrumentation#instrument-catalogue' },
+}));
 
 /** where the subject sits in a chemical photo, for the round crop on the board */
 const CHEMICAL_FOCUS: Record<string, string> = {
@@ -347,6 +361,7 @@ export const PRODUCT_RANGE: RangeProduct[] = [
   { id: 'copper', image: '/images/products/range/copper.webp', name: 'Copper Pipes & Fittings', group: 'piping' },
   { id: 'metal-valves', image: '/images/products/range/metal-valves.webp', name: 'Metal Valves', group: 'valves' },
   { id: 'fire-fighting', image: '/images/products/range/fire-fighting.webp', name: 'Fire Fighting Valves', group: 'valves' },
+  ...INSTRUMENT_RANGE,
   ...CHEMICAL_RANGE,
   // recently added fan line: opens the Cooling Solutions product page
   {
