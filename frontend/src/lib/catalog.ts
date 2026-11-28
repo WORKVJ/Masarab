@@ -31,8 +31,8 @@ export interface ProductDetail {
   intro: DetailBlock[];
   /** tabbed sections (benefits, how it works, uses …) */
   sections?: DetailSection[];
-  /** sub-types shown as a photo grid (expansion joints, valves …) */
-  range?: { name: string; image: string }[];
+  /** sub-types shown as a photo grid (expansion joints, fans …) */
+  range?: { name: string; image: string; description?: string }[];
 }
 
 /** Portable ducted fan details: shown on Safety → Portable Ventilation Exhaust Fan Ducted and Cooling → Portable Ventilation / Exhaust Fans. */
@@ -102,8 +102,55 @@ export const PRODUCT_DETAILS: ProductDetail[] = [
     "category": "cooling",
     "product": "Portable Ventilation / Exhaust Fans",
     "intro": [
-      { "type": "p", "text": "Masar Arabia supplies portable ventilation and exhaust fans for fresh-air supply, spot cooling and the extraction of hot, stale or fume-laden air in plants, workshops, tanks and other confined spaces." },
-      { "type": "list", "items": ["Portable ducted fans, 8–20 inch, with flexible duct", "Air supply and exhaust where ceiling fans cannot be used", "Steel housing protecting the motor", "110 / 220 / 240 V, 50 / 60 Hz"] }
+      { "type": "p", "text": "Masar Arabia supplies portable ventilation and exhaust fans for fresh-air supply, spot cooling and the extraction of hot, stale or fume-laden air, from portable ducted fans for confined spaces to wall-mounted, tubular and large-diameter axial fans for plants, workshops, ovens and marine use." },
+      { "type": "list", "items": ["Portable ducted fans, 8–20 inch, with flexible duct", "Wall-mounted and tubular axial fans", "High-temperature and marine-duty versions", "High-efficiency EC (IE5) motor options"] }
+    ],
+    "range": [
+      {
+        "name": "Wall-Mounted Axial Fan",
+        "image": "/images/masar/products/cooling-and-frp/axial-fans/wall-mounted-axial-fan.webp",
+        "description": "Wall-mounted axial fans with a fibreglass-reinforced polyamide impeller and IP65 motor, for air from -25 °C to +60 °C."
+      },
+      {
+        "name": "EC Wall-Mounted Axial Fan",
+        "image": "/images/masar/products/cooling-and-frp/axial-fans/ec-wall-mounted-axial-fan.webp",
+        "description": "Wall-mounted axial fans with a high-efficiency EC (IE5) motor, speed control by 0–10 V or 4–20 mA, and Modbus on three-phase models."
+      },
+      {
+        "name": "Bifurcated Axial Fan",
+        "image": "/images/masar/products/cooling-and-frp/axial-fans/bifurcated-axial-fan.webp",
+        "description": "Bifurcated tubular axial fans with the motor outside the airflow, for air up to 150 °C continuous and 200 °C occasional."
+      },
+      {
+        "name": "High-Temperature Tubular Fan",
+        "image": "/images/masar/products/cooling-and-frp/axial-fans/high-temperature-tubular-fan.webp",
+        "description": "Heavy-duty tubular fans for ovens, dryers and other hot, humid processes, handling air from -25 °C to +120 °C."
+      },
+      {
+        "name": "Large-Diameter Tubular Axial Fan",
+        "image": "/images/masar/products/cooling-and-frp/axial-fans/large-diameter-tubular-axial-fan.webp",
+        "description": "Large-diameter tubular axial fans with direct-drive motors and 6- or 9-blade cast aluminium impellers at adjustable angles."
+      },
+      {
+        "name": "Long-Casing Tubular Axial Fan",
+        "image": "/images/masar/products/cooling-and-frp/axial-fans/long-casing-tubular-axial-fan.webp",
+        "description": "Long-casing version of the large-diameter tubular fan, with an inspection hatch and adjustable 6- or 9-blade impellers."
+      },
+      {
+        "name": "Acoustic Box Axial Fan",
+        "image": "/images/masar/products/cooling-and-frp/axial-fans/acoustic-box-axial-fan.webp",
+        "description": "Large-diameter tubular axial fans in an acoustically insulated galvanised box, with 6-, 9- or 12-blade impellers."
+      },
+      {
+        "name": "External-Motor Tubular Fan",
+        "image": "/images/masar/products/cooling-and-frp/axial-fans/external-motor-tubular-fan.webp",
+        "description": "Large-diameter tubular axial fans with the motor outside the airflow, for air from -25 °C to +120 °C."
+      },
+      {
+        "name": "Marine Duct Extractor Fan",
+        "image": "/images/masar/products/cooling-and-frp/axial-fans/marine-duct-extractor-fan.webp",
+        "description": "Hot-dip galvanised tubular duct extractor fans with marine-service motors, built for ships and offshore installations."
+      }
     ],
     "sections": PORTABLE_FAN_SECTIONS
   },

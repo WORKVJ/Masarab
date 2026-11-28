@@ -70,7 +70,7 @@ export const CATEGORY_SEO: Record<string, { title: string; description: string }
   cooling: {
     title: 'FRP Cooling Towers & Fans | Industrial Ventilation',
     description:
-      'Cooling towers, chillers and portable ventilation / exhaust fans for industrial and commercial plants in Saudi Arabia.',
+      'Cooling towers, chillers, portable ventilation / exhaust fans and industrial axial fans for industrial and commercial plants in Saudi Arabia.',
   },
   water: {
     title: 'Water Treatment Systems in Saudi Arabia',

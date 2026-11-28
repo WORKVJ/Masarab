@@ -127,7 +127,7 @@ export const CATEGORIES: Category[] = [
     products: [
       { name: 'Cooling Towers', image: cooling('cooling-towers.webp'), description: 'Energy-efficient cooling towers ensure optimal heat exchange, supporting industrial and HVAC systems with durable designs for maximum performance and cost savings.' },
       { name: 'Chiller', image: cooling('chiller.webp'), description: 'Masar Arabia supplies energy-efficient chillers for precise temperature control for industrial & commercial applications. Ensure reliable performance, reduced energy costs and durability for optimal cooling solutions.' },
-      { name: 'Portable Ventilation / Exhaust Fans', image: safe('portable-ventilation-exhaust-fan-ducted.webp'), description: 'Portable ducted ventilation and exhaust fans for fresh-air supply, spot cooling and the extraction of hot or stale air in plants, workshops and confined spaces.' },
+      { name: 'Portable Ventilation / Exhaust Fans', image: safe('portable-ventilation-exhaust-fan-ducted.webp'), description: 'Portable ducted fans and wall-mounted, tubular and large-diameter axial fans for fresh-air supply, spot cooling and the extraction of hot or stale air in plants, workshops and confined spaces.' },
     ],
   },
   {
@@ -362,13 +362,20 @@ export const PRODUCT_RANGE: RangeProduct[] = [
   { id: 'fire-fighting', image: '/images/products/range/fire-fighting.webp', name: 'Fire Fighting Valves', group: 'valves' },
   ...INSTRUMENT_RANGE,
   ...CHEMICAL_RANGE,
-  // recently added fan line: opens the Cooling Solutions product page
+  // recently added fan lines: they open the Cooling Solutions product page
   {
     id: 'portable-ventilation-fans',
     image: '/images/masar/products/safety-equipment/portable-ventilation-exhaust-fan-ducted.webp',
     name: 'Portable Ventilation / Exhaust Fans',
     group: 'ventilation',
     href: '/products/cooling-solutions/portable-ventilation-exhaust-fans',
+  },
+  {
+    id: 'axial-fans',
+    image: '/images/masar/products/cooling-and-frp/axial-fans/large-diameter-tubular-axial-fan.webp',
+    name: 'Industrial Axial Fans',
+    group: 'ventilation',
+    href: '/products/cooling-solutions/portable-ventilation-exhaust-fans#range',
   },
 ];
 
