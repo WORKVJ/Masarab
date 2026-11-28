@@ -354,7 +354,6 @@ const CHEMICAL_RANGE: RangeProduct[] = (CATEGORIES.find((c) => c.id === 'chemica
 }));
 
 export const PRODUCT_RANGE: RangeProduct[] = [
-  { id: 'pvdf', image: '/images/products/range/pvdf.webp', name: 'PVDF Pipes & Fittings', group: 'piping' },
   { id: 'couplings', image: '/images/products/range/couplings.webp', name: 'Mechanical Coupling & Flange Adaptors', group: 'accessories' },
   { id: 'pressure', image: '/images/products/range/pressure.webp', name: 'Pressure Reducing & Vacuum Breakers', group: 'valves' },
   { id: 'drains', image: '/images/products/range/drains.webp', name: 'Drains', group: 'drainage' },

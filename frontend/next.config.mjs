@@ -53,7 +53,7 @@ const LEGACY_REDIRECTS = [
   ['/products/mechanical/ball-joints', '/products/mechanical'],
   ['/products/mechanical/pumps', '/products/mechanical'],
   ['/products/instrumentation/sensors', '/products/instrumentation'],
-  ['/product-range/:id(manhole|pvc-cpvc|pph-hdpe|ppr|pvc-drainage|abs|adhesives|test-plugs|cast-iron)', '/product-range'],
+  ['/product-range/:id(manhole|pvc-cpvc|pph-hdpe|ppr|pvc-drainage|abs|adhesives|test-plugs|cast-iron|pvdf)', '/product-range'],
   // old instrumentation sub-site
   ['/instrumentation', '/products/instrumentation'],
   ['/instrumentation/:path*', '/products/instrumentation'],
