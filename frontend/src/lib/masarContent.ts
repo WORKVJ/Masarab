@@ -181,7 +181,7 @@ export const CATEGORIES: Category[] = [
       { name: 'Glycol Ethers', image: chem('glycol-ethers-tanks.webp'), description: 'Superior glycol ethers for use in paints, coatings, and advanced cleaning formulations.', items: ['Butyl Glycol (EGBE)', 'Butyl Diglycol (DEGBE)'] },
       { name: 'Inorganic Chemicals', image: chem('inorganic-chemicals-stockpile.webp'), description: 'Industrial inorganic salts and minerals for water treatment, detergents, glass, food processing and chemical manufacturing.', items: ['Sodium Sulphate', 'Sodium Carbonate', 'Calcium Chloride', 'Ammonium Chloride', 'Sodium Metabisulphite'] },
       { name: 'Acids & Alkalis', image: chem('acids-alkalis.webp'), description: 'Industrial acids and alkalis for pH control, cleaning, metal treatment and chemical processing.', items: ['Hydrochloric Acid (HCl)', 'Sulphuric Acid (H₂SO₄)', 'Nitric Acid (HNO₃)', 'Phosphoric Acid (H₃PO₄)', 'Sodium Hydroxide (NaOH)', 'Potassium Hydroxide (KOH)', 'Soda Ash / Sodium Bicarbonate'] },
-      { name: 'Water Treatment Chemicals', image: chem('water-treatment-chemicals.webp'), description: 'Chemicals for disinfection, clarification and scale and corrosion control in cooling, boiler and process water systems.', items: ['Sodium Hypochlorite', 'Coagulants (PAC, Alum)', 'Flocculants (Polymer)', 'Antiscalants', 'Corrosion Inhibitors', 'Biocides', 'Oxygen Scavengers'] },
+      { name: 'Water Treatment Chemicals', image: chem('water-treatment-plant.webp'), description: 'Chemicals for disinfection, clarification and scale and corrosion control in cooling, boiler and process water systems.', items: ['Sodium Hypochlorite', 'Coagulants (PAC, Alum)', 'Flocculants (Polymer)', 'Antiscalants', 'Corrosion Inhibitors', 'Biocides', 'Oxygen Scavengers'] },
     ],
   },
   {
@@ -232,7 +232,7 @@ export const CATEGORIES: Category[] = [
       { name: 'Level Measurements', image: instr('level-measurements.webp'), description: 'Optimize processes with reliable Level Measurement tools, delivering accurate monitoring and control of fluid levels across various applications.' },
       { name: 'Pressure Measurement', image: instr('pressure-measurement.webp'), description: "Achieve superior accuracy and control with Masar Arabia's robust Pressure Measurement instruments, designed for diverse industrial needs." },
       { name: 'Temperature Monitoring', image: instr('temperature-monitoring.webp'), description: 'Maintain operational efficiency with advanced Temperature Monitoring systems, ensuring precise and consistent thermal regulation.' },
-      { name: 'Positioners, Valves & IP Converters', image: instr('positioners-valves-ip-converters.webp'), description: "Maximize control and reliability with Masar Arabia's Positioners, Valves, and IP Converters, engineered for seamless industrial automation." },
+      { name: 'Positioners, Valves & IP Converters', image: instr('positioners-blue.webp'), description: "Maximize control and reliability with Masar Arabia's Positioners, Valves, and IP Converters, engineered for seamless industrial automation." },
     ],
   },
   {
@@ -263,6 +263,7 @@ export const CATEGORIES: Category[] = [
     ],
     image: '/images/masar/safety.webp',
     products: [
+      { name: 'Protective Clothing / Protective Coveralls', image: safe('protective-clothing/protective-clothing.webp'), description: 'Disposable protective coveralls for dust, liquid splash, chemical, biohazard and flame-retardant use, with hoods, sleeve covers, boot covers and aprons.' },
       { name: 'Chemical Cover All', image: safe('chemical-cover-all.webp'), description: "Protect your workforce from hazardous substances with Masar Arabia's durable and reliable Chemical Coveralls, designed for maximum safety and comfort." },
       { name: 'Fall Protection Equipments', image: safe('fall-protection-equipments.webp'), description: "Ensure worker safety at heights with Masar Arabia's advanced Fall Protection Equipment, offering dependable support and enhanced security." },
       { name: 'Fire and Safety Equipment', image: safe('fire-and-safety-equipment.webp'), description: "Be prepared for emergencies with Masar Arabia's Fire and Safety Equipment, meeting the highest industry standards for reliability and effectiveness." },

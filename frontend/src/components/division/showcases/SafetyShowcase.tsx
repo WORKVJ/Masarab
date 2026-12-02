@@ -17,7 +17,7 @@ const HAZARD = 'repeating-linear-gradient(-45deg, #facc15 0 14px, #111827 14px 2
 
 /**
  * Safety — a searchable PPE catalogue with signage-style cards.
- * All 44 products are always in the HTML (extra ones are only CSS-hidden) so search engines see the full range.
+ * All products are always in the HTML (extra ones are only CSS-hidden) so search engines see the full range.
  */
 /** `links`: each product's detail page, or its pre-filled quote form (worked out on the server). */
 export default function SafetyShowcase({
@@ -105,7 +105,7 @@ export default function SafetyShowcase({
                     <span className="text-[13.5px] sm:text-[15px] font-bold leading-snug text-slate-900">{p.name}</span>
                     {p.description && <span className="mt-1.5 text-[13px] leading-relaxed text-slate-500">{p.description}</span>}
                     <span className="mt-auto pt-3 inline-flex items-center gap-1 text-xs font-bold text-[var(--accent)]">
-                      Enquire <ArrowUpRight className="w-3.5 h-3.5 transition-transform group-hover:rotate-45" />
+                      {links[p.name]?.startsWith('/products/') ? 'View details' : 'Enquire'} <ArrowUpRight className="w-3.5 h-3.5 transition-transform group-hover:rotate-45" />
                     </span>
                   </span>
                 </Link>

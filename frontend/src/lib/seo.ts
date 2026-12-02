@@ -100,7 +100,7 @@ export const CATEGORY_SEO: Record<string, { title: string; description: string }
   safety: {
     title: 'Safety Equipment Suppliers in Saudi Arabia',
     description:
-      'Coveralls, fall protection, SCBA, respirators, helmets, gloves, spill kits, fire suits and PPE — 44 safety products from Masar Arabia, Jeddah.',
+      'Coveralls, fall protection, SCBA, respirators, helmets, gloves, spill kits, fire suits and PPE — 45 safety products from Masar Arabia, Jeddah.',
   },
 };
 

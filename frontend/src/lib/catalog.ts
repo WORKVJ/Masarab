@@ -98,6 +98,37 @@ const PORTABLE_FAN_SECTIONS: DetailSection[] = [
 
 export const PRODUCT_DETAILS: ProductDetail[] = [
   {
+    "slug": "protective-clothing",
+    "category": "safety",
+    "product": "Protective Clothing / Protective Coveralls",
+    "intro": [
+      { "type": "p", "text": "Masar Arabia supplies disposable protective coveralls for dust, liquid splash, chemical, biohazard and flame-retardant use, along with hoods, sleeve covers, boot covers and aprons for partial body protection." },
+      { "type": "list", "items": ["Dust and particle coveralls", "Flame-retardant coveralls", "Liquid splash and biohazard coveralls", "Chemical coveralls, up to Type 3 liquid-jet protection", "Hoods, sleeve covers, boot covers and aprons"] }
+    ],
+    "range": [
+      { "name": "Anti-Static Particle Coverall 1000L", "image": "/images/masar/products/safety-equipment/protective-clothing/particle-coverall-1000l.webp", "description": "Breathable anti-static coverall for fine dust, asbestos work, grinding, sand blasting and powder coating. Type 5/6. White or blue." },
+      { "name": "Particle Coverall 1000L-NA", "image": "/images/masar/products/safety-equipment/protective-clothing/particle-coverall-1000l.webp", "description": "Non-anti-static version of the 1000L for dust, asbestos work, construction, mining and waste cleaning. Type 5/6. White or blue." },
+      { "name": "Flame-Retardant Coverall 1000FR", "image": "/images/masar/products/safety-equipment/protective-clothing/flame-retardant-coverall-1000fr.webp", "description": "Limited flame-spread coverall (EN ISO 14116 Index 1) with light chemical spray protection, for oil and gas, welding and railway work. Type 5/6. Must be worn over Index 2 or 3 clothing, never directly on the skin." },
+      { "name": "Liquid Splash Coverall 1800", "image": "/images/masar/products/safety-equipment/protective-clothing/liquid-splash-coverall-1800.webp", "description": "Breathable coverall for oil and liquid splash in chemical plants, painting, cleaning and food industries. Type 5/6, EN 14126. White." },
+      { "name": "Breathable-Back Coverall 1800B", "image": "/images/masar/products/safety-equipment/protective-clothing/breathable-back-coverall-1800b.webp", "description": "Liquid splash protection at the front with a breathable back. Type 5/6. White." },
+      { "name": "Taped-Seam Coverall 1800T", "image": "/images/masar/products/safety-equipment/protective-clothing/taped-seam-coverall-1800t.webp", "description": "Breathable, low-lint coverall with liquid-proof taped seams for heavier liquid spray. Type 4/5/6, EN 14126. White with blue tape." },
+      { "name": "Biohazard Coverall 2000", "image": "/images/masar/products/safety-equipment/protective-clothing/biohazard-coverall-2000.webp", "description": "Oil, liquid splash and infective-agent protection for disease control, pharmaceutical and cleanroom work. Type 5/6, EN 14126. White." },
+      { "name": "Breathable-Back Coverall 2000B", "image": "/images/masar/products/safety-equipment/protective-clothing/breathable-back-coverall-2000b.webp", "description": "Front protection against heavy liquid splash and oil, with a breathable back. Type 5/6. White." },
+      { "name": "Taped-Seam Biohazard Coverall 3000T", "image": "/images/masar/products/safety-equipment/protective-clothing/taped-seam-biohazard-coverall-3000t.webp", "description": "Taped seams against heavy liquid spray, pesticides and infective agents. Type 4/5/6, EN 14126. White with blue tape." },
+      { "name": "Chemical Coverall 4000S", "image": "/images/masar/products/safety-equipment/protective-clothing/chemical-coverall-4000s.webp", "description": "Lightweight chemical-resistant coverall with a wide face opening for respirators and an adhesive zip flap. Type 5/6, EN 14126. Yellow." },
+      { "name": "Chemical Jet Coverall 4000", "image": "/images/masar/products/safety-equipment/protective-clothing/chemical-jet-coverall-4000.webp", "description": "Chemical-proof taped seams against pressurised liquid jets, for tank cleaning, refineries and shutdown work. Type 3/4/5/6, EN 14126. Yellow." },
+      { "name": "Heavy-Duty Chemical Coverall 5000", "image": "/images/masar/products/safety-equipment/protective-clothing/heavy-chemical-coverall-5000.webp", "description": "Multilayer film coverall for jets of highly toxic chemicals, for decontamination, petrochemical and refinery work. Type 3/4/5, EN 14126. White / silver." },
+      { "name": "Protective Hood", "image": "/images/masar/products/safety-equipment/protective-clothing/protective-hood.webp", "description": "Yellow hood with an elasticated face opening." },
+      { "name": "Sleeve Cover – White", "image": "/images/masar/products/safety-equipment/protective-clothing/sleeve-cover-white.webp", "description": "Arm cover with elasticated openings at the upper arm and wrist." },
+      { "name": "Sleeve Cover – Yellow", "image": "/images/masar/products/safety-equipment/protective-clothing/sleeve-cover-yellow.webp", "description": "Arm cover in yellow with elasticated openings at the upper arm and wrist." },
+      { "name": "Anti-Slip Boot Cover – White", "image": "/images/masar/products/safety-equipment/protective-clothing/boot-cover-white.webp", "description": "Calf-high boot cover with an elasticated opening and anti-slip sole." },
+      { "name": "Anti-Slip Boot Cover – Yellow", "image": "/images/masar/products/safety-equipment/protective-clothing/boot-cover-yellow.webp", "description": "Calf-high boot cover in yellow with an elasticated opening and anti-slip sole." },
+      { "name": "Sleeve Apron – White", "image": "/images/masar/products/safety-equipment/protective-clothing/sleeve-apron-white.webp", "description": "Long-sleeved apron for front protection, with adjustable waist ties." },
+      { "name": "Sleeve Apron – Yellow", "image": "/images/masar/products/safety-equipment/protective-clothing/sleeve-apron-yellow.webp", "description": "Long-sleeved apron in yellow for front protection, with adjustable waist ties." },
+      { "name": "Chemical Apron", "image": "/images/masar/products/safety-equipment/protective-clothing/chemical-apron.webp", "description": "Yellow apron for front protection, with a neck loop and adjustable waist ties." }
+    ]
+  },
+  {
     "slug": "portable-ventilation-exhaust-fans",
     "category": "cooling",
     "product": "Portable Ventilation / Exhaust Fans",
@@ -3200,7 +3231,7 @@ export const IMAGE_SIZES: Record<string, [number, number]> = {
     1250,
     835
   ],
-  "/images/masar/products/instrumentation/positioners-valves-ip-converters.webp": [
+  "/images/masar/products/instrumentation/positioners-blue.webp": [
     1250,
     835
   ],
