@@ -86,6 +86,8 @@ export interface CategoryProduct {
   image?: string;
   /** the individual products in this category (shown as a list on the card) */
   items?: string[];
+  /** sub-heading the product is listed under on its division page */
+  group?: string;
 }
 
 export interface Category {
@@ -169,15 +171,15 @@ export const CATEGORIES: Category[] = [
       { name: 'Alcohols', image: chem('alcohols.webp'), description: 'Offering a wide range of industrial-grade alcohols, ensuring quality and consistency for chemical, pharmaceutical, and manufacturing applications.', items: ['Methanol', 'Ethanol', 'Isopropyl Alcohol (IPA)', 'n-Butanol'] },
       { name: 'Aromatics', image: chem('aromatics.webp'), description: 'High-purity aromatic solvents designed for industries requiring precision in chemical formulations and manufacturing processes.', items: ['Toluene', 'Xylene (Mixed / o-Xylene)', 'Ethylbenzene', 'Styrene Monomer', 'Aromatic Solvent 100'] },
       { name: 'Ketones', image: chem('ketones.webp'), description: 'Reliable ketone solutions tailored for industrial coatings, adhesives, and chemical synthesis needs.', items: ['Acetone', 'Methyl Ethyl Ketone (MEK)', 'Methyl Isobutyl Ketone', 'Cyclohexanone'] },
-      { name: 'Oleo Chemicals', image: chem('oleo-chemicals.webp'), description: 'Sustainable oleo chemicals, ideal for industrial applications in lubricants, surfactants, and personal care products.', items: ['Glycerine'] },
-      { name: 'Chlorinated Solvents', image: chem('chlorinated-solvents.webp'), description: 'Premium chlorinated solvents engineered for cleaning, degreasing, and advanced chemical processing.', items: ['Methylene Chloride (DCM)', 'Trichloroethylene (TCE)', 'Perchloroethylene (PCE)', 'Chloroform'] },
-      { name: 'Esters', image: chem('esters.webp'), description: 'Top-quality esters perfect for use in industrial formulations like coatings, adhesives, and plastic manufacturing.', items: ['Ethyl Acetate', 'Butyl Acetate', 'Methyl Acetate', 'Isopropyl Acetate', 'Methyl Methacrylate (MMA)'] },
+      { name: 'Oleo Chemicals', image: chem('oleo-chemicals-industrial.webp'), description: 'Sustainable oleo chemicals, ideal for industrial applications in lubricants, surfactants, and personal care products.', items: ['Glycerine'] },
+      { name: 'Chlorinated Solvents', image: chem('chlorinated-solvents-drums.webp'), description: 'Premium chlorinated solvents engineered for cleaning, degreasing, and advanced chemical processing.', items: ['Methylene Chloride (DCM)', 'Trichloroethylene (TCE)', 'Perchloroethylene (PCE)', 'Chloroform'] },
+      { name: 'Esters', image: chem('esters-plant.webp'), description: 'Top-quality esters perfect for use in industrial formulations like coatings, adhesives, and plastic manufacturing.', items: ['Ethyl Acetate', 'Butyl Acetate', 'Methyl Acetate', 'Isopropyl Acetate', 'Methyl Methacrylate (MMA)'] },
       { name: 'Aliphatics', image: chem('aliphatics.webp'), description: 'High-performance aliphatic solvents catering to the needs of paints, coatings, and agrochemical industries.', items: ['n-Hexane', 'n-Heptane', 'White Spirit'] },
       { name: 'Plasticizers', image: chem('plasticizers.webp'), description: 'Durable plasticizers enhancing flexibility, durability, and resilience in a variety of industrial plastic products.', items: ['DOP (DEHP)', 'DOTP', 'DINP', 'DBP', 'DOA'] },
       { name: 'Glycols', image: chem('glycols.webp'), description: 'Industrial-grade glycols for applications in antifreeze, resins, and diverse chemical formulations.', items: ['Mono Ethylene Glycol (MEG)', 'Diethylene Glycol (DEG)', 'Triethylene Glycol (TEG)', 'Propylene Glycol (PG)', 'Butylene Glycol'] },
-      { name: 'Other Chemicals', image: chem('other-chemicals.webp'), description: 'Comprehensive chemical solutions for diverse industrial needs, ensuring quality and reliability.', items: ['EDTA-2Na', 'Sodium Metabisulphite', 'Process Additives', 'Surfactants'] },
-      { name: 'Glycol Ethers', image: chem('glycol-ethers.webp'), description: 'Superior glycol ethers for use in paints, coatings, and advanced cleaning formulations.', items: ['Butyl Glycol (EGBE)', 'Butyl Diglycol (DEGBE)'] },
-      { name: 'Inorganic Chemicals', image: chem('inorganic-chemicals.webp'), description: 'Industrial inorganic salts and minerals for water treatment, detergents, glass, food processing and chemical manufacturing.', items: ['Sodium Sulphate', 'Sodium Carbonate', 'Calcium Chloride', 'Ammonium Chloride', 'Sodium Metabisulphite'] },
+      { name: 'Other Chemicals', image: chem('other-chemicals-big-bags.webp'), description: 'Comprehensive chemical solutions for diverse industrial needs, ensuring quality and reliability.', items: ['EDTA-2Na', 'Sodium Metabisulphite', 'Process Additives', 'Surfactants'] },
+      { name: 'Glycol Ethers', image: chem('glycol-ethers-tanks.webp'), description: 'Superior glycol ethers for use in paints, coatings, and advanced cleaning formulations.', items: ['Butyl Glycol (EGBE)', 'Butyl Diglycol (DEGBE)'] },
+      { name: 'Inorganic Chemicals', image: chem('inorganic-chemicals-stockpile.webp'), description: 'Industrial inorganic salts and minerals for water treatment, detergents, glass, food processing and chemical manufacturing.', items: ['Sodium Sulphate', 'Sodium Carbonate', 'Calcium Chloride', 'Ammonium Chloride', 'Sodium Metabisulphite'] },
       { name: 'Acids & Alkalis', image: chem('acids-alkalis.webp'), description: 'Industrial acids and alkalis for pH control, cleaning, metal treatment and chemical processing.', items: ['Hydrochloric Acid (HCl)', 'Sulphuric Acid (H₂SO₄)', 'Nitric Acid (HNO₃)', 'Phosphoric Acid (H₃PO₄)', 'Sodium Hydroxide (NaOH)', 'Potassium Hydroxide (KOH)', 'Soda Ash / Sodium Bicarbonate'] },
       { name: 'Water Treatment Chemicals', image: chem('water-treatment-chemicals.webp'), description: 'Chemicals for disinfection, clarification and scale and corrosion control in cooling, boiler and process water systems.', items: ['Sodium Hypochlorite', 'Coagulants (PAC, Alum)', 'Flocculants (Polymer)', 'Antiscalants', 'Corrosion Inhibitors', 'Biocides', 'Oxygen Scavengers'] },
     ],
@@ -199,6 +201,16 @@ export const CATEGORIES: Category[] = [
       { name: 'Relay for Tapchanger control & Transform Monitoring', image: elec('Relay-for-Tapchanger-control-and-Transform-Monitoring.webp'), description: 'Precision relays for tap changer control and transformer monitoring offer accurate regulation and enhanced system performance for electrical networks.' },
       { name: 'Breakers & Relay Module', image: elec('Breakers-And-Relay-Module.webp'), description: 'High-quality breakers and relay modules provide robust circuit protection and reliable control, ensuring safe and efficient electrical operations.' },
       { name: 'VFD & MCB', image: elec('VFD-and-MCB.webp'), description: 'Versatile Variable Frequency Drives (VFD) and Miniature Circuit Breakers (MCB) deliver efficient motor control and protection for industrial systems.' },
+      // LED flood lights (client request, names from the supplier's page)
+      { name: '1500W LED Flood Light', image: elec('led/led-flood-1500w.webp'), group: 'LED Flood Lights', description: '1500W LED flood light.' },
+      { name: '300W S-1 Series LED Flood Light', image: elec('led/led-flood-300w.webp'), group: 'LED Flood Lights', description: '300W LED flood light from the S-1 series.' },
+      { name: '200W Outdoor LED Flood Light', image: elec('led/led-flood-200w.webp'), group: 'LED Flood Lights', description: '200W LED flood light for outdoor use.' },
+      { name: '960W Tennis Court LED Flood Light', image: elec('led/led-flood-tennis-960w.webp'), group: 'LED Flood Lights', description: '960W LED flood light for tennis courts.' },
+      { name: '1200W Outdoor LED Flood Light', image: elec('led/led-flood-1200w.webp'), group: 'LED Flood Lights', description: '1200W LED flood light for outdoor use.' },
+      { name: 'Anti-Corrosion Marine LED Flood Light (C5M)', image: elec('led/led-flood-marine.webp'), group: 'LED Flood Lights', description: 'C5M anti-corrosion LED flood light for marine use.' },
+      { name: '600W Circular LED High Mast Light', image: elec('led/led-high-mast-600w.webp'), group: 'LED Flood Lights', description: '19 inch circular LED high mast light, 600W.' },
+      { name: '1000W Waterproof LED Flood Light', image: elec('led/led-flood-1000w.webp'), group: 'LED Flood Lights', description: '1000W waterproof LED flood light.' },
+      { name: '1200W High-Power LED Spotlight', image: elec('led/led-spotlight-1200w.webp'), group: 'LED Flood Lights', description: '1200W high-power LED spotlight.' },
     ],
   },
   {
@@ -337,9 +349,7 @@ const INSTRUMENT_RANGE: RangeProduct[] = (CATEGORIES.find((c) => c.id === 'instr
 
 /** where the subject sits in a chemical photo, for the round crop on the board */
 const CHEMICAL_FOCUS: Record<string, string> = {
-  'Oleo Chemicals': '30% 50%',
   Plasticizers: '0% 50%',
-  'Inorganic Chemicals': '35% 60%',
   Ketones: '55% 50%',
 };
 

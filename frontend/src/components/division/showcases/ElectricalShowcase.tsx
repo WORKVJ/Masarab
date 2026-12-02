@@ -11,6 +11,8 @@ const SCREWS = ['top-2.5 left-2.5', 'top-2.5 right-2.5', 'bottom-2.5 left-2.5', 
 /** Electrical — a dark switchgear panel: each product is a mounted module with a status lamp. */
 export default function ElectricalShowcase({ category }: { category: Category }) {
   const t = DIVISION_THEMES.electrical;
+  const main = category.products.filter((p) => !p.group);
+  const groups = [...new Set(category.products.flatMap((p) => p.group ?? []))];
   return (
     <section id="products" data-label="Products" style={themeVars(themeColors(t))} className="relative py-20 sm:py-28 bg-[#0b0f14] text-white overflow-hidden">
       <div aria-hidden="true" className="absolute inset-0 opacity-[0.06] pointer-events-none" style={{ backgroundImage: t.pattern, backgroundSize: t.patternSize }} />
@@ -36,7 +38,7 @@ export default function ElectricalShowcase({ category }: { category: Category })
         {/* the panel */}
         <div data-anim="up" className="mt-12 sm:mt-14 rounded-[28px] p-3 sm:p-4 bg-gradient-to-b from-[#1b222c] to-[#11161d] border border-white/10 shadow-[0_40px_80px_-40px_rgba(0,0,0,0.9)]">
           <ul className="grid md:grid-cols-2 gap-3 sm:gap-4">
-            {category.products.map((p, i) => (
+            {main.map((p, i) => (
               <li key={p.name}>
                 <Link
                   href={quoteHref(p.name)}
@@ -68,6 +70,38 @@ export default function ElectricalShowcase({ category }: { category: Category })
             ))}
           </ul>
         </div>
+
+        {/* grouped products (LED flood lights): product shots on white, in full */}
+        {groups.map((g) => (
+          <div key={g} className="mt-14 sm:mt-16">
+            <h3 className="text-2xl sm:text-3xl font-black uppercase tracking-tight">{g}</h3>
+            <ul className="mt-6 grid grid-cols-1 min-[480px]:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
+              {category.products
+                .filter((p) => p.group === g)
+                .map((p) => (
+                  <li key={p.name}>
+                    <Link
+                      href={quoteHref(p.name)}
+                      className="group flex flex-col h-full rounded-[20px] p-4 bg-[#0e1319] border border-white/[0.07] hover:border-[var(--accent-light)]/50 transition-colors"
+                    >
+                      <span className="relative block w-full aspect-[4/3] rounded-xl overflow-hidden bg-white">
+                        {p.image && (
+                          <Image src={p.image} alt={p.name} fill sizes="(min-width: 1024px) 30vw, (min-width: 480px) 45vw, 92vw" className="object-contain p-2 transition-[scale] duration-500 group-hover:scale-105" />
+                        )}
+                      </span>
+                      <span className="mt-4 text-base font-bold leading-snug">{p.name}</span>
+                      <span className="mt-1.5 text-[13px] leading-relaxed text-white/55">{p.description}</span>
+                      <span className="mt-auto pt-4">
+                        <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--accent-light)] text-slate-950 px-4 py-2 text-xs font-bold">
+                          Enquire <ArrowUpRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover:rotate-45" />
+                        </span>
+                      </span>
+                    </Link>
+                  </li>
+                ))}
+            </ul>
+          </div>
+        ))}
       </div>
     </section>
   );

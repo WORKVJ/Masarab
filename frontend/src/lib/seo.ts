@@ -85,7 +85,7 @@ export const CATEGORY_SEO: Record<string, { title: string; description: string }
   electrical: {
     title: 'Electrical Equipment & Gratings Supplier in KSA',
     description:
-      'Battery chargers, relays, breakers, VFDs and MCBs, plus FRP, steel and stainless steel gratings, handrails and ladders for plants in Saudi Arabia.',
+      'Battery chargers, relays, breakers, VFDs, MCBs and LED flood lights, plus FRP, steel and stainless steel gratings and handrails in Saudi Arabia.',
   },
   instrumentation: {
     title: 'Precision Instruments & Industrial Instrumentation',

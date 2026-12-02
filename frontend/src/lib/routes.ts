@@ -14,7 +14,6 @@ export const NAV: NavItem[] = [
   { href: '/products', label: 'Products', dropdown: true },
   { href: '/product-range', label: 'Product Range' },
   { href: '/industries', label: 'Industries' },
-  { href: '/brands', label: 'Brands' },
   { href: '/clients', label: 'Clients' },
   { href: '/blog', label: 'Blog' },
   { href: '/contact', label: 'Contact' },
