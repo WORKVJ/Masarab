@@ -71,11 +71,11 @@ class SiteSettings(models.Model):
     phone_display = models.CharField(max_length=40, default='+966 12 657 6896', help_text="As shown, e.g. +966 12 657 6896")
     email = models.EmailField(default='info@masararabia.com')
     address = models.TextField(
-        default='Othman Bin Afan Street\nPO Box No. 16301\nJeddah 22234, Saudi Arabia',
+        default='Dammam\nEastern Province\nKSA',
         help_text="One line per row",
     )
-    map_url = models.URLField(blank=True, default='https://maps.app.goo.gl/RAB2YFVWJQF3d8QG6')
-    whatsapp = models.CharField(max_length=40, blank=True, help_text="Number with country code, e.g. +966 55 123 4567")
+    map_url = models.URLField(blank=True, default='https://www.google.com/maps/search/?api=1&query=Dammam%2C+Eastern+Province%2C+Saudi+Arabia')
+    whatsapp = models.CharField(max_length=40, blank=True, default='+966 56 595 7433', help_text="Number with country code, e.g. +966 55 123 4567")
     working_hours = models.CharField(max_length=150, blank=True, help_text="e.g. Sun – Thu, 8:00 AM – 5:00 PM")
     facebook = models.URLField(blank=True, default='https://www.facebook.com/people/Masar-Arabia/100091987398412/')
     instagram = models.URLField(blank=True, default='https://www.instagram.com/masararabia/')

@@ -85,7 +85,7 @@ export const CATEGORY_SEO: Record<string, { title: string; description: string }
   electrical: {
     title: 'Electrical Equipment & Gratings Supplier in KSA',
     description:
-      'Battery chargers, relays, breakers, VFDs, MCBs and LED flood lights, plus FRP, steel and stainless steel gratings and handrails in Saudi Arabia.',
+      'LED flood lights, high mast lights and spotlights, plus FRP, steel and stainless steel gratings and handrails in Saudi Arabia.',
   },
   instrumentation: {
     title: 'Precision Instruments & Industrial Instrumentation',
@@ -100,7 +100,7 @@ export const CATEGORY_SEO: Record<string, { title: string; description: string }
   safety: {
     title: 'Safety Equipment Suppliers in Saudi Arabia',
     description:
-      'Coveralls, fall protection, SCBA, respirators, helmets, gloves, spill kits, fire suits and PPE — 45 safety products from Masar Arabia, Jeddah.',
+      'Coveralls, fall protection, SCBA, respirators, helmets, gloves, spill kits, fire suits and PPE — 45 safety products from Masar Arabia, Dammam.',
   },
 };
 
@@ -122,9 +122,8 @@ export function siteJsonLd(description: string, contact: SiteContact = DEFAULT_C
       telephone: tel,
       address: {
         '@type': 'PostalAddress',
-        streetAddress: contact.addressLines.slice(0, -1).join(', ') || contact.addressLines.join(', '),
-        addressLocality: 'Jeddah',
-        postalCode: '22234',
+        addressLocality: 'Dammam',
+        addressRegion: 'Eastern Province',
         addressCountry: 'SA',
       },
       areaServed: { '@type': 'Country', name: 'Saudi Arabia' },

@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
-import { ArrowUp, Mail, PhoneCall, RotateCcw, X } from 'lucide-react';
+import { ArrowUp, Mail, MessageCircle, PhoneCall, RotateCcw, X } from 'lucide-react';
 import { CATEGORIES } from '@/lib/masarContent';
 import { useContact } from '@/components/SiteContactProvider';
 import { submitContact } from '@/lib/api';
@@ -170,6 +170,22 @@ Phone: ${form.phone}` : ''}
 ${form.message}`;
   const mailto = `mailto:${CONTACT.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(mailBody)}`;
 
+  // WhatsApp: opens a chat with the team, the visitor's topic already written
+  const waText = ['Hello Masar Arabia,', form.topic ? `${subject}.` : 'I have an enquiry.'].join(' ');
+  const waHref = CONTACT.whatsappHref ? `${CONTACT.whatsappHref}?text=${encodeURIComponent(waText)}` : '';
+  const waButton = (cls: string) =>
+    waHref && (
+      <a
+        href={waHref}
+        target="_blank"
+        rel="noopener noreferrer"
+        className={`h-11 px-4 inline-flex items-center justify-center gap-2 rounded-full bg-[#25D366] text-sm font-bold text-white hover:bg-[#1ebe5a] transition-colors ${cls}`}
+      >
+        <MessageCircle className="w-4 h-4" />
+        Chat on WhatsApp
+      </a>
+    );
+
   const prompt = PROMPTS[step];
   const waiting = typing || step === 'sending';
 
@@ -183,7 +199,9 @@ ${form.message}`;
         </span>
         <span className="min-w-0 flex-1 leading-tight">
           <span className="block text-sm font-bold">Masar Arabia</span>
-          <span className="block text-[11px] text-sky-100/80">Send us a message — we reply by email</span>
+          <span className="block text-[11px] text-sky-100/80">
+            {CONTACT.whatsappHref ? 'Send us a message here or on WhatsApp' : 'Send us a message — we reply by email'}
+          </span>
         </span>
         <button
           onClick={onClose}
@@ -340,6 +358,7 @@ ${form.message}`;
                 <Mail className="w-4 h-4" /> Email it to us
               </a>
             )}
+            {waButton('')}
             <a href={CONTACT.phoneHref} className="h-11 px-4 inline-flex items-center justify-center gap-2 rounded-full border border-slate-200 text-sm font-bold text-slate-700 hover:border-sky-300 transition-colors">
               <PhoneCall className="w-4 h-4 text-[#0d7cae]" /> Call
             </a>
@@ -349,6 +368,7 @@ ${form.message}`;
           </div>
         )}
 
+        {(step === 'topic' || step === 'category') && !typing && waButton('w-full mb-2')}
         {(step === 'topic' || step === 'category') && !typing && (
           <p className="text-center text-[11px] text-slate-400">
             Or email <a href={`mailto:${CONTACT.email}`} className="text-[#0d7cae] font-semibold">{CONTACT.email}</a>

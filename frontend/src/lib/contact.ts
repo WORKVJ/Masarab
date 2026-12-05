@@ -20,8 +20,8 @@ export interface SiteContact {
 /** Built-in values: used when the backend can't be reached, and for any required field left empty. */
 export const DEFAULT_CONTACT: SiteContact = {
   ...CONTACT,
-  whatsapp: '',
-  whatsappHref: '',
+  whatsapp: '+966 56 595 7433',
+  whatsappHref: 'https://wa.me/966565957433',
   workingHours: '',
   linkedin: '',
   contactIntro: CONTACT_PAGE.text,

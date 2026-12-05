@@ -19,7 +19,7 @@ const CATEGORY_DESC: Record<string, string> = {
   cooling: 'Cooling Towers, Chillers & Ventilation Fans',
   water: 'EDI, EDR & Membrane Degassing',
   chemical: 'Alcohols, Aromatics & Ketones',
-  electrical: 'Gratings, Breakers & VFDs',
+  electrical: 'Gratings & LED Flood Lights',
   instrumentation: 'Flow, Gas, Gauges & Test Instruments',
   mechanical: 'Expansion Joints, Valves & Actuators',
   safety: 'PPE, Fall Protection & FR Gear',

@@ -36,6 +36,7 @@ export default function ElectricalShowcase({ category }: { category: Category })
         />
 
         {/* the panel */}
+        {main.length > 0 && (
         <div data-anim="up" className="mt-12 sm:mt-14 rounded-[28px] p-3 sm:p-4 bg-gradient-to-b from-[#1b222c] to-[#11161d] border border-white/10 shadow-[0_40px_80px_-40px_rgba(0,0,0,0.9)]">
           <ul className="grid md:grid-cols-2 gap-3 sm:gap-4">
             {main.map((p, i) => (
@@ -70,10 +71,11 @@ export default function ElectricalShowcase({ category }: { category: Category })
             ))}
           </ul>
         </div>
+        )}
 
         {/* grouped products (LED flood lights): product shots on white, in full */}
         {groups.map((g) => (
-          <div key={g} className="mt-14 sm:mt-16">
+          <div key={g} className={main.length > 0 ? 'mt-14 sm:mt-16' : 'mt-12 sm:mt-14'}>
             <h3 className="text-2xl sm:text-3xl font-black uppercase tracking-tight">{g}</h3>
             <ul className="mt-6 grid grid-cols-1 min-[480px]:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
               {category.products

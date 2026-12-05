@@ -9,11 +9,11 @@
 
 export const CONTACT = {
   company: 'Masar Arabia First Trading Company',
-  addressLines: ['Othman Bin Afan Street', 'PO Box No. 16301', 'Jeddah 22234, Saudi Arabia'],
+  addressLines: ['Dammam', 'Eastern Province', 'KSA'],
   phoneDisplay: '+966 12 657 6896',
   phoneHref: 'tel:+966126576896',
   email: 'info@masararabia.com',
-  mapUrl: 'https://maps.app.goo.gl/RAB2YFVWJQF3d8QG6',
+  mapUrl: 'https://www.google.com/maps/search/?api=1&query=Dammam%2C+Eastern+Province%2C+Saudi+Arabia',
   facebook: 'https://www.facebook.com/people/Masar-Arabia/100091987398412/',
   instagram: 'https://www.instagram.com/masararabia/',
 };
@@ -127,8 +127,8 @@ export const CATEGORIES: Category[] = [
     ],
     image: '/images/masar/cooling-and-frp.webp',
     products: [
-      { name: 'Cooling Towers', image: cooling('cooling-towers.webp'), description: 'Energy-efficient cooling towers ensure optimal heat exchange, supporting industrial and HVAC systems with durable designs for maximum performance and cost savings.' },
-      { name: 'Chiller', image: cooling('chiller.webp'), description: 'Masar Arabia supplies energy-efficient chillers for precise temperature control for industrial & commercial applications. Ensure reliable performance, reduced energy costs and durability for optimal cooling solutions.' },
+      { name: 'Cooling Towers', image: cooling('cooling-towers-rooftop.webp'), description: 'Energy-efficient cooling towers ensure optimal heat exchange, supporting industrial and HVAC systems with durable designs for maximum performance and cost savings.' },
+      { name: 'Chiller', image: cooling('chiller-rooftop-fans.webp'), description: 'Masar Arabia supplies energy-efficient chillers for precise temperature control for industrial & commercial applications. Ensure reliable performance, reduced energy costs and durability for optimal cooling solutions.' },
       { name: 'Portable Ventilation / Exhaust Fans', image: safe('portable-ventilation-exhaust-fan-ducted.webp'), description: 'Portable ducted fans and wall-mounted, tubular and large-diameter axial fans for fresh-air supply, spot cooling and the extraction of hot or stale air in plants, workshops and confined spaces.' },
     ],
   },
@@ -197,10 +197,6 @@ export const CATEGORIES: Category[] = [
     ],
     image: '/images/masar/electrical.webp',
     products: [
-      { name: 'Battery Chargers & Cables', image: elec('battery-charges-cables.webp'), description: 'Reliable battery chargers and durable cables from Masar Arabia ensure consistent power supply and efficient energy management for diverse applications.' },
-      { name: 'Relay for Tapchanger control & Transform Monitoring', image: elec('Relay-for-Tapchanger-control-and-Transform-Monitoring.webp'), description: 'Precision relays for tap changer control and transformer monitoring offer accurate regulation and enhanced system performance for electrical networks.' },
-      { name: 'Breakers & Relay Module', image: elec('Breakers-And-Relay-Module.webp'), description: 'High-quality breakers and relay modules provide robust circuit protection and reliable control, ensuring safe and efficient electrical operations.' },
-      { name: 'VFD & MCB', image: elec('VFD-and-MCB.webp'), description: 'Versatile Variable Frequency Drives (VFD) and Miniature Circuit Breakers (MCB) deliver efficient motor control and protection for industrial systems.' },
       // LED flood lights (client request, names from the supplier's page)
       { name: '1500W LED Flood Light', image: elec('led/led-flood-1500w.webp'), group: 'LED Flood Lights', description: '1500W LED flood light.' },
       { name: '300W S-1 Series LED Flood Light', image: elec('led/led-flood-300w.webp'), group: 'LED Flood Lights', description: '300W LED flood light from the S-1 series.' },
