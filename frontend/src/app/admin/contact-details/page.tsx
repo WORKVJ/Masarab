@@ -14,6 +14,8 @@ const EMPTY: Form = {
   email: '',
   address: '',
   map_url: '',
+  address_2: '',
+  map_url_2: '',
   whatsapp: '',
   working_hours: '',
   facebook: '',
@@ -90,10 +92,14 @@ export default function ContactDetailsPage() {
 
       <Section title="Company & address">
         {text('company', 'Company name')}
-        <Field label="Address" hint="One line per row, as it should appear on the website." error={errors.address}>
+        <Field label="Address (first office)" hint="One line per row, as it should appear on the website." error={errors.address}>
           <textarea className={`${inputCls} min-h-24`} value={form.address} onChange={set('address')} />
         </Field>
         {text('map_url', 'Google Maps link', 'Opened by the "Find us" and address links.', 'url', 'https://maps.app.goo.gl/…')}
+        <Field label="Second office address" hint="One line per row. Leave empty to hide it." error={errors.address_2}>
+          <textarea className={`${inputCls} min-h-24`} value={form.address_2} onChange={set('address_2')} />
+        </Field>
+        {text('map_url_2', 'Second office Google Maps link', 'Opened by the second address.', 'url', 'https://maps.app.goo.gl/…')}
       </Section>
 
       <Section title="Phone, email & hours">

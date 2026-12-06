@@ -6,7 +6,8 @@ import { getSiteContact } from '@/lib/siteSettings';
 
 export async function generateMetadata(): Promise<Metadata> {
   const c = await getSiteContact();
-  const description = `Contact Masar Arabia, ${c.addressLines.join(', ')}. Call ${c.phoneDisplay} or email ${c.email} for quotes and product inquiries.`;
+  const offices = [c.addressLines, c.address2Lines].filter((l) => l.length).map((l) => l.join(', ')).join(' and ');
+  const description = `Contact Masar Arabia, ${offices}. Call ${c.phoneDisplay} or email ${c.email} for quotes and product inquiries.`;
   return pageMetadata({ title: 'Contact Us – Industrial Product Inquiries', description, path: '/contact' });
 }
 

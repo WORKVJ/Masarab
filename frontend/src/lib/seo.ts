@@ -100,7 +100,7 @@ export const CATEGORY_SEO: Record<string, { title: string; description: string }
   safety: {
     title: 'Safety Equipment Suppliers in Saudi Arabia',
     description:
-      'Coveralls, fall protection, SCBA, respirators, helmets, gloves, spill kits, fire suits and PPE — 45 safety products from Masar Arabia, Dammam.',
+      'Coveralls, fall protection, SCBA, respirators, helmets, gloves, spill kits, fire suits and PPE — 45 safety products from Masar Arabia, Jeddah & Dammam.',
   },
 };
 
@@ -122,8 +122,9 @@ export function siteJsonLd(description: string, contact: SiteContact = DEFAULT_C
       telephone: tel,
       address: {
         '@type': 'PostalAddress',
-        addressLocality: 'Dammam',
-        addressRegion: 'Eastern Province',
+        streetAddress: contact.addressLines.slice(0, -1).join(', ') || contact.addressLines.join(', '),
+        addressLocality: 'Jeddah',
+        postalCode: '22234',
         addressCountry: 'SA',
       },
       areaServed: { '@type': 'Country', name: 'Saudi Arabia' },

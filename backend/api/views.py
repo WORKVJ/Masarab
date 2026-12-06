@@ -70,6 +70,8 @@ def public_site_settings(request):
         'email': s.email,
         'address_lines': [line.strip() for line in s.address.splitlines() if line.strip()],
         'map_url': s.map_url,
+        'address_2_lines': [line.strip() for line in s.address_2.splitlines() if line.strip()],
+        'map_url_2': s.map_url_2,
         'whatsapp': s.whatsapp,
         'working_hours': s.working_hours,
         'facebook': s.facebook,

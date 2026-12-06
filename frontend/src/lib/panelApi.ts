@@ -188,6 +188,8 @@ export interface SiteSettings {
   email: string;
   address: string;
   map_url: string;
+  address_2: string;
+  map_url_2: string;
   whatsapp: string;
   working_hours: string;
   facebook: string;

@@ -315,8 +315,11 @@ function MovingCard2() {
       </div>
 
       <div className="relative z-10">
-        <span className="block text-sm font-normal text-slate-800 leading-snug">{CONTACT.addressLines.slice(0, 2).join(', ')}</span>
-        <span className="block text-xs text-slate-500 font-normal mt-1">{CONTACT.addressLines.slice(2).join(', ')}</span>
+        <span className="block text-sm font-normal text-slate-800 leading-snug">Jeddah, Saudi Arabia</span>
+        <span className="block text-xs text-slate-500 font-normal mt-1">{CONTACT.addressLines[0]}</span>
+        {CONTACT.address2Lines.length > 0 && (
+          <span className="block text-xs text-slate-500 font-normal mt-0.5">Branch: {CONTACT.address2Lines.slice(0, 2).join(', ')}</span>
+        )}
       </div>
 
       <a

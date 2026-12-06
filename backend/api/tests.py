@@ -93,11 +93,12 @@ class PanelTests(TestCase):
         self.assertEqual(self.c.delete(f'/api/panel/messages/{self.m.id}').status_code, 204)
 
     def test_settings_edit_shows_on_public_endpoint(self):
-        r = self.c.patch('/api/panel/settings', {'phone_display': '+966 12 000 0000', 'address': 'Line 1\nLine 2', 'notify_emails': 'a@x.com, b@x.com'}, format='json')
+        r = self.c.patch('/api/panel/settings', {'phone_display': '+966 12 000 0000', 'address': 'Line 1\nLine 2', 'address_2': 'Branch 1\nBranch 2', 'notify_emails': 'a@x.com, b@x.com'}, format='json')
         self.assertEqual(r.status_code, 200)
         pub = APIClient().get('/api/site-settings').json()
         self.assertEqual(pub['phone_display'], '+966 12 000 0000')
         self.assertEqual(pub['address_lines'], ['Line 1', 'Line 2'])
+        self.assertEqual(pub['address_2_lines'], ['Branch 1', 'Branch 2'])
         self.assertNotIn('notify_emails', pub)
         self.assertEqual(SiteSettings.load().notify_list, ['a@x.com', 'b@x.com'])
         self.assertEqual(self.c.patch('/api/panel/settings', {'notify_emails': 'not-an-email'}, format='json').status_code, 400)

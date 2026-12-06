@@ -124,6 +124,7 @@ export default function RfqSection({ prefilledProduct = '' }: { prefilledProduct
 
   const contactItems = [
     { icon: MapPin, label: 'Head Office', value: [CONTACT.company, ...CONTACT.addressLines].join(', '), href: CONTACT.mapUrl },
+    ...(CONTACT.address2Lines.length ? [{ icon: MapPin, label: 'Branch Office', value: CONTACT.address2Lines.join(', '), href: CONTACT.map2Url || CONTACT.mapUrl }] : []),
     { icon: PhoneCall, label: 'Call Us', value: CONTACT.phoneDisplay, href: CONTACT.phoneHref },
     { icon: Mail, label: 'Email Us', value: CONTACT.email, href: `mailto:${CONTACT.email}` },
     ...(CONTACT.whatsappHref ? [{ icon: MessageCircle, label: 'WhatsApp', value: CONTACT.whatsapp, href: CONTACT.whatsappHref }] : []),

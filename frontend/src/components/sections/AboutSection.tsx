@@ -31,7 +31,7 @@ const STRENGTHS = [
   },
 ];
 
-const RING_TEXT = 'TRUSTED INDUSTRIAL PARTNER • DAMMAM • KSA • ';
+const RING_TEXT = 'INDUSTRIAL PARTNER • JEDDAH • DAMMAM • KSA • ';
 /** circumference of the r=47 ring path — the text is stretched to exactly this length so it never overlaps */
 const RING_LENGTH = 2 * Math.PI * 47;
 
@@ -151,7 +151,7 @@ export default function AboutSection() {
             target="_blank"
             rel="noopener noreferrer"
             data-anim="up"
-            aria-label={`Head office: ${CONTACT.addressLines.join(', ')} — open in Google Maps`}
+            aria-label="Head office: Jeddah, Saudi Arabia — open in Google Maps"
             className="rounded-[26px] border border-sky-100 bg-gradient-to-br from-[#f0f9ff] to-[#e0f2fe]/70 p-4 sm:p-5 flex flex-col justify-between transition-colors duration-300 hover:border-sky-300"
           >
             <span className="relative w-9 h-9 rounded-full bg-[#0d7cae] text-white flex items-center justify-center">
@@ -163,8 +163,11 @@ export default function AboutSection() {
                 <span className="mx-ping-dot w-1.5 h-1.5 rounded-full bg-emerald-500" />
                 Head Office
               </span>
-              <span className="block mt-1 text-sm sm:text-base font-bold text-slate-900 leading-tight">{CONTACT.addressLines.slice(0, 2).join(', ')}</span>
-              <span className="block mt-0.5 text-[11px] text-slate-500">{CONTACT.addressLines.slice(2).join(', ')}</span>
+              <span className="block mt-1 text-sm sm:text-base font-bold text-slate-900 leading-tight">Jeddah, Saudi Arabia</span>
+              <span className="block mt-0.5 text-[11px] text-slate-500">{CONTACT.addressLines[0]}</span>
+              {CONTACT.address2Lines.length > 0 && (
+                <span className="block text-[11px] text-slate-500">Branch: {CONTACT.address2Lines.slice(0, 2).join(', ')}</span>
+              )}
             </div>
           </a>
         </div>

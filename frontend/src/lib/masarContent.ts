@@ -9,11 +9,14 @@
 
 export const CONTACT = {
   company: 'Masar Arabia First Trading Company',
-  addressLines: ['Dammam', 'Eastern Province', 'KSA'],
+  addressLines: ['Othman Bin Afan Street', 'PO Box No. 16301', 'Jeddah 22234, Saudi Arabia'],
+  /** second office */
+  address2Lines: ['Dammam', 'Eastern Province', 'KSA'],
   phoneDisplay: '+966 12 657 6896',
   phoneHref: 'tel:+966126576896',
   email: 'info@masararabia.com',
-  mapUrl: 'https://www.google.com/maps/search/?api=1&query=Dammam%2C+Eastern+Province%2C+Saudi+Arabia',
+  mapUrl: 'https://maps.app.goo.gl/RAB2YFVWJQF3d8QG6',
+  map2Url: 'https://www.google.com/maps/search/?api=1&query=Dammam%2C+Eastern+Province%2C+Saudi+Arabia',
   facebook: 'https://www.facebook.com/people/Masar-Arabia/100091987398412/',
   instagram: 'https://www.instagram.com/masararabia/',
 };

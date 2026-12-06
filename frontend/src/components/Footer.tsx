@@ -155,6 +155,14 @@ export default function Footer() {
                   </span>
                 </a>
               </li>
+              {CONTACT.address2Lines.length > 0 && (
+                <li>
+                  <a href={CONTACT.map2Url || CONTACT.mapUrl} target="_blank" rel="noreferrer" className="group flex gap-3 hover:text-white transition-colors">
+                    <MapPin className="w-4 h-4 mt-0.5 text-sky-300 shrink-0 transition-transform group-hover:-translate-y-0.5" />
+                    <span>{CONTACT.address2Lines.join(', ')}</span>
+                  </a>
+                </li>
+              )}
               <li>
                 <a href={CONTACT.phoneHref} className="group flex gap-3 py-1.5 -my-1.5 hover:text-white transition-colors">
                   <PhoneCall className="w-4 h-4 mt-0.5 text-sky-300 shrink-0 group-hover:animate-[mxRing_0.6s_ease-in-out]" />

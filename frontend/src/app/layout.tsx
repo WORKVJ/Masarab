@@ -38,7 +38,8 @@ export const metadata: Metadata = {
     "EDI EDR membrane degassing",
     "chemical suppliers Saudi Arabia",
     "safety equipment suppliers Saudi Arabia",
-    "instrumentation supplier Dammam",
+    "instrumentation supplier Jeddah",
+    "industrial supplier Dammam",
   ],
   authors: [{ name: "Masar Arabia First Trading Company" }],
   openGraph: {
