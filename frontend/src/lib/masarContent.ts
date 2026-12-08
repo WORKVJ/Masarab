@@ -67,13 +67,6 @@ export const HOME_SLIDES = [
   { category: 'safety', title: 'Uncompromising Safety for Your Workforce', text: 'Enhance workplace safety with our reliable, high-quality safety equipments. Exceeding industry standards, we offer comprehensive safety solutions to meet your needs.' },
 ] as const;
 
-/** products.php banner on the old site */
-export const PRODUCTS_PAGE = {
-  heading: 'High-Quality Products to Elevate Your Industry',
-  slides: ['Empowering Industries with Durable and Reliable Solutions', 'Premium Safety Equipment for Your Needs', 'Innovative Industrial Products to Enhance Safety and Efficiency'],
-  fullList: 'Full list of Products',
-};
-
 /** contact-us.php intro (also the editable default in the admin panel) */
 export const CONTACT_INTRO = 'We understand the importance of approaching each work integrally and believe in the power of simple and easy communication.';
 
