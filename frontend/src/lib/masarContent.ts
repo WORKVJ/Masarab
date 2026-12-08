@@ -131,7 +131,7 @@ export const CATEGORIES: Category[] = [
     image: '/images/masar/cooling-and-frp.webp',
     products: [
       { name: 'Cooling Towers', image: cooling('cooling-towers-rooftop.webp'), description: 'Energy-efficient cooling towers ensure optimal heat exchange, supporting industrial and HVAC systems with durable designs for maximum performance and cost savings.' },
-      { name: 'Chiller', image: cooling('chiller-rooftop-fans.webp'), description: 'Masar Arabia supplies energy-efficient chillers for precise temperature control for industrial & commercial applications. Ensure reliable performance, reduced energy costs and durability for optimal cooling solutions.' },
+      { name: 'Chiller', image: cooling('chiller-air-cooled.webp'), description: 'Masar Arabia supplies energy-efficient chillers for precise temperature control for industrial & commercial applications. Ensure reliable performance, reduced energy costs and durability for optimal cooling solutions.' },
       { name: 'Portable Ventilation / Exhaust Fans', image: safe('portable-ventilation-exhaust-fan-ducted.webp'), description: 'Portable ducted fans and wall-mounted, tubular and large-diameter axial fans for fresh-air supply, spot cooling and the extraction of hot or stale air in plants, workshops and confined spaces.' },
     ],
   },
