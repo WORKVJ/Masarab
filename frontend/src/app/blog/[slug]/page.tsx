@@ -14,14 +14,22 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   const { slug } = await params;
   const post = await getPost(slug);
   if (!post) return { title: 'Article not found', robots: { index: false } };
+  const shareImage = post.og_image || post.cover;
   const meta = pageMetadata({
     title: post.seo_title || post.title,
     description: post.seo_description || post.excerpt || `${post.title} — Masar Arabia blog.`,
     path: `/blog/${post.slug}`,
-    image: post.cover ? { url: post.cover, alt: post.cover_alt || post.title } : undefined,
+    image: shareImage ? { url: shareImage, alt: post.cover_alt || post.title } : undefined,
   });
+  const keywords = splitKeywords(post.seo_keywords);
   return {
     ...meta,
+    keywords: keywords.length ? keywords : undefined,
+    authors: post.author ? [{ name: post.author }] : undefined,
+    category: post.category || undefined,
+    // an article first published elsewhere points Google at the original
+    alternates: post.canonical_url ? { canonical: post.canonical_url } : meta.alternates,
+    robots: post.noindex ? { index: false, follow: true } : undefined,
     openGraph: {
       ...meta.openGraph,
       type: 'article',
@@ -34,6 +42,8 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
 }
 
 const json = (data: unknown) => JSON.stringify(data).replace(/</g, '\\u003c');
+const splitKeywords = (s: string | undefined) => (s || '').split(',').map((k) => k.trim()).filter(Boolean);
+const countWords = (html: string) => html.replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length;
 
 export default async function BlogPostPage({ params }: { params: Promise<Params> }) {
   const { slug } = await params;
@@ -54,7 +64,11 @@ export default async function BlogPostPage({ params }: { params: Promise<Params>
       '@type': 'BlogPosting',
       headline: post.title,
       description: post.seo_description || post.excerpt,
-      image: post.cover ? [`${SITE_URL}${post.cover}`] : undefined,
+      image: post.og_image || post.cover ? [post.og_image, post.cover].filter(Boolean).map((src) => `${SITE_URL}${src}`) : undefined,
+      keywords: splitKeywords(post.seo_keywords).join(', ') || undefined,
+      articleSection: post.category || undefined,
+      wordCount: countWords(post.body),
+      inLanguage: 'en',
       datePublished: post.published_at,
       dateModified: post.updated_at,
       author: { '@type': post.author && post.author !== 'Masar Arabia' ? 'Person' : 'Organization', name: post.author || 'Masar Arabia' },

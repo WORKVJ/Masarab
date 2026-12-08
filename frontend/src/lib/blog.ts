@@ -14,12 +14,20 @@ export interface BlogSummary {
   published_at: string;
   updated_at: string;
   reading_minutes: number;
+  /** "Hide from Google" ticked in the panel: kept out of the sitemap and marked noindex */
+  noindex: boolean;
 }
 
 export interface BlogPost extends BlogSummary {
   body: string;
   seo_title: string;
   seo_description: string;
+  /** focus keywords, comma separated */
+  seo_keywords: string;
+  /** share picture for WhatsApp / LinkedIn / Facebook (cover image if empty) */
+  og_image: string;
+  /** only when the article was first published on another website */
+  canonical_url: string;
 }
 
 export interface BlogPage {

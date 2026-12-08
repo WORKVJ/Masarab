@@ -230,6 +230,10 @@ export interface BlogPostData {
   published_at: string | null;
   seo_title: string;
   seo_description: string;
+  seo_keywords: string;
+  og_image: string;
+  canonical_url: string;
+  noindex: boolean;
   created_at: string;
   updated_at: string;
   updated_by: string;

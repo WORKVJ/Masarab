@@ -102,7 +102,7 @@ class PublicListSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = BlogPost
-        fields = ['slug', 'title', 'excerpt', 'cover', 'cover_alt', 'category', 'author', 'published_at', 'updated_at', 'reading_minutes']
+        fields = ['slug', 'title', 'excerpt', 'cover', 'cover_alt', 'category', 'author', 'published_at', 'updated_at', 'reading_minutes', 'noindex']
 
     def get_reading_minutes(self, obj):
         return reading_minutes(obj.body)
@@ -110,7 +110,7 @@ class PublicListSerializer(serializers.ModelSerializer):
 
 class PublicDetailSerializer(PublicListSerializer):
     class Meta(PublicListSerializer.Meta):
-        fields = PublicListSerializer.Meta.fields + ['body', 'seo_title', 'seo_description']
+        fields = PublicListSerializer.Meta.fields + ['body', 'seo_title', 'seo_description', 'seo_keywords', 'og_image', 'canonical_url']
 
 
 class PublicPages(PageNumberPagination):
@@ -152,7 +152,8 @@ class PanelBlogSerializer(serializers.ModelSerializer):
         model = BlogPost
         fields = [
             'id', 'title', 'slug', 'excerpt', 'body', 'cover', 'cover_alt', 'category', 'author', 'status',
-            'published_at', 'seo_title', 'seo_description', 'created_at', 'updated_at', 'updated_by',
+            'published_at', 'seo_title', 'seo_description', 'seo_keywords', 'og_image', 'canonical_url', 'noindex',
+            'created_at', 'updated_at', 'updated_by',
             'live', 'reading_minutes',
         ]
         read_only_fields = ['created_at', 'updated_at', 'updated_by']
@@ -169,6 +170,26 @@ class PanelBlogSerializer(serializers.ModelSerializer):
     def validate_cover(self, value):
         if value and not value.startswith('/media/'):
             raise serializers.ValidationError('Upload the cover image instead of pasting a link.')
+        return value
+
+    def validate_og_image(self, value):
+        if value and not value.startswith('/media/'):
+            raise serializers.ValidationError('Upload the share image instead of pasting a link.')
+        return value
+
+    def validate_seo_keywords(self, value):
+        # "a, b,,  c" → "a, b, c" (no empties, no duplicates)
+        seen, out = set(), []
+        for k in value.replace(';', ',').split(','):
+            k = ' '.join(k.split())
+            if k and k.lower() not in seen:
+                seen.add(k.lower())
+                out.append(k)
+        return ', '.join(out)[:200]
+
+    def validate_canonical_url(self, value):
+        if value and not value.startswith('https://'):
+            raise serializers.ValidationError('Use the full https:// address of the original article.')
         return value
 
     def validate(self, attrs):

@@ -204,3 +204,22 @@ class BlogTests(TestCase):
         self.assertEqual(APIClient().get('/api/blog/categories/').json(), ['Water'])
         self.assertEqual(APIClient().get('/api/blog/?category=water').json()['count'], 1)
 
+
+    def test_seo_fields(self):
+        r = self.c.post('/api/panel/blog', {
+            'title': 'Cooling tower maintenance', 'status': 'published',
+            'seo_keywords': ' cooling tower ;FRP cooling tower,, Cooling Tower ,  maintenance ',
+            'og_image': '/media/blog/share.webp', 'canonical_url': 'https://example.com/original', 'noindex': True,
+        }, format='json')
+        self.assertEqual(r.status_code, 201, r.content)
+        self.assertEqual(r.json()['seo_keywords'], 'cooling tower, FRP cooling tower, maintenance')
+        pub = APIClient().get('/api/blog/cooling-tower-maintenance/').json()
+        self.assertEqual(
+            (pub['seo_keywords'], pub['og_image'], pub['canonical_url'], pub['noindex']),
+            ('cooling tower, FRP cooling tower, maintenance', '/media/blog/share.webp', 'https://example.com/original', True),
+        )
+        self.assertTrue(APIClient().get('/api/blog/').json()['results'][0]['noindex'])
+        pid = r.json()['id']
+        self.assertEqual(self.c.patch(f'/api/panel/blog/{pid}', {'og_image': 'https://evil.example/x.jpg'}, format='json').status_code, 400)
+        self.assertEqual(self.c.patch(f'/api/panel/blog/{pid}', {'canonical_url': 'http://example.com/x'}, format='json').status_code, 400)
+        self.assertEqual(self.c.patch(f'/api/panel/blog/{pid}', {'canonical_url': '', 'noindex': False}, format='json').status_code, 200)

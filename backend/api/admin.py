@@ -4,8 +4,8 @@ from .models import BlogPost, QuoteRequest, ContactInquiry, SiteSettings
 
 @admin.register(BlogPost)
 class BlogPostAdmin(admin.ModelAdmin):
-    list_display = ('title', 'status', 'published_at', 'category', 'updated_at')
-    list_filter = ('status', 'category')
+    list_display = ('title', 'status', 'published_at', 'category', 'noindex', 'updated_at')
+    list_filter = ('status', 'category', 'noindex')
     search_fields = ('title', 'excerpt')
     prepopulated_fields = {'slug': ('title',)}
 

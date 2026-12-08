@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { ArrowLeft, ExternalLink, ImagePlus, Loader2, Trash2, X } from 'lucide-react';
+import { ArrowLeft, CheckCircle2, CircleAlert, ExternalLink, ImagePlus, Loader2, Trash2, X } from 'lucide-react';
 import { api, ApiError, blogState, uploadImage, type BlogPostData, type BlogStatus } from '@/lib/panelApi';
 import { useSession } from './AdminApp';
 import { btn, Card, cx, ErrorNote, Field, formatDate, inputCls, Spinner, StatusBadge, SuccessNote } from './ui';
@@ -28,6 +28,10 @@ type Form = {
   published_at: string; // datetime-local value (browser time), '' = when published
   seo_title: string;
   seo_description: string;
+  seo_keywords: string;
+  og_image: string;
+  canonical_url: string;
+  noindex: boolean;
 };
 
 const EMPTY: Form = {
@@ -43,6 +47,10 @@ const EMPTY: Form = {
   published_at: '',
   seo_title: '',
   seo_description: '',
+  seo_keywords: '',
+  og_image: '',
+  canonical_url: '',
+  noindex: false,
 };
 
 const slugify = (s: string) =>
@@ -75,7 +83,51 @@ const fromPost = (p: BlogPostData): Form => ({
   published_at: toLocalInput(p.published_at),
   seo_title: p.seo_title,
   seo_description: p.seo_description,
+  seo_keywords: p.seo_keywords ?? '',
+  og_image: p.og_image ?? '',
+  canonical_url: p.canonical_url ?? '',
+  noindex: Boolean(p.noindex),
 });
+
+const words = (html: string) => html.replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').split(/\s+/).filter(Boolean);
+const has = (text: string, kw: string) => text.toLowerCase().includes(kw.toLowerCase());
+
+/** Simple on-page SEO checklist (the same checks SEO plugins do), worked out as the post is written. */
+function seoChecks(f: Form): { ok: boolean; text: string }[] {
+  const title = (f.seo_title || f.title).trim();
+  const desc = (f.seo_description || f.excerpt).trim();
+  const kw = f.seo_keywords.split(',')[0]?.trim() ?? '';
+  const bodyText = words(f.body).join(' ');
+  const count = words(f.body).length;
+  const firstPara = f.body.match(/<p[^>]*>([\s\S]*?)<\/p>/)?.[1].replace(/<[^>]+>/g, ' ') ?? '';
+  const imgs = f.body.match(/<img\b[^>]*>/g) ?? [];
+  const imgsNoAlt = imgs.filter((t) => !/\balt="[^"]+"/.test(t)).length;
+  const internal = /href="(\/(?!\/)|https:\/\/(www\.)?masararabia\.com)/.test(f.body);
+  const checks = [
+    { ok: title.length >= 30 && title.length <= 60, text: `Search title is ${title.length} characters (best 30–60)` },
+    { ok: desc.length >= 120 && desc.length <= 160, text: `Search description is ${desc.length} characters (best 120–160)` },
+  ];
+  if (kw) {
+    const slugKw = kw.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+    checks.push(
+      { ok: has(title, kw), text: `Focus keyword “${kw}” is in the search title` },
+      { ok: has(desc, kw), text: 'Focus keyword is in the search description' },
+      { ok: !!slugKw && f.slug.includes(slugKw), text: 'Focus keyword is in the web address' },
+      { ok: has(firstPara, kw), text: 'Focus keyword is in the first paragraph' },
+      { ok: has(bodyText, kw), text: 'Focus keyword is used in the article' },
+    );
+  } else {
+    checks.push({ ok: false, text: 'Add a focus keyword (what people would type in Google)' });
+  }
+  checks.push(
+    { ok: count >= 300, text: `Article has ${count} words (at least 300 recommended)` },
+    { ok: /<h[23][\s>]/.test(f.body), text: 'Article uses subheadings' },
+    { ok: Boolean(f.cover && f.cover_alt.trim()), text: 'Cover image with an image description' },
+    { ok: imgsNoAlt === 0, text: imgsNoAlt ? `${imgsNoAlt} picture(s) in the article have no description` : 'All pictures in the article have descriptions' },
+    { ok: internal, text: 'Links to another page of masararabia.com (e.g. a product page)' },
+  );
+  return checks;
+}
 
 const savedNote = (p: BlogPostData) => {
   const st = blogState(p).value;
@@ -92,13 +144,14 @@ export default function BlogEditor({ id }: { id?: number }) {
   const [form, setForm] = useState<Form>(EMPTY);
   const [saved, setSaved] = useState<Form>(EMPTY);
   const [loading, setLoading] = useState(Boolean(id));
-  const [busy, setBusy] = useState<'' | 'save' | 'delete' | 'cover'>('');
+  const [busy, setBusy] = useState<'' | 'save' | 'delete' | 'cover' | 'og_image'>('');
   const [error, setError] = useState('');
   const [note, setNote] = useState('');
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
   const [slugTouched, setSlugTouched] = useState(Boolean(id));
   const [categories, setCategories] = useState<string[]>([]);
   const coverRef = useRef<HTMLInputElement>(null);
+  const shareRef = useRef<HTMLInputElement>(null);
   const [openedAt] = useState(() => Date.now()); // "now" for the schedule hint
 
   useEffect(() => {
@@ -183,18 +236,18 @@ export default function BlogEditor({ id }: { id?: number }) {
     }
   };
 
-  const uploadCover = async (file: File | undefined) => {
+  const uploadTo = async (field: 'cover' | 'og_image', file: File | undefined) => {
     if (!file) return;
-    setBusy('cover');
+    setBusy(field);
     setError('');
     try {
       const url = await uploadImage(file);
-      setForm((f) => ({ ...f, cover: url, cover_alt: f.cover_alt || f.title }));
+      setForm((f) => (field === 'cover' ? { ...f, cover: url, cover_alt: f.cover_alt || f.title } : { ...f, og_image: url }));
     } catch (e) {
       if (!onAuthError(e)) setError(e instanceof Error ? e.message : 'Could not upload the image.');
     } finally {
       setBusy('');
-      if (coverRef.current) coverRef.current.value = '';
+      for (const r of [coverRef, shareRef]) if (r.current) r.current.value = '';
     }
   };
 
@@ -206,6 +259,10 @@ export default function BlogEditor({ id }: { id?: number }) {
   const future = Boolean(form.published_at) && new Date(form.published_at).getTime() > openedAt;
   const seoTitle = form.seo_title || form.title || 'Article title';
   const seoDesc = form.seo_description || form.excerpt || 'The summary appears here in Google results.';
+  const checks = seoChecks(form);
+  const passed = checks.filter((c) => c.ok).length;
+  const score = passed / checks.length;
+  const shareImg = form.og_image || form.cover;
 
   return (
     <div className="space-y-5 pb-24">
@@ -323,7 +380,7 @@ export default function BlogEditor({ id }: { id?: number }) {
                 {busy === 'cover' && <Loader2 className="h-4 w-4 animate-spin" />} Replace image
               </button>
             )}
-            <input ref={coverRef} type="file" accept="image/jpeg,image/png,image/webp" className="hidden" onChange={(e) => uploadCover(e.target.files?.[0])} />
+            <input ref={coverRef} type="file" accept="image/jpeg,image/png,image/webp" className="hidden" onChange={(e) => uploadTo('cover', e.target.files?.[0])} />
             <p className="text-xs text-slate-500">JPG, PNG or WebP up to 10 MB; landscape works best (e.g. 1600 × 1000).</p>
             {form.cover && (
               <Field label="Image description" hint="For Google and screen readers." error={fieldErrors.cover}>
@@ -372,6 +429,84 @@ export default function BlogEditor({ id }: { id?: number }) {
             <Field label={`Search description (${form.seo_description.length}/160)`} hint="Optional — the summary is used if empty." error={fieldErrors.seo_description}>
               <textarea className={cx(inputCls, 'min-h-[76px]')} value={form.seo_description} onChange={(e) => set('seo_description', e.target.value)} maxLength={170} />
             </Field>
+            <Field label="Focus keywords" hint="What people type in Google to find this, comma separated. The first one is the main keyword." error={fieldErrors.seo_keywords}>
+              <input
+                className={inputCls}
+                value={form.seo_keywords}
+                onChange={(e) => set('seo_keywords', e.target.value)}
+                maxLength={200}
+                placeholder="e.g. FRP cooling tower, cooling tower Saudi Arabia"
+              />
+            </Field>
+
+            <div className="rounded-xl border border-slate-200 p-3.5">
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-sm font-semibold text-slate-900">SEO check</span>
+                <span
+                  className={cx(
+                    'rounded-full px-2.5 py-0.5 text-xs font-bold',
+                    score >= 0.8 ? 'bg-emerald-100 text-emerald-800' : score >= 0.5 ? 'bg-amber-100 text-amber-800' : 'bg-rose-100 text-rose-800',
+                  )}
+                >
+                  {passed}/{checks.length} {score >= 0.8 ? 'Good' : score >= 0.5 ? 'OK' : 'Needs work'}
+                </span>
+              </div>
+              <ul className="mt-2.5 space-y-1.5" data-seo-checks>
+                {checks.map((c) => (
+                  <li key={c.text} className="flex gap-2 text-xs leading-snug text-slate-600">
+                    {c.ok ? <CheckCircle2 className="mt-px h-3.5 w-3.5 shrink-0 text-emerald-600" /> : <CircleAlert className="mt-px h-3.5 w-3.5 shrink-0 text-amber-500" />}
+                    <span>{c.text}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <label className="flex cursor-pointer items-start gap-2.5 text-sm text-slate-700">
+              <input type="checkbox" className="mt-0.5 h-4 w-4 rounded border-slate-300" checked={form.noindex} onChange={(e) => set('noindex', e.target.checked)} />
+              <span>
+                Hide this post from Google
+                <span className="block text-xs text-slate-500">It stays on the website, but Google won&apos;t list it.</span>
+              </span>
+            </label>
+            {form.noindex && isPublished && <p className="text-xs text-amber-700">Google will not show this post in search results.</p>}
+
+            <details className="group text-sm" open={saved.canonical_url ? true : undefined}>
+              <summary className="cursor-pointer select-none font-semibold text-slate-700">Advanced</summary>
+              <div className="mt-3">
+                <Field label="Original article address" hint="Only if this article was first published on another website — Google then credits that page." error={fieldErrors.canonical_url}>
+                  <input className={inputCls} type="url" value={form.canonical_url} onChange={(e) => set('canonical_url', e.target.value.trim())} placeholder="https://…" maxLength={300} />
+                </Field>
+              </div>
+            </details>
+          </Card>
+
+          <Card className="space-y-3 p-5">
+            <h2 className="text-sm font-semibold text-slate-900">Sharing on WhatsApp / LinkedIn / Facebook</h2>
+            <div className="overflow-hidden rounded-xl border border-slate-200 bg-slate-50">
+              {shareImg ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img src={shareImg} alt="" className="aspect-[1.91/1] w-full object-cover" />
+              ) : (
+                <div className="grid aspect-[1.91/1] place-items-center text-xs text-slate-400">The Masar Arabia picture is used</div>
+              )}
+              <div className="p-3">
+                <p className="text-[11px] uppercase tracking-wide text-slate-500">masararabia.com</p>
+                <p className="line-clamp-2 text-sm font-semibold text-slate-900">{seoTitle} | Masar Arabia</p>
+              </div>
+            </div>
+            <div className="flex gap-2">
+              <button type="button" className={cx(btn.secondary, 'flex-1')} onClick={() => shareRef.current?.click()} disabled={busy === 'og_image'}>
+                {busy === 'og_image' ? <Loader2 className="h-4 w-4 animate-spin" /> : <ImagePlus className="h-4 w-4" />}
+                {form.og_image ? 'Replace share picture' : 'Use a different picture'}
+              </button>
+              {form.og_image && (
+                <button type="button" className={btn.ghost} onClick={() => set('og_image', '')} aria-label="Remove share picture">
+                  <X className="h-4 w-4" />
+                </button>
+              )}
+            </div>
+            <input ref={shareRef} type="file" accept="image/jpeg,image/png,image/webp" className="hidden" onChange={(e) => uploadTo('og_image', e.target.files?.[0])} />
+            <p className="text-xs text-slate-500">Optional — the cover image is used if you don&apos;t pick one. Best size 1200 × 630.</p>
           </Card>
 
           {id && (

@@ -12,7 +12,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     changeFrequency: path === '/' || path === '/blog' ? 'weekly' : 'monthly',
     priority: path === '/' ? 1 : path.startsWith('/products') || path === '/contact' ? 0.8 : 0.6,
   }));
-  const posts = (await getPosts({ pageSize: 500 })).results.map((p) => ({
+  const posts = (await getPosts({ pageSize: 500 })).results
+    .filter((p) => !p.noindex) // "Hide from Google" ticked in the panel
+    .map((p) => ({
     url: `${SITE_URL}/blog/${p.slug}`,
     lastModified: new Date(p.updated_at),
     changeFrequency: 'monthly' as const,
