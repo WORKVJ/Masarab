@@ -1,6 +1,7 @@
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import PAGE_URLS from './src/lib/pageUrls.json' with { type: 'json' };
+import IMAGE_REDIRECTS from './src/lib/imageRedirects.json' with { type: 'json' };
 
 /**
  * Permanent redirects from the old masararabia.com (PHP) URLs, so existing Google rankings,
@@ -130,6 +131,8 @@ const nextConfig = {
       ...Object.entries(PAGE_URLS.pages).map(([source, destination]) => ({ source, destination, permanent: true })),
       ...Object.entries(PAGE_URLS.categories).map(([from, to]) => ({ source: `/products/${from}`, destination: `/products/${to}`, permanent: true })),
       ...LEGACY_REDIRECTS.map(([source, destination]) => ({ source, destination: finalUrl(destination), permanent: true })),
+      // product photos renamed to their SEO names: old image addresses (already in Google Images) → new file
+      ...Object.entries(IMAGE_REDIRECTS).map(([source, destination]) => ({ source, destination, permanent: true })),
       {
         source: `/:valve(${LEGACY_VALVES.join('|')})`,
         destination: '/products/mechanical/valves/:valve',
