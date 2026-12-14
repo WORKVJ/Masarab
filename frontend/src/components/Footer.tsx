@@ -1,26 +1,26 @@
 'use client';
 
 import React, { useSyncExternalStore } from 'react';
-import Image from 'next/image';
+import Image from '@/components/SeoImage';
 import Link from 'next/link';
 import { MapPin, PhoneCall, Mail, ArrowUpRight, ArrowUp, MessageCircle, Clock } from 'lucide-react';
 import { CATEGORIES } from '@/lib/masarContent';
 import { useContact } from '@/components/SiteContactProvider';
 import { scrollToTarget } from '@/lib/motion';
-import { categoryHref } from '@/lib/routes';
+import { categoryHref, PAGES } from '@/lib/routes';
 import RollText from '@/components/motion/RollText';
 
 const QUICK_LINKS = [
   { label: 'Home', href: '/' },
-  { label: 'About Us', href: '/about' },
-  { label: 'Products', href: '/products' },
-  { label: 'Product Range', href: '/product-range' },
-  { label: 'Industries', href: '/industries' },
+  { label: 'About Us', href: PAGES.about },
+  { label: 'Products', href: PAGES.products },
+  { label: 'Product Range', href: PAGES.productRange },
+  { label: 'Industries', href: PAGES.industries },
   { label: 'Brands', href: '/brands' },
-  { label: 'Why Choose Us', href: '/about#why-us' },
-  { label: 'Clients', href: '/clients' },
-  { label: 'Blog', href: '/blog' },
-  { label: 'Contact', href: '/contact' },
+  { label: 'Why Choose Us', href: `${PAGES.about}#why-us` },
+  { label: 'Clients', href: PAGES.clients },
+  { label: 'Blog', href: PAGES.blog },
+  { label: 'Contact', href: PAGES.contact },
 ];
 
 /**
@@ -70,7 +70,7 @@ export default function Footer() {
         <div className="grid gap-12 lg:gap-10 grid-cols-2 lg:grid-cols-12">
           {/* Brand */}
           <div className="col-span-2 lg:col-span-4">
-            <Image src="/images/logo-white.png" alt="Masar Arabia" width={170} height={74} className="h-11 w-auto" />
+            <Image src="/images/masar-arabia-logo-cooling-equipment-suppliers-in-saudi.png" alt="Masar Arabia" width={170} height={74} className="h-11 w-auto" />
             <p className="mt-5 text-sm text-white/60 leading-relaxed max-w-sm">
               Masar Arabia, a division of Masar Arabia First Trading Company, is a leading supplier of industrial
               products in Saudi Arabia — guaranteeing high-quality products, excellent service, and timely delivery at
@@ -183,7 +183,7 @@ export default function Footer() {
               )}
             </ul>
             <Link
-              href="/contact"
+              href={PAGES.contact}
               className="group mt-7 inline-flex items-center gap-2 rounded-full bg-[#0d7cae] hover:bg-[#0b6a95] px-5 py-2.5 text-sm font-bold shadow-[0_10px_30px_-10px_rgba(13,124,174,0.8)] transition-colors"
             >
               <RollText>Request a Quote</RollText>

@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ArrowUpRight, LayoutGrid } from 'lucide-react';
 import { CATEGORIES } from '@/lib/masarContent';
-import { categoryHref, quoteHref, SITE_URL } from '@/lib/routes';
+import { categoryHref, categorySlugFromPage, quoteHref, SITE_URL, PAGES } from '@/lib/routes';
 import { CATEGORY_SEO, pageMetadata } from '@/lib/seo';
 import { DIVISION_THEMES } from '@/lib/divisionThemes';
 import PageHero from '@/components/sections/PageHero';
@@ -15,15 +15,16 @@ import CtaBand from '@/components/sections/CtaBand';
 
 type Params = { slug: string };
 
-/** Pre-render every category page at build time. */
+/** Pre-render every category page at build time (at its SEO address, e.g. /products/cooling-solutions-ksa). */
 export function generateStaticParams(): Params[] {
-  return CATEGORIES.map((c) => ({ slug: c.slug }));
+  return CATEGORIES.map((c) => ({ slug: categoryHref(c.slug).split('/').pop()! }));
 }
+const findCategory = (page: string) => CATEGORIES.find((c) => c.slug === categorySlugFromPage(page));
 export const dynamicParams = false;
 
 export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
   const { slug } = await params;
-  const c = CATEGORIES.find((x) => x.slug === slug);
+  const c = findCategory(slug);
   if (!c) return {};
   const seo = CATEGORY_SEO[c.id] ?? { title: c.name, description: c.summary };
   return pageMetadata({
@@ -36,7 +37,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
 
 export default async function CategoryPage({ params }: { params: Promise<Params> }) {
   const { slug } = await params;
-  const category = CATEGORIES.find((c) => c.slug === slug);
+  const category = findCategory(slug);
   if (!category) notFound();
   // each division has its own colour, pattern and icon
   const theme = DIVISION_THEMES[category.id];
@@ -55,7 +56,7 @@ export default async function CategoryPage({ params }: { params: Promise<Params>
         }
         intro={category.summary}
         crumbs={[
-          { label: 'Products', href: '/products' },
+          { label: 'Products', href: PAGES.products },
           { label: category.name, href: categoryHref(category.slug) },
         ]}
         backgroundImage={category.image}
@@ -70,7 +71,7 @@ export default async function CategoryPage({ params }: { params: Promise<Params>
           Request a Quote <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover:rotate-45" />
         </Link>
         <Link
-          href="/products"
+          href={PAGES.products}
           className="inline-flex items-center gap-2 rounded-full border border-white/40 text-white px-6 py-3 text-sm font-bold hover:bg-white/10 transition-colors"
         >
           <LayoutGrid className="w-4 h-4" /> All products

@@ -223,3 +223,10 @@ class BlogTests(TestCase):
         self.assertEqual(self.c.patch(f'/api/panel/blog/{pid}', {'og_image': 'https://evil.example/x.jpg'}, format='json').status_code, 400)
         self.assertEqual(self.c.patch(f'/api/panel/blog/{pid}', {'canonical_url': 'http://example.com/x'}, format='json').status_code, 400)
         self.assertEqual(self.c.patch(f'/api/panel/blog/{pid}', {'canonical_url': '', 'noindex': False}, format='json').status_code, 200)
+
+    def test_blog_page_address_is_reserved(self):
+        r = self.c.post('/api/panel/blog', {'title': 'Fire and Safety Equipment Saudi'}, format='json')
+        self.assertEqual(r.status_code, 201, r.content)
+        self.assertEqual(r.json()['slug'], 'fire-and-safety-equipment-saudi-2')
+        r = self.c.patch(f"/api/panel/blog/{r.json()['id']}", {'slug': 'fire-and-safety-equipment-saudi'}, format='json')
+        self.assertEqual(r.status_code, 400)

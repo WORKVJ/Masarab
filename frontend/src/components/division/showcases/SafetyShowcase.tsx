@@ -1,7 +1,7 @@
 'use client';
 
 import { useMemo, useState } from 'react';
-import Image from 'next/image';
+import Image from '@/components/SeoImage';
 import Link from 'next/link';
 import { ArrowUpRight, Search, X } from 'lucide-react';
 import { CATEGORIES, type CategoryProduct } from '@/lib/masarContent';

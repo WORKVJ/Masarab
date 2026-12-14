@@ -42,7 +42,7 @@ export default function LoginForm() {
     <div className="grid min-h-screen place-items-center bg-[#04121f] px-4 py-12">
       <div className="w-full max-w-sm">
         <div className="mb-8 flex justify-center">
-          <Image src="/images/logo-white.png" alt="Masar Arabia" width={170} height={74} className="h-12 w-auto" priority />
+          <Image src="/images/masar-arabia-logo-cooling-equipment-suppliers-in-saudi.png" alt="Masar Arabia" width={170} height={74} className="h-12 w-auto" priority />
         </div>
         <form onSubmit={submit} className="rounded-2xl bg-white p-6 shadow-xl sm:p-8">
           <div className="flex items-center gap-3">

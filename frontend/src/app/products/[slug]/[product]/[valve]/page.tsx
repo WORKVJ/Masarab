@@ -1,11 +1,11 @@
 import type { Metadata } from 'next';
-import Image from 'next/image';
+import Image from '@/components/SeoImage';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ArrowLeft, ArrowUpRight } from 'lucide-react';
 import { CATEGORIES } from '@/lib/masarContent';
 import { imageSize, VALVES } from '@/lib/catalog';
-import { categoryHref, quoteHref, SITE_URL } from '@/lib/routes';
+import { categoryHref, quoteHref, SITE_URL, PAGES } from '@/lib/routes';
 import { VALVES_PAGE, valveHref } from '@/lib/productRoutes';
 import { fitTitle, pageMetadata } from '@/lib/seo';
 import { DIVISION_THEMES, themeColors, themeVars } from '@/lib/divisionThemes';
@@ -17,7 +17,7 @@ import { ProductTopics } from '@/components/product/ProductSections';
 type Params = { slug: string; product: string; valve: string };
 
 const category = CATEGORIES.find((c) => c.id === VALVES_PAGE.category)!;
-const valvesPath = `${categoryHref(category.slug)}/${VALVES_PAGE.slug}`;
+const valvesPath = `/products/${category.slug}/${VALVES_PAGE.slug}`;
 
 export function generateStaticParams(): Params[] {
   return VALVES.map((v) => ({ slug: category.slug, product: VALVES_PAGE.slug, valve: v.slug }));
@@ -63,7 +63,7 @@ export default async function ValvePage({ params }: { params: Promise<Params> })
         }
         intro={v.summary}
         crumbs={[
-          { label: 'Products', href: '/products' },
+          { label: 'Products', href: PAGES.products },
           { label: category.name, href: categoryHref(category.slug) },
           { label: 'Valves', href: valvesPath },
           { label: v.name, href: valveHref(v.slug) },

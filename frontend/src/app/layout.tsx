@@ -11,6 +11,7 @@ import { siteJsonLd } from "@/lib/seo";
 import { getSiteContact } from "@/lib/siteSettings";
 import { SiteContactProvider } from "@/components/SiteContactProvider";
 import SiteShell from "@/components/SiteShell";
+import GoogleAnalytics from "@/components/GoogleAnalytics";
 
 export const viewport: Viewport = {
   width: "device-width",
@@ -58,6 +59,8 @@ export const metadata: Metadata = {
     images: ["/images/masar/about.webp"],
   },
   robots: { index: true, follow: true },
+  // Google Search Console ownership check (the client's account)
+  verification: { google: "RJn7dSXzZs05iIJYtioMbus_eECxUkCAE9ic_2SsIg" },
   icons: {
     icon: [
       { url: '/favicon.ico', sizes: 'any' },
@@ -107,6 +110,7 @@ export default async function RootLayout({
               <>
                 <MotionRoot />
                 <ChatContact />
+                <GoogleAnalytics />
               </>
             }
           >

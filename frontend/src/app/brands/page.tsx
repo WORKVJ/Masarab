@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import Image from 'next/image';
+import Image from '@/components/SeoImage';
 import { pageMetadata } from '@/lib/seo';
 import { BRANDS } from '@/lib/catalog';
 import PageHero from '@/components/sections/PageHero';

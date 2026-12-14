@@ -1,9 +1,9 @@
 import React from 'react';
-import Image from 'next/image';
+import Image from '@/components/SeoImage';
 import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
 import { CATEGORIES } from '@/lib/masarContent';
-import { categoryHref } from '@/lib/routes';
+import { categoryHref, PAGES } from '@/lib/routes';
 import { DIVISION_THEMES } from '@/lib/divisionThemes';
 import SectionHeader from './SectionHeader';
 
@@ -43,7 +43,7 @@ export default function CategoryCards({
           <SectionHeader eyebrow={eyebrow} title={title} intro={intro} />
           {showAllLink && (
             <Link
-              href="/products"
+              href={PAGES.products}
               data-anim="up"
               className="group self-start lg:self-end inline-flex items-center gap-2 rounded-full bg-[#0d7cae] hover:bg-[#0b6a95] text-white px-6 py-3 text-sm font-bold shadow-[0_10px_30px_-10px_rgba(13,124,174,0.8)] transition-colors"
             >

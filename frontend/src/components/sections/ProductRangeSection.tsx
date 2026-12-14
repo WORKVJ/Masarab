@@ -1,4 +1,4 @@
-import Image from 'next/image';
+import Image from '@/components/SeoImage';
 import Link from 'next/link';
 import { ArrowRight, ArrowUpRight, Package, PhoneCall } from 'lucide-react';
 import { PRODUCT_RANGE, CONTACT_INTRO } from '@/lib/masarContent';

@@ -1,7 +1,7 @@
 'use client';
 
 import { useRef } from 'react';
-import Image from 'next/image';
+import Image from '@/components/SeoImage';
 import Link from 'next/link';
 import { ArrowUpRight, BadgeCheck, Cog, MapPin, PhoneCall, Truck } from 'lucide-react';
 import { ABOUT, ABOUT_PAGE, CATEGORIES } from '@/lib/masarContent';
@@ -13,6 +13,7 @@ import SectionHeader from './SectionHeader';
 import StatsStrip from './StatsStrip';
 import { useRequestQuote } from '@/lib/useRequestQuote';
 
+import { PAGES } from '@/lib/routes';
 const STRENGTHS = [
   {
     icon: Cog,
@@ -45,7 +46,7 @@ function RangeTile() {
   return (
     <Link
       ref={ref}
-      href="/products"
+      href={PAGES.products}
       data-anim="up"
       aria-label={`Explore our ${n} product disciplines`}
       className="relative rounded-[26px] overflow-hidden bg-gradient-to-br from-[#0d7cae] via-[#0b6a95] to-[#06486a] text-white p-4 sm:p-5 flex flex-col justify-between"

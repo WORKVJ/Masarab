@@ -5,10 +5,11 @@ import IndustriesSection from '@/components/sections/IndustriesSection';
 import WhyMasar from '@/components/sections/WhyMasar';
 import CtaBand from '@/components/sections/CtaBand';
 
+import { PAGES } from '@/lib/routes';
 const DESCRIPTION =
   'Industrial supply for Power, Water & Desalination, Oil & Gas, Cement, Fertilizers, Sugar, Chemicals, Steel, Mining, Pharmaceutical and Food plants in KSA.';
 
-export const metadata: Metadata = pageMetadata({ title: 'Industries We Serve – Power, Oil & Gas, Water', description: DESCRIPTION, path: '/industries' });
+export const metadata: Metadata = pageMetadata({ title: 'Industries We Serve – Power, Oil & Gas, Water', description: DESCRIPTION, path: PAGES.industries });
 
 export default function IndustriesPage() {
   return (
@@ -21,7 +22,7 @@ export default function IndustriesPage() {
           </>
         }
         intro={DESCRIPTION}
-        crumbs={[{ label: 'Industries', href: '/industries' }]}
+        crumbs={[{ label: 'Industries', href: PAGES.industries }]}
         image={{ src: '/images/cooling-tower.jpg', alt: 'Industrial plant with cooling towers' }}
       />
       <IndustriesSection image={{ src: '/images/industries-plant.webp', alt: 'Petrochemical plant on the coast' }} />

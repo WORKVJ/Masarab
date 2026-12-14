@@ -1,4 +1,4 @@
-import Image from 'next/image';
+import Image from '@/components/SeoImage';
 import { CLIENTS } from '@/lib/masarContent';
 import SectionHeader from './SectionHeader';
 

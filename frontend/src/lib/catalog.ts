@@ -71,7 +71,7 @@ const PORTABLE_FAN_SECTIONS: DetailSection[] = [
   {
     "title": "Installation Dimensions",
     "blocks": [
-      { "type": "gallery", "images": ["/images/masar/live/products/safety-equipment/portable-ventilation-exhaust-fan-ducted-dimensions.webp"] },
+      { "type": "gallery", "images": ["/images/masar/live/products/safety-equipment/exhaust-fan-for-industries-dimensions.webp"] },
       {
         "type": "table",
         "head": ["Model", "ΦA", "ΦB", "ΦC", "L", "H", "H1"],
@@ -91,7 +91,7 @@ const PORTABLE_FAN_SECTIONS: DetailSection[] = [
   {
     "title": "Detail Images",
     "blocks": [
-      { "type": "gallery", "images": ["/images/masar/live/products/safety-equipment/portable-ventilation-exhaust-fan-ducted-1.webp", "/images/masar/live/products/safety-equipment/portable-ventilation-exhaust-fan-ducted-2.webp", "/images/masar/live/products/safety-equipment/portable-ventilation-exhaust-fan-ducted-3.webp", "/images/masar/live/products/safety-equipment/portable-ventilation-exhaust-fan-ducted-4.webp", "/images/masar/live/products/safety-equipment/portable-ventilation-exhaust-fan-ducted-5.webp", "/images/masar/live/products/safety-equipment/portable-ventilation-exhaust-fan-ducted-6.webp"] }
+      { "type": "gallery", "images": ["/images/masar/live/products/safety-equipment/ventilation-exhaust-fan-ksa.webp", "/images/masar/live/products/safety-equipment/ventilation-fan-ksa.webp", "/images/masar/live/products/safety-equipment/best-ventilation-fan-ksa.webp", "/images/masar/live/products/safety-equipment/top-exhaust-fan-for-industries.webp", "/images/masar/live/products/safety-equipment/best-exhaust-fan-for-industries.webp", "/images/masar/live/products/safety-equipment/top-exhaust-fan-for-industries-ksa.webp"] }
     ]
   }
 ];
@@ -139,7 +139,7 @@ export const PRODUCT_DETAILS: ProductDetail[] = [
     "range": [
       {
         "name": "Wall-Mounted Axial Fan",
-        "image": "/images/masar/products/cooling-and-frp/axial-fans/wall-mounted-axial-fan.webp",
+        "image": "/images/masar/products/cooling-and-frp/axial-fans/industrial-ventilation-solutions.webp",
         "description": "Wall-mounted axial fans with a fibreglass-reinforced polyamide impeller and IP65 motor, for air from -25 °C to +60 °C."
       },
       {
@@ -149,37 +149,37 @@ export const PRODUCT_DETAILS: ProductDetail[] = [
       },
       {
         "name": "Bifurcated Axial Fan",
-        "image": "/images/masar/products/cooling-and-frp/axial-fans/bifurcated-axial-fan.webp",
+        "image": "/images/masar/products/cooling-and-frp/axial-fans/industrial-cooling.webp",
         "description": "Bifurcated tubular axial fans with the motor outside the airflow, for air up to 150 °C continuous and 200 °C occasional."
       },
       {
         "name": "High-Temperature Tubular Fan",
-        "image": "/images/masar/products/cooling-and-frp/axial-fans/high-temperature-tubular-fan.webp",
+        "image": "/images/masar/products/cooling-and-frp/axial-fans/hvac-solutions-in-ksa.webp",
         "description": "Heavy-duty tubular fans for ovens, dryers and other hot, humid processes, handling air from -25 °C to +120 °C."
       },
       {
         "name": "Large-Diameter Tubular Axial Fan",
-        "image": "/images/masar/products/cooling-and-frp/axial-fans/large-diameter-tubular-axial-fan.webp",
+        "image": "/images/masar/products/cooling-and-frp/axial-fans/industrial-cooling-saudi.webp",
         "description": "Large-diameter tubular axial fans with direct-drive motors and 6- or 9-blade cast aluminium impellers at adjustable angles."
       },
       {
         "name": "Long-Casing Tubular Axial Fan",
-        "image": "/images/masar/products/cooling-and-frp/axial-fans/long-casing-tubular-axial-fan.webp",
+        "image": "/images/masar/products/cooling-and-frp/axial-fans/exhaust-fan-for-industries.webp",
         "description": "Long-casing version of the large-diameter tubular fan, with an inspection hatch and adjustable 6- or 9-blade impellers."
       },
       {
         "name": "Acoustic Box Axial Fan",
-        "image": "/images/masar/products/cooling-and-frp/axial-fans/acoustic-box-axial-fan.webp",
+        "image": "/images/masar/products/cooling-and-frp/axial-fans/acoustic-box-axial-fan-saudi.webp",
         "description": "Large-diameter tubular axial fans in an acoustically insulated galvanised box, with 6-, 9- or 12-blade impellers."
       },
       {
         "name": "External-Motor Tubular Fan",
-        "image": "/images/masar/products/cooling-and-frp/axial-fans/external-motor-tubular-fan.webp",
+        "image": "/images/masar/products/cooling-and-frp/axial-fans/ventilation-exhaust-fan-gcc.webp",
         "description": "Large-diameter tubular axial fans with the motor outside the airflow, for air from -25 °C to +120 °C."
       },
       {
         "name": "Marine Duct Extractor Fan",
-        "image": "/images/masar/products/cooling-and-frp/axial-fans/marine-duct-extractor-fan.webp",
+        "image": "/images/masar/products/cooling-and-frp/axial-fans/hvac-solutions.webp",
         "description": "Hot-dip galvanised tubular duct extractor fans with marine-service motors, built for ships and offshore installations."
       }
     ],
@@ -216,35 +216,35 @@ export const PRODUCT_DETAILS: ProductDetail[] = [
             "items": [
               {
                 "name": "Fills",
-                "image": "/images/masar/live/products/cooling-and-frp/untitled-1.webp"
+                "image": "/images/masar/live/products/cooling-and-frp/cooling-solutions-in-saudi-arabia.webp"
               },
               {
                 "name": "Drift Eliminators",
-                "image": "/images/masar/live/products/cooling-and-frp/untitled-2.webp"
+                "image": "/images/masar/live/products/cooling-and-frp/cooling-equipment-suppliers-in-ksa.webp"
               },
               {
                 "name": "Motor",
-                "image": "/images/masar/live/products/cooling-and-frp/untitled-3.webp"
+                "image": "/images/masar/live/products/cooling-and-frp/industrial-cooling-solutions.webp"
               },
               {
                 "name": "Drive Shaft",
-                "image": "/images/masar/live/products/cooling-and-frp/untitled-1.webp"
+                "image": "/images/masar/live/products/cooling-and-frp/cooling-solutions-in-saudi-arabia.webp"
               },
               {
                 "name": "Gear Box",
-                "image": "/images/masar/live/products/cooling-and-frp/untitled-1.webp"
+                "image": "/images/masar/live/products/cooling-and-frp/cooling-solutions-in-saudi-arabia.webp"
               },
               {
                 "name": "Fan Cylinder/Stack",
-                "image": "/images/masar/live/products/cooling-and-frp/untitled-2.webp"
+                "image": "/images/masar/live/products/cooling-and-frp/cooling-equipment-suppliers-in-ksa.webp"
               },
               {
                 "name": "Platform",
-                "image": "/images/masar/live/products/cooling-and-frp/untitled-3.webp"
+                "image": "/images/masar/live/products/cooling-and-frp/industrial-cooling-solutions.webp"
               },
               {
                 "name": "Stairs",
-                "image": "/images/masar/live/products/cooling-and-frp/untitled-1.webp"
+                "image": "/images/masar/live/products/cooling-and-frp/cooling-solutions-in-saudi-arabia.webp"
               }
             ]
           }
@@ -2298,19 +2298,19 @@ export const INSTRUMENT_RANGES: InstrumentRange[] = [
         "slug": "moister",
         "name": "Moisture",
         "description": "Masar Arabia offers a comprehensive range of precise and reliable moisture meters for materials, ensuring effective moisture control and quality management across multiple industries.",
-        "image": "/images/masar/live/products/moisture-temp-humidity/moister/moisture.webp"
+        "image": "/images/masar/live/products/moisture-temp-humidity/moister/moisture-testing-equipment.webp"
       },
       {
         "slug": "hygro-thermometer-datalogger",
         "name": "Hygro Thermometer Datalogger",
         "description": "Masar Arabia provides advanced hygro thermometers and dataloggers, designed to accurately monitor and record temperature and humidity in various environments for precise data tracking and analysis.",
-        "image": "/images/masar/live/products/moisture-temp-humidity/hygro-thermometer-datalogger/hygro-thermometer-datalogger.webp"
+        "image": "/images/masar/live/products/moisture-temp-humidity/hygro-thermometer-datalogger/hygro-thermometer-temperature-monitoring.webp"
       },
       {
         "slug": "thermometer-infrared-probe-datalogger",
         "name": "Thermometer, Infrared, Probe, Datalogger",
         "description": "Masar Arabia offers a diverse range of high-quality thermometers, infrared devices, and dataloggers designed for precise temperature measurement and analysis in various environments.",
-        "image": "/images/masar/live/products/moisture-temp-humidity/thermometer-infrared-probe-datalogger/thermometer-infrared-probe-datalogger.webp"
+        "image": "/images/masar/live/products/moisture-temp-humidity/thermometer-infrared-probe-datalogger/infrared-thermometer-temperature-monitoring.webp"
       }
     ]
   },
@@ -2323,13 +2323,13 @@ export const INSTRUMENT_RANGES: InstrumentRange[] = [
         "slug": "particle-counter",
         "name": "Particle Counter",
         "description": "Accurately measures airborne particles to maintain clean, safe air quality in any environment.",
-        "image": "/images/masar/live/products/indoor-air-quality/particle-counter/particle-counter.webp"
+        "image": "/images/masar/live/products/indoor-air-quality/particle-counter/indoor-air-quality-testing-equipment.webp"
       },
       {
         "slug": "gas-leak-detector",
         "name": "Gas/Leak Detector",
         "description": "Detects harmful gases and leaks, ensuring safety in industrial, commercial, and residential spaces.",
-        "image": "/images/masar/live/products/indoor-air-quality/gas-leak-detector/gas-leak-detector.webp"
+        "image": "/images/masar/live/products/indoor-air-quality/gas-leak-detector/industrial-gas-leak-detector.webp"
       }
     ]
   },
@@ -2342,19 +2342,19 @@ export const INSTRUMENT_RANGES: InstrumentRange[] = [
         "slug": "anemometer",
         "name": "Anemometer",
         "description": "Measures wind speed and airflow, ensuring accurate environmental monitoring for optimal conditions.",
-        "image": "/images/masar/live/products/environmental/anemometer/anemometer.webp"
+        "image": "/images/masar/live/products/environmental/anemometer/anemometer-air-velocity-meter-ksa.webp"
       },
       {
         "slug": "sound-level",
         "name": "Sound Level",
         "description": "Monitors noise levels to maintain safe and comfortable environments in various settings.",
-        "image": "/images/masar/live/products/environmental/sound-level/sound-level.webp"
+        "image": "/images/masar/live/products/environmental/sound-level/sound-level-meter-ksa.webp"
       },
       {
         "slug": "light-lux",
         "name": "Light/ Lux",
         "description": "Measures light intensity to optimize lighting conditions, ensuring energy efficiency and comfort.",
-        "image": "/images/masar/live/products/environmental/light-lux/light-lux.webp"
+        "image": "/images/masar/live/products/environmental/light-lux/light-lux-meter-ksa.webp"
       }
     ]
   },
@@ -2367,7 +2367,7 @@ export const INSTRUMENT_RANGES: InstrumentRange[] = [
         "slug": "differential-pressure-hvav-manifold",
         "name": "Differential Pressure/HVAC/Manifold",
         "description": "Measures pressure differences in HVAC systems, ensuring proper airflow and system efficiency.",
-        "image": "/images/masar/live/products/hvac/differential-pressure-hvav-manifold/differential-pressure-hvav-manifold.webp"
+        "image": "/images/masar/live/products/hvac/differential-pressure-hvav-manifold/hvac-pressure-measurement.webp"
       }
     ]
   },
@@ -2380,61 +2380,61 @@ export const INSTRUMENT_RANGES: InstrumentRange[] = [
         "slug": "vibration-shock",
         "name": "Vibration/Shock",
         "description": "Monitors vibrations and shocks to prevent equipment damage and ensure optimal performance.",
-        "image": "/images/masar/live/products/condition-monitoring/vibration-shock/vibration-shock.webp"
+        "image": "/images/masar/live/products/condition-monitoring/vibration-shock/vibration-meter-condition-monitoring.webp"
       },
       {
         "slug": "solar-radioactivity-radiation",
         "name": "Solar/Radioactivity/Radiation",
         "description": "Measures solar radiation and radioactivity levels, ensuring safety and compliance in sensitive environments.",
-        "image": "/images/masar/live/products/condition-monitoring/solar-radioactivity-radiation/solar-radioactivity-radiation.webp"
+        "image": "/images/masar/live/products/condition-monitoring/solar-radioactivity-radiation/solar-radiation-measurement.webp"
       },
       {
         "slug": "emf-gauss-magnetic-field",
         "name": "EMF/Gauss/Magnetic Field",
         "description": "Detects electromagnetic fields and magnetic fields, ensuring safe working conditions in electronic settings.",
-        "image": "/images/masar/live/products/condition-monitoring/emf-gauss-magnetic-field/emf-gauss-magnetic-field.webp"
+        "image": "/images/masar/live/products/condition-monitoring/emf-gauss-magnetic-field/emf-gauss-meter-magnetic-field.webp"
       },
       {
         "slug": "digital-force-tension-gauge",
         "name": "Digital Force/Tension Gauge",
         "description": "Measures force and tension precisely, ensuring accurate readings for testing and calibration.",
-        "image": "/images/masar/live/products/condition-monitoring/digital-force-tension-gauge/digital-force-tension-gauge.webp"
+        "image": "/images/masar/live/products/condition-monitoring/digital-force-tension-gauge/digital-force-gauge-ksa.webp"
       },
       {
         "slug": "dynamometer-hydraulic-force-gauge",
         "name": "Dynamometer/Hydraulic Force Gauge",
         "description": "Measures mechanical force and hydraulic pressure for accurate condition monitoring and system analysis.",
-        "image": "/images/masar/live/products/condition-monitoring/dynamometer-hydraulic-force-gauge/dynamometer-hydraulic-force-gauge.webp"
+        "image": "/images/masar/live/products/condition-monitoring/dynamometer-hydraulic-force-gauge/hydraulic-force-gauge-dynamometer.webp"
       },
       {
         "slug": "ultrasonic-flow-level",
         "name": "Ultrasonic Flow/Level",
         "description": "Monitors fluid flow and levels using ultrasonic technology, ensuring optimal system performance.",
-        "image": "/images/masar/live/products/condition-monitoring/ultrasonic-flow-level/ultrasonic-flow-level.webp"
+        "image": "/images/masar/live/products/condition-monitoring/ultrasonic-flow-level/industrial-testing-equipment.webp"
       },
       {
         "slug": "torque",
         "name": "Torque",
         "description": "Measures torque in rotating systems, ensuring correct functioning and preventing damage to machinery.",
-        "image": "/images/masar/live/products/condition-monitoring/torque/torque.webp"
+        "image": "/images/masar/live/products/condition-monitoring/torque/torque-meter-ksa.webp"
       },
       {
         "slug": "tachometer-rotational-speed",
         "name": "Tachometer/Rotational Speed",
         "description": "Measures rotational speed to ensure efficient machinery operation and prevent wear and tear.",
-        "image": "/images/masar/live/products/condition-monitoring/tachometer-rotational-speed/tachometer-rotational-speed.webp"
+        "image": "/images/masar/live/products/condition-monitoring/tachometer-rotational-speed/instrumentation-equipment-suppliers-gcc-tachometer.webp"
       },
       {
         "slug": "stroboscopes",
         "name": "Stroboscopes",
         "description": "Provides precise visual inspection of moving parts by freezing motion, ensuring accurate analysis and maintenance.",
-        "image": "/images/masar/live/products/condition-monitoring/stroboscopes/stroboscopes.webp"
+        "image": "/images/masar/live/products/condition-monitoring/stroboscopes/lab-instruments-ksa.webp"
       },
       {
         "slug": "automotive-tester",
         "name": "Automotive Tester",
         "description": "Tests various automotive components, ensuring accurate diagnostics and optimal vehicle performance.",
-        "image": "/images/masar/live/products/condition-monitoring/automotive-tester/automotive-tester.webp"
+        "image": "/images/masar/live/products/condition-monitoring/automotive-tester/automotive-testing-equipment.webp"
       }
     ]
   },
@@ -2447,13 +2447,13 @@ export const INSTRUMENT_RANGES: InstrumentRange[] = [
         "slug": "water-quality",
         "name": "Water Quality",
         "description": "Monitors water purity and contamination levels, ensuring safe and clean water for consumption.",
-        "image": "/images/masar/live/products/water-food/water-quality/water-quality.webp"
+        "image": "/images/masar/live/products/water-food/water-quality/water-quality-testing-equipment.webp"
       },
       {
         "slug": "food-hygiene-oil-quality",
         "name": "Food Hygiene/Oil Quality",
         "description": "Measures hygiene standards and oil quality, ensuring safe and healthy food processing environments.",
-        "image": "/images/masar/live/products/water-food/food-hygiene-oil-quality/food-hygiene-oil-quality.webp"
+        "image": "/images/masar/live/products/water-food/food-hygiene-oil-quality/food-hygiene-oil-quality-testing.webp"
       }
     ]
   },
@@ -2466,37 +2466,37 @@ export const INSTRUMENT_RANGES: InstrumentRange[] = [
         "slug": "ultrasonic-thickness-flaw",
         "name": "Ultrasonic Thickness/Flaw",
         "description": "Uses ultrasonic waves to measure thickness and detect flaws without damaging materials.",
-        "image": "/images/masar/live/products/non-destructive-testing/ultrasonic-thickness-flaw/ultrasonic-thickness-flaw.webp"
+        "image": "/images/masar/live/products/non-destructive-testing/ultrasonic-thickness-flaw/ultrasonic-thickness-flaw-detector.webp"
       },
       {
         "slug": "coating-thickness",
         "name": "Coating Thickness",
         "description": "Measures the thickness of coatings to ensure quality and uniformity in various applications.",
-        "image": "/images/masar/live/products/non-destructive-testing/coating-thickness/coating-thickness.webp"
+        "image": "/images/masar/live/products/non-destructive-testing/coating-thickness/coating-thickness-measurement.webp"
       },
       {
         "slug": "adhesion-tester",
         "name": "Adhesion Tester",
         "description": "Tests the adhesive strength of materials, ensuring reliable bonding and product integrity.",
-        "image": "/images/masar/live/products/non-destructive-testing/adhesion-tester/adhesion-tester.webp"
+        "image": "/images/masar/live/products/non-destructive-testing/adhesion-tester/coating-adhesion-tester.webp"
       },
       {
         "slug": "durometer-hardness-tester-metal-conductivity",
         "name": "Durometer/Hardness Tester/Metal Conductivity",
         "description": "Measures material hardness and metal conductivity, ensuring the durability and quality of metals.",
-        "image": "/images/masar/live/products/non-destructive-testing/durometer-hardness-tester-metal-conductivity/durometer-hardness-tester-metal-conductivity.webp"
+        "image": "/images/masar/live/products/non-destructive-testing/durometer-hardness-tester-metal-conductivity/hardness-metal-conductivity-tester.webp"
       },
       {
         "slug": "surface-roughness",
         "name": "Surface Roughness",
         "description": "Assesses surface texture and roughness to ensure manufacturing standards and product performance.",
-        "image": "/images/masar/live/products/non-destructive-testing/surface-roughness/surface-roughness.webp"
+        "image": "/images/masar/live/products/non-destructive-testing/surface-roughness/surface-roughness-tester-ksa.webp"
       },
       {
         "slug": "plastic-testers",
         "name": "Plastic Testers",
         "description": "Tests the physical properties of plastics to ensure quality and consistency in manufacturing processes.",
-        "image": "/images/masar/live/products/non-destructive-testing/plastic-testers/plastic-testers.webp"
+        "image": "/images/masar/live/products/non-destructive-testing/plastic-testers/industrial-plastic-testing-equipment.webp"
       }
     ]
   },
@@ -2509,61 +2509,61 @@ export const INSTRUMENT_RANGES: InstrumentRange[] = [
         "slug": "power-quality",
         "name": "Power Quality",
         "description": "Monitors electrical power quality to prevent disruptions and ensure efficient energy use.",
-        "image": "/images/masar/live/products/electrical-electronics/power-quality/power-quality.webp"
+        "image": "/images/masar/live/products/electrical-electronics/power-quality/power-quality-analyzer-ksa.webp"
       },
       {
         "slug": "insulation-resistance",
         "name": "Insulation Resistance",
         "description": "Measures insulation resistance, ensuring safety and proper functioning of electrical systems.",
-        "image": "/images/masar/live/products/electrical-electronics/insulation-resistance/insulation-resistance.webp"
+        "image": "/images/masar/live/products/electrical-electronics/insulation-resistance/insulation-resistance-tester-ksa.webp"
       },
       {
         "slug": "earth-resistance-multifunction-installation",
         "name": "Earth Resistance/Multifunction Installation",
         "description": "Measures earth resistance and supports multifunctional electrical testing for safe installations.",
-        "image": "/images/masar/live/products/electrical-electronics/earth-resistance-multifunction-installation/earth-resistance-multifunction-installation.webp"
+        "image": "/images/masar/live/products/electrical-electronics/earth-resistance-multifunction-installation/earth-resistance-tester-ksa.webp"
       },
       {
         "slug": "low-resistance",
         "name": "Low Resistance",
         "description": "Accurately measures low resistance to ensure proper electrical connectivity and system performance.",
-        "image": "/images/masar/live/products/electrical-electronics/low-resistance/low-resistance.webp"
+        "image": "/images/masar/live/products/electrical-electronics/low-resistance/best-instrumentation-system-ksa.webp"
       },
       {
         "slug": "clamp-meter",
         "name": "Clamp Meter",
         "description": "Measures electrical current and voltage without direct contact, ensuring safe and efficient testing.",
-        "image": "/images/masar/live/products/electrical-electronics/clamp-meter/clamp-meter.webp"
+        "image": "/images/masar/live/products/electrical-electronics/clamp-meter/best-instrumentation-equipment-suppliers-gcc.webp"
       },
       {
         "slug": "multimeter",
         "name": "Multimeter",
         "description": "Versatile tool for measuring voltage, current, and resistance, essential for electrical troubleshooting.",
-        "image": "/images/masar/live/products/electrical-electronics/multimeter/multimeter.webp"
+        "image": "/images/masar/live/products/electrical-electronics/multimeter/digital-industrial-multimeter.webp"
       },
       {
         "slug": "oscilloscope",
         "name": "Oscilloscope",
         "description": "Visualizes electrical signals in real-time to analyze waveform characteristics and system behavior.",
-        "image": "/images/masar/live/products/electrical-electronics/oscilloscope/oscilloscope.webp"
+        "image": "/images/masar/live/products/electrical-electronics/oscilloscope/top-lab-instruments-ksa.webp"
       },
       {
         "slug": "electronic-lab-devices",
         "name": "Electronic Lab Devices",
         "description": "Provides precise testing and analysis tools for electronics, ensuring accurate experiments and diagnostics.",
-        "image": "/images/masar/live/products/electrical-electronics/electronic-lab-devices/electronic-lab-devices.webp"
+        "image": "/images/masar/live/products/electrical-electronics/electronic-lab-devices/electronic-lab-devices-ksa.webp"
       },
       {
         "slug": "phase-rotation",
         "name": "Phase Rotation",
         "description": "Tests the phase sequence in electrical systems, ensuring proper phase alignment for safe operation.",
-        "image": "/images/masar/live/products/electrical-electronics/phase-rotation/phase-rotation.webp"
+        "image": "/images/masar/live/products/electrical-electronics/phase-rotation/top-industrial-measurement-gauges.webp"
       },
       {
         "slug": "cable-detect-trace",
         "name": "Cable Detect/Trace",
         "description": "Detects and traces electrical cables for accurate identification and safe maintenance.",
-        "image": "/images/masar/live/products/electrical-electronics/cable-detect-trace/cable-detect-trace.webp"
+        "image": "/images/masar/live/products/electrical-electronics/cable-detect-trace/underground-cable-detector.webp"
       }
     ]
   },
@@ -2576,7 +2576,7 @@ export const INSTRUMENT_RANGES: InstrumentRange[] = [
         "slug": "miscellaneous-testers",
         "name": "Miscellaneous Testers",
         "description": "Versatile instruments designed for a wide range of testing applications, ensuring accuracy and reliability.",
-        "image": "/images/masar/live/products/miscellaneous/miscellaneous-testers/miscellaneous-testers.webp"
+        "image": "/images/masar/live/products/miscellaneous/miscellaneous-testers/top-industrial-testing-equipment.webp"
       }
     ]
   },
@@ -2589,7 +2589,7 @@ export const INSTRUMENT_RANGES: InstrumentRange[] = [
         "slug": "calibrators",
         "name": "Calibrators",
         "description": "Precision instruments used to calibrate equipment, ensuring accurate measurements and optimal performance across various systems.",
-        "image": "/images/masar/live/products/calibrators/calibrators/calibrators.webp"
+        "image": "/images/masar/live/products/calibrators/calibrators/industrial-calibrators-ksa.webp"
       }
     ]
   },
@@ -2602,49 +2602,49 @@ export const INSTRUMENT_RANGES: InstrumentRange[] = [
         "slug": "viscosity",
         "name": "Viscosity",
         "description": "Measures the viscosity of liquids, ensuring consistency and quality in various industrial and scientific applications.",
-        "image": "/images/masar/live/products/laboratory-scientific/viscosity/viscosity.webp"
+        "image": "/images/masar/live/products/laboratory-scientific/viscosity/viscosity-meter-lab-instruments.webp"
       },
       {
         "slug": "refractive-index-refractometer",
         "name": "Refractive Index/Refractometer",
         "description": "Measures the refractive index of substances, providing precise data for material analysis and quality control.",
-        "image": "/images/masar/live/products/laboratory-scientific/refractive-index-refractometer/refractive-index-refractometer.webp"
+        "image": "/images/masar/live/products/laboratory-scientific/refractive-index-refractometer/refractometer-lab-instruments-ksa.webp"
       },
       {
         "slug": "microscope",
         "name": "Microscope",
         "description": "Allows for high-resolution observation of small objects, essential for detailed scientific research and analysis.",
-        "image": "/images/masar/live/products/laboratory-scientific/microscope/microscope.webp"
+        "image": "/images/masar/live/products/laboratory-scientific/microscope/laboratory-microscope-ksa.webp"
       },
       {
         "slug": "color-brightness-gloss",
         "name": "Color/Brightness/Gloss",
         "description": "Measures color, brightness, and gloss to ensure precise quality control in materials and product finishes.",
-        "image": "/images/masar/live/products/laboratory-scientific/color-brightness-gloss/color-brightness-gloss.webp"
+        "image": "/images/masar/live/products/laboratory-scientific/color-brightness-gloss/top-industrial-testing-equipment-near-me.webp"
       },
       {
         "slug": "air-sampler",
         "name": "Air Sampler",
         "description": "Collects air samples to measure airborne particles and pollutants, ensuring environmental quality and safety.",
-        "image": "/images/masar/live/products/laboratory-scientific/air-sampler/air-sampler.webp"
+        "image": "/images/masar/live/products/laboratory-scientific/air-sampler/air-sampler-indoor-air-quality.webp"
       },
       {
         "slug": "flow-cup-meter",
         "name": "Flow Cup Meter",
         "description": "Measures the flow rate of liquids, ensuring consistent viscosity and performance in manufacturing processes.",
-        "image": "/images/masar/live/products/laboratory-scientific/flow-cup-meter/flow-cup-meter.webp"
+        "image": "/images/masar/live/products/laboratory-scientific/flow-cup-meter/flow-cup-viscosity-meter.webp"
       },
       {
         "slug": "heating-mantle",
         "name": "Heating Mantle",
         "description": "Provides controlled heating for laboratory vessels, ensuring uniform heat distribution in scientific experiments.",
-        "image": "/images/masar/live/products/laboratory-scientific/heating-mantle/heating-mantle.webp"
+        "image": "/images/masar/live/products/laboratory-scientific/heating-mantle/laboratory-heating-mantle.webp"
       },
       {
         "slug": "metal-detector",
         "name": "Metal Detector",
         "description": "Detects metal contaminants in products, ensuring safety and quality in various industries, including food and manufacturing.",
-        "image": "/images/masar/live/products/laboratory-scientific/metal-detector/metal-detector.webp"
+        "image": "/images/masar/live/products/laboratory-scientific/metal-detector/industrial-metal-detector.webp"
       }
     ]
   }
@@ -2683,23 +2683,23 @@ export const BRANDS = {
 
 /** intrinsic [width, height] of every imported photo */
 export const IMAGE_SIZES: Record<string, [number, number]> = {
-  "/images/masar/live/products/safety-equipment/portable-ventilation-exhaust-fan-ducted-1.webp": [550, 550],
-  "/images/masar/live/products/safety-equipment/portable-ventilation-exhaust-fan-ducted-2.webp": [550, 550],
-  "/images/masar/live/products/safety-equipment/portable-ventilation-exhaust-fan-ducted-3.webp": [550, 550],
-  "/images/masar/live/products/safety-equipment/portable-ventilation-exhaust-fan-ducted-4.webp": [550, 550],
-  "/images/masar/live/products/safety-equipment/portable-ventilation-exhaust-fan-ducted-5.webp": [550, 550],
-  "/images/masar/live/products/safety-equipment/portable-ventilation-exhaust-fan-ducted-6.webp": [550, 550],
+  "/images/masar/live/products/safety-equipment/ventilation-exhaust-fan-ksa.webp": [550, 550],
+  "/images/masar/live/products/safety-equipment/ventilation-fan-ksa.webp": [550, 550],
+  "/images/masar/live/products/safety-equipment/best-ventilation-fan-ksa.webp": [550, 550],
+  "/images/masar/live/products/safety-equipment/top-exhaust-fan-for-industries.webp": [550, 550],
+  "/images/masar/live/products/safety-equipment/best-exhaust-fan-for-industries.webp": [550, 550],
+  "/images/masar/live/products/safety-equipment/top-exhaust-fan-for-industries-ksa.webp": [550, 550],
   "/images/masar/live/products/safety-equipment/portable-ventilation-exhaust-fan-ducted-detail.webp": [640, 330],
-  "/images/masar/live/products/safety-equipment/portable-ventilation-exhaust-fan-ducted-dimensions.webp": [462, 232],
-  "/images/masar/live/products/cooling-and-frp/untitled-1.webp": [
+  "/images/masar/live/products/safety-equipment/exhaust-fan-for-industries-dimensions.webp": [462, 232],
+  "/images/masar/live/products/cooling-and-frp/cooling-solutions-in-saudi-arabia.webp": [
     770,
     700
   ],
-  "/images/masar/live/products/cooling-and-frp/untitled-2.webp": [
+  "/images/masar/live/products/cooling-and-frp/cooling-equipment-suppliers-in-ksa.webp": [
     770,
     700
   ],
-  "/images/masar/live/products/cooling-and-frp/untitled-3.webp": [
+  "/images/masar/live/products/cooling-and-frp/industrial-cooling-solutions.webp": [
     770,
     700
   ],
@@ -3207,43 +3207,43 @@ export const IMAGE_SIZES: Record<string, [number, number]> = {
     350,
     350
   ],
-  "/images/masar/products/instrumentation/flow-meters-analyzers.webp": [
+  "/images/masar/products/instrumentation/instrumentation-equipment-suppliers-gcc.webp": [
     1250,
     835
   ],
-  "/images/masar/products/instrumentation/gas-detector.webp": [
+  "/images/masar/products/instrumentation/industrial-gas-detector.webp": [
     1250,
     835
   ],
-  "/images/masar/products/instrumentation/gauges.webp": [
+  "/images/masar/products/instrumentation/industrial-measurement-gauges.webp": [
     1250,
     835
   ],
-  "/images/masar/products/instrumentation/level-measurements.webp": [
+  "/images/masar/products/instrumentation/level-measurement-instruments.webp": [
     1250,
     835
   ],
-  "/images/masar/products/instrumentation/pressure-measurement.webp": [
+  "/images/masar/products/instrumentation/pressure-measurement-instruments.webp": [
     1250,
     835
   ],
-  "/images/masar/products/instrumentation/temperature-monitoring.webp": [
+  "/images/masar/products/instrumentation/temperature-monitoring-equipment.webp": [
     1250,
     835
   ],
-  "/images/masar/products/instrumentation/positioners-blue.webp": [
+  "/images/masar/products/instrumentation/industrial-valve-positioners.webp": [
     1250,
     835
   ],
-  "/images/masar/live/products/moisture-temp-humidity/moister/moisture.webp": [
+  "/images/masar/live/products/moisture-temp-humidity/moister/moisture-testing-equipment.webp": [
     330,
     220
   ],
-  "/images/masar/live/products/moisture-temp-humidity/hygro-thermometer-datalogger/hygro-thermometer-datalogger.webp": [
+  "/images/masar/live/products/moisture-temp-humidity/hygro-thermometer-datalogger/hygro-thermometer-temperature-monitoring.webp": [
     330,
     220
   ],
-  "/images/masar/live/products/moisture-temp-humidity/thermometer-infrared-probe-datalogger/thermometer-infrared-probe-datalogger.webp": [
+  "/images/masar/live/products/moisture-temp-humidity/thermometer-infrared-probe-datalogger/infrared-thermometer-temperature-monitoring.webp": [
     330,
     220
   ],
@@ -3251,11 +3251,11 @@ export const IMAGE_SIZES: Record<string, [number, number]> = {
     101,
     101
   ],
-  "/images/masar/live/products/indoor-air-quality/particle-counter/particle-counter.webp": [
+  "/images/masar/live/products/indoor-air-quality/particle-counter/indoor-air-quality-testing-equipment.webp": [
     330,
     220
   ],
-  "/images/masar/live/products/indoor-air-quality/gas-leak-detector/gas-leak-detector.webp": [
+  "/images/masar/live/products/indoor-air-quality/gas-leak-detector/industrial-gas-leak-detector.webp": [
     330,
     220
   ],
@@ -3263,15 +3263,15 @@ export const IMAGE_SIZES: Record<string, [number, number]> = {
     101,
     101
   ],
-  "/images/masar/live/products/environmental/anemometer/anemometer.webp": [
+  "/images/masar/live/products/environmental/anemometer/anemometer-air-velocity-meter-ksa.webp": [
     330,
     220
   ],
-  "/images/masar/live/products/environmental/sound-level/sound-level.webp": [
+  "/images/masar/live/products/environmental/sound-level/sound-level-meter-ksa.webp": [
     330,
     220
   ],
-  "/images/masar/live/products/environmental/light-lux/light-lux.webp": [
+  "/images/masar/live/products/environmental/light-lux/light-lux-meter-ksa.webp": [
     330,
     220
   ],
@@ -3279,7 +3279,7 @@ export const IMAGE_SIZES: Record<string, [number, number]> = {
     101,
     101
   ],
-  "/images/masar/live/products/hvac/differential-pressure-hvav-manifold/differential-pressure-hvav-manifold.webp": [
+  "/images/masar/live/products/hvac/differential-pressure-hvav-manifold/hvac-pressure-measurement.webp": [
     330,
     220
   ],
@@ -3287,43 +3287,43 @@ export const IMAGE_SIZES: Record<string, [number, number]> = {
     101,
     101
   ],
-  "/images/masar/live/products/condition-monitoring/vibration-shock/vibration-shock.webp": [
+  "/images/masar/live/products/condition-monitoring/vibration-shock/vibration-meter-condition-monitoring.webp": [
     330,
     220
   ],
-  "/images/masar/live/products/condition-monitoring/solar-radioactivity-radiation/solar-radioactivity-radiation.webp": [
+  "/images/masar/live/products/condition-monitoring/solar-radioactivity-radiation/solar-radiation-measurement.webp": [
     330,
     220
   ],
-  "/images/masar/live/products/condition-monitoring/emf-gauss-magnetic-field/emf-gauss-magnetic-field.webp": [
+  "/images/masar/live/products/condition-monitoring/emf-gauss-magnetic-field/emf-gauss-meter-magnetic-field.webp": [
     330,
     220
   ],
-  "/images/masar/live/products/condition-monitoring/digital-force-tension-gauge/digital-force-tension-gauge.webp": [
+  "/images/masar/live/products/condition-monitoring/digital-force-tension-gauge/digital-force-gauge-ksa.webp": [
     330,
     220
   ],
-  "/images/masar/live/products/condition-monitoring/dynamometer-hydraulic-force-gauge/dynamometer-hydraulic-force-gauge.webp": [
+  "/images/masar/live/products/condition-monitoring/dynamometer-hydraulic-force-gauge/hydraulic-force-gauge-dynamometer.webp": [
     330,
     220
   ],
-  "/images/masar/live/products/condition-monitoring/ultrasonic-flow-level/ultrasonic-flow-level.webp": [
+  "/images/masar/live/products/condition-monitoring/ultrasonic-flow-level/industrial-testing-equipment.webp": [
     330,
     220
   ],
-  "/images/masar/live/products/condition-monitoring/torque/torque.webp": [
+  "/images/masar/live/products/condition-monitoring/torque/torque-meter-ksa.webp": [
     330,
     220
   ],
-  "/images/masar/live/products/condition-monitoring/tachometer-rotational-speed/tachometer-rotational-speed.webp": [
+  "/images/masar/live/products/condition-monitoring/tachometer-rotational-speed/instrumentation-equipment-suppliers-gcc-tachometer.webp": [
     330,
     220
   ],
-  "/images/masar/live/products/condition-monitoring/stroboscopes/stroboscopes.webp": [
+  "/images/masar/live/products/condition-monitoring/stroboscopes/lab-instruments-ksa.webp": [
     330,
     220
   ],
-  "/images/masar/live/products/condition-monitoring/automotive-tester/automotive-tester.webp": [
+  "/images/masar/live/products/condition-monitoring/automotive-tester/automotive-testing-equipment.webp": [
     330,
     220
   ],
@@ -3331,11 +3331,11 @@ export const IMAGE_SIZES: Record<string, [number, number]> = {
     101,
     101
   ],
-  "/images/masar/live/products/water-food/water-quality/water-quality.webp": [
+  "/images/masar/live/products/water-food/water-quality/water-quality-testing-equipment.webp": [
     330,
     220
   ],
-  "/images/masar/live/products/water-food/food-hygiene-oil-quality/food-hygiene-oil-quality.webp": [
+  "/images/masar/live/products/water-food/food-hygiene-oil-quality/food-hygiene-oil-quality-testing.webp": [
     330,
     220
   ],
@@ -3343,27 +3343,27 @@ export const IMAGE_SIZES: Record<string, [number, number]> = {
     101,
     101
   ],
-  "/images/masar/live/products/non-destructive-testing/ultrasonic-thickness-flaw/ultrasonic-thickness-flaw.webp": [
+  "/images/masar/live/products/non-destructive-testing/ultrasonic-thickness-flaw/ultrasonic-thickness-flaw-detector.webp": [
     330,
     220
   ],
-  "/images/masar/live/products/non-destructive-testing/coating-thickness/coating-thickness.webp": [
+  "/images/masar/live/products/non-destructive-testing/coating-thickness/coating-thickness-measurement.webp": [
     330,
     220
   ],
-  "/images/masar/live/products/non-destructive-testing/adhesion-tester/adhesion-tester.webp": [
+  "/images/masar/live/products/non-destructive-testing/adhesion-tester/coating-adhesion-tester.webp": [
     330,
     220
   ],
-  "/images/masar/live/products/non-destructive-testing/durometer-hardness-tester-metal-conductivity/durometer-hardness-tester-metal-conductivity.webp": [
+  "/images/masar/live/products/non-destructive-testing/durometer-hardness-tester-metal-conductivity/hardness-metal-conductivity-tester.webp": [
     330,
     220
   ],
-  "/images/masar/live/products/non-destructive-testing/surface-roughness/surface-roughness.webp": [
+  "/images/masar/live/products/non-destructive-testing/surface-roughness/surface-roughness-tester-ksa.webp": [
     330,
     220
   ],
-  "/images/masar/live/products/non-destructive-testing/plastic-testers/plastic-testers.webp": [
+  "/images/masar/live/products/non-destructive-testing/plastic-testers/industrial-plastic-testing-equipment.webp": [
     330,
     220
   ],
@@ -3371,43 +3371,43 @@ export const IMAGE_SIZES: Record<string, [number, number]> = {
     101,
     101
   ],
-  "/images/masar/live/products/electrical-electronics/power-quality/power-quality.webp": [
+  "/images/masar/live/products/electrical-electronics/power-quality/power-quality-analyzer-ksa.webp": [
     330,
     220
   ],
-  "/images/masar/live/products/electrical-electronics/insulation-resistance/insulation-resistance.webp": [
+  "/images/masar/live/products/electrical-electronics/insulation-resistance/insulation-resistance-tester-ksa.webp": [
     330,
     220
   ],
-  "/images/masar/live/products/electrical-electronics/earth-resistance-multifunction-installation/earth-resistance-multifunction-installation.webp": [
+  "/images/masar/live/products/electrical-electronics/earth-resistance-multifunction-installation/earth-resistance-tester-ksa.webp": [
     330,
     220
   ],
-  "/images/masar/live/products/electrical-electronics/low-resistance/low-resistance.webp": [
+  "/images/masar/live/products/electrical-electronics/low-resistance/best-instrumentation-system-ksa.webp": [
     330,
     220
   ],
-  "/images/masar/live/products/electrical-electronics/clamp-meter/clamp-meter.webp": [
+  "/images/masar/live/products/electrical-electronics/clamp-meter/best-instrumentation-equipment-suppliers-gcc.webp": [
     330,
     220
   ],
-  "/images/masar/live/products/electrical-electronics/multimeter/multimeter.webp": [
+  "/images/masar/live/products/electrical-electronics/multimeter/digital-industrial-multimeter.webp": [
     330,
     220
   ],
-  "/images/masar/live/products/electrical-electronics/oscilloscope/oscilloscope.webp": [
+  "/images/masar/live/products/electrical-electronics/oscilloscope/top-lab-instruments-ksa.webp": [
     330,
     220
   ],
-  "/images/masar/live/products/electrical-electronics/electronic-lab-devices/electronic-lab-devices.webp": [
+  "/images/masar/live/products/electrical-electronics/electronic-lab-devices/electronic-lab-devices-ksa.webp": [
     330,
     220
   ],
-  "/images/masar/live/products/electrical-electronics/phase-rotation/phase-rotation.webp": [
+  "/images/masar/live/products/electrical-electronics/phase-rotation/top-industrial-measurement-gauges.webp": [
     330,
     220
   ],
-  "/images/masar/live/products/electrical-electronics/cable-detect-trace/cable-detect-trace.webp": [
+  "/images/masar/live/products/electrical-electronics/cable-detect-trace/underground-cable-detector.webp": [
     330,
     220
   ],
@@ -3415,7 +3415,7 @@ export const IMAGE_SIZES: Record<string, [number, number]> = {
     101,
     101
   ],
-  "/images/masar/live/products/miscellaneous/miscellaneous-testers/miscellaneous-testers.webp": [
+  "/images/masar/live/products/miscellaneous/miscellaneous-testers/top-industrial-testing-equipment.webp": [
     330,
     220
   ],
@@ -3423,7 +3423,7 @@ export const IMAGE_SIZES: Record<string, [number, number]> = {
     101,
     101
   ],
-  "/images/masar/live/products/calibrators/calibrators/calibrators.webp": [
+  "/images/masar/live/products/calibrators/calibrators/industrial-calibrators-ksa.webp": [
     330,
     220
   ],
@@ -3431,35 +3431,35 @@ export const IMAGE_SIZES: Record<string, [number, number]> = {
     101,
     101
   ],
-  "/images/masar/live/products/laboratory-scientific/viscosity/viscosity.webp": [
+  "/images/masar/live/products/laboratory-scientific/viscosity/viscosity-meter-lab-instruments.webp": [
     330,
     220
   ],
-  "/images/masar/live/products/laboratory-scientific/refractive-index-refractometer/refractive-index-refractometer.webp": [
+  "/images/masar/live/products/laboratory-scientific/refractive-index-refractometer/refractometer-lab-instruments-ksa.webp": [
     330,
     220
   ],
-  "/images/masar/live/products/laboratory-scientific/microscope/microscope.webp": [
+  "/images/masar/live/products/laboratory-scientific/microscope/laboratory-microscope-ksa.webp": [
     330,
     220
   ],
-  "/images/masar/live/products/laboratory-scientific/color-brightness-gloss/color-brightness-gloss.webp": [
+  "/images/masar/live/products/laboratory-scientific/color-brightness-gloss/top-industrial-testing-equipment-near-me.webp": [
     330,
     220
   ],
-  "/images/masar/live/products/laboratory-scientific/air-sampler/air-sampler.webp": [
+  "/images/masar/live/products/laboratory-scientific/air-sampler/air-sampler-indoor-air-quality.webp": [
     330,
     220
   ],
-  "/images/masar/live/products/laboratory-scientific/flow-cup-meter/flow-cup-meter.webp": [
+  "/images/masar/live/products/laboratory-scientific/flow-cup-meter/flow-cup-viscosity-meter.webp": [
     330,
     220
   ],
-  "/images/masar/live/products/laboratory-scientific/heating-mantle/heating-mantle.webp": [
+  "/images/masar/live/products/laboratory-scientific/heating-mantle/laboratory-heating-mantle.webp": [
     330,
     220
   ],
-  "/images/masar/live/products/laboratory-scientific/metal-detector/metal-detector.webp": [
+  "/images/masar/live/products/laboratory-scientific/metal-detector/industrial-metal-detector.webp": [
     330,
     220
   ],

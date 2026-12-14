@@ -1,6 +1,6 @@
 'use client';
 
-import Image from 'next/image';
+import Image from '@/components/SeoImage';
 import Link from 'next/link';
 import { ArrowRight, ArrowUpRight, PhoneCall } from 'lucide-react';
 import { ABOUT, INDUSTRIES, STATS_BANNER } from '@/lib/masarContent';
@@ -11,6 +11,7 @@ import CountUp from '@/components/motion/CountUp';
 import SectionHeader from './SectionHeader';
 import { INDUSTRY_ICONS } from './IndustryList';
 
+import { PAGES } from '@/lib/routes';
 /**
  * Photo per sector, in INDUSTRIES order (Unsplash License, free for commercial use; photographers:
  * Alex Simpson, Jakub Żerdzicki, Ivan Bandura, Julia Taubitz, Sergej, Zemos, Ngoc Nguyen Phuong,
@@ -84,7 +85,7 @@ export default function HomeAbout() {
                 <PhoneCall className="w-4 h-4 text-[#0d7cae] group-hover:animate-[mxRing_0.6s_ease-in-out]" />
                 {CONTACT.phoneDisplay}
               </a>
-              <Link href="/about" className="group inline-flex items-center gap-1.5 px-2 py-3 text-sm font-bold text-[#0d7cae]">
+              <Link href={PAGES.about} className="group inline-flex items-center gap-1.5 px-2 py-3 text-sm font-bold text-[#0d7cae]">
                 <RollText>Read More</RollText>
                 <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover:rotate-45" />
               </Link>
@@ -100,7 +101,7 @@ export default function HomeAbout() {
               Trusted by <span className="text-[#0d7cae]">Leading Industries</span>
             </h3>
           </div>
-          <Link href="/industries" className="group inline-flex items-center gap-1.5 text-sm font-bold text-[#0d7cae]">
+          <Link href={PAGES.industries} className="group inline-flex items-center gap-1.5 text-sm font-bold text-[#0d7cae]">
             View industries <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
           </Link>
         </div>

@@ -7,6 +7,7 @@ import PageHero from '@/components/sections/PageHero';
 import PostCard, { FeaturedPost } from '@/components/blog/PostCard';
 import CtaBand from '@/components/sections/CtaBand';
 
+import { PAGES } from '@/lib/routes';
 const DESCRIPTION =
   'News, technical guides and procurement insights from Masar Arabia for industrial plants across Saudi Arabia: cooling, water treatment, electrical, instrumentation and more.';
 
@@ -14,7 +15,7 @@ type Search = { page?: string; category?: string };
 
 export async function generateMetadata({ searchParams }: { searchParams: Promise<Search> }): Promise<Metadata> {
   const { page, category } = await searchParams;
-  const meta = pageMetadata({ title: 'Blog – Industrial Insights & Technical Guides', description: DESCRIPTION, path: '/blog' });
+  const meta = pageMetadata({ title: 'Blog – Industrial Insights & Technical Guides', description: DESCRIPTION, path: PAGES.blog });
   // filtered and later pages point search engines at the main blog page
   return page || category ? { ...meta, robots: { index: false, follow: true } } : meta;
 }
@@ -33,7 +34,7 @@ export default async function BlogPage({ searchParams }: { searchParams: Promise
     const qs = new URLSearchParams();
     if (c) qs.set('category', c);
     if (p > 1) qs.set('page', String(p));
-    return `/blog${qs.size ? `?${qs}` : ''}`;
+    return `${PAGES.blog}${qs.size ? `?${qs}` : ''}`;
   };
 
   return (
@@ -46,7 +47,7 @@ export default async function BlogPage({ searchParams }: { searchParams: Promise
           </>
         }
         intro="News, technical guides and procurement insights for the plants that power the Kingdom."
-        crumbs={[{ label: 'Blog', href: '/blog' }]}
+        crumbs={[{ label: 'Blog', href: PAGES.blog }]}
       />
 
       <section id="articles" className="relative bg-[#f6f9fc] py-16 sm:py-20">
@@ -74,7 +75,7 @@ export default async function BlogPage({ searchParams }: { searchParams: Promise
                 {category ? 'Try another category, or see every article.' : 'Our team is preparing technical guides and industry news. In the meantime, we are happy to answer your questions directly.'}
               </p>
               <Link
-                href={category ? '/blog' : '/contact'}
+                href={category ? PAGES.blog : PAGES.contact}
                 className="mt-6 inline-flex items-center gap-2 rounded-full bg-[#0d7cae] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#0369a1]"
               >
                 {category ? 'All articles' : 'Contact our team'} <ArrowRight className="h-4 w-4" />

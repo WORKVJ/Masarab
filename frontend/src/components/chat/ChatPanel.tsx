@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import Image from 'next/image';
+import Image from '@/components/SeoImage';
 import { ArrowUp, Mail, MessageCircle, PhoneCall, RotateCcw, X } from 'lucide-react';
 import { CATEGORIES } from '@/lib/masarContent';
 import { useContact } from '@/components/SiteContactProvider';

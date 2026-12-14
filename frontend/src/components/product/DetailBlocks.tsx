@@ -1,4 +1,4 @@
-import Image from 'next/image';
+import Image from '@/components/SeoImage';
 import { Check } from 'lucide-react';
 import { type DetailBlock, imageSize } from '@/lib/catalog';
 

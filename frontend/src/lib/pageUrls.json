@@ -1,0 +1,22 @@
+{
+  "//": "SEO page addresses chosen by the client (Dec 2026). The old address of each page redirects (308) to the new one — see next.config.mjs. The app/ folders must use these same names.",
+  "pages": {
+    "/about": "/about-cooling-solutions-in-saudi",
+    "/products": "/products-cooling-equipment-suppliers-in-ksa",
+    "/product-range": "/product-range/lab-instruments-ksa",
+    "/industries": "/industries/industrial-chemical-cleaning-products",
+    "/clients": "/clients/pipe-fittings-suppliers",
+    "/blog": "/blog/fire-and-safety-equipment-saudi",
+    "/contact": "/contact/electrical-items-supplier"
+  },
+  "//categories": "Division pages: /products/<old> → /products/<new>. Product pages below a division keep the old segment (e.g. /products/cooling-solutions/cooling-towers).",
+  "categories": {
+    "cooling-solutions": "cooling-solutions-ksa",
+    "water-treatment": "water-and-water-treatment-saudi",
+    "chemical": "industrial-chemical-suppliers-ksa",
+    "electrical": "electrical-products-suppliers-saudi",
+    "instrumentation": "instrumentation-equipment-suppliers-gcc",
+    "mechanical": "mechanical-equipment-suppliers-saudi",
+    "safety-equipment": "safety-equipment-suppliers-in-saudi-arabia"
+  }
+}

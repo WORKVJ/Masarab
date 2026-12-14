@@ -1,4 +1,4 @@
-import Image from 'next/image';
+import Image from '@/components/SeoImage';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { ABOUT_PAGE, INDUSTRIES } from '@/lib/masarContent';
@@ -6,6 +6,7 @@ import CountUp from '@/components/motion/CountUp';
 import SectionHeader from './SectionHeader';
 import IndustryList from './IndustryList';
 
+import { PAGES } from '@/lib/routes';
 export default function IndustriesSection({
   image = { src: '/images/cooling-tower.jpg', alt: 'Cooling towers at an industrial plant in Saudi Arabia' },
 }: {
@@ -54,7 +55,7 @@ export default function IndustriesSection({
                   </div>
                 </div>
                 <Link
-                  href="/contact"
+                  href={PAGES.contact}
                   className="group/cta mt-6 inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-[#04121f] transition-colors hover:bg-sky-100"
                 >
                   Contact Us <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover/cta:translate-x-1" />

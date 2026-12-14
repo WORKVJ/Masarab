@@ -1,4 +1,4 @@
-import Image from 'next/image';
+import Image from '@/components/SeoImage';
 import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
 import type { Category } from '@/lib/masarContent';

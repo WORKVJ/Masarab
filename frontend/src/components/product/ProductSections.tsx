@@ -1,10 +1,10 @@
-import Image from 'next/image';
+import Image from '@/components/SeoImage';
 import Link from 'next/link';
 import { ArrowUpRight, PhoneCall } from 'lucide-react';
 import { CONTACT_INTRO, type Category, type CategoryProduct } from '@/lib/masarContent';
 import { getSiteContact } from '@/lib/siteSettings';
 import type { DetailBlock, DetailSection } from '@/lib/catalog';
-import { quoteHref } from '@/lib/routes';
+import { categoryHref, quoteHref } from '@/lib/routes';
 import { productHref, productLink } from '@/lib/productRoutes';
 import DetailBlocks from './DetailBlocks';
 
@@ -163,7 +163,7 @@ export function MoreProducts({ category, current }: { category: Category; curren
           <h2 className="text-[28px] sm:text-4xl font-black uppercase tracking-[-0.025em] leading-[1.05] text-slate-950">
             More <span className="text-[var(--accent)]">{category.name}</span>
           </h2>
-          <Link href={`/products/${category.slug}`} className="inline-flex items-center gap-1.5 text-sm font-bold text-[var(--accent)] hover:underline underline-offset-4">
+          <Link href={categoryHref(category.slug)} className="inline-flex items-center gap-1.5 text-sm font-bold text-[var(--accent)] hover:underline underline-offset-4">
             All {category.name} <ArrowUpRight className="w-4 h-4" />
           </Link>
         </div>

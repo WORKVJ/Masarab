@@ -4,7 +4,7 @@ import { notFound } from 'next/navigation';
 import { ArrowLeft, ArrowUpRight } from 'lucide-react';
 import { CATEGORIES } from '@/lib/masarContent';
 import { PRODUCT_DETAILS, VALVE_GROUPS, VALVES } from '@/lib/catalog';
-import { categoryHref, quoteHref, SITE_URL } from '@/lib/routes';
+import { categoryHref, quoteHref, SITE_URL, PAGES } from '@/lib/routes';
 import { VALVES_PAGE, productHref, valveHref } from '@/lib/productRoutes';
 import { fitTitle, pageMetadata } from '@/lib/seo';
 import { DIVISION_THEMES, themeColors, themeVars } from '@/lib/divisionThemes';
@@ -47,7 +47,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
       product.name,
     ),
     description: product.description || category.summary,
-    path: `${categoryHref(category.slug)}/${ps}`,
+    path: `/products/${category.slug}/${ps}`,
     image: { url: product.image ?? category.image, alt: `${product.name} — Masar Arabia` },
   });
 }
@@ -60,7 +60,7 @@ export default async function ProductPage({ params }: { params: Promise<Params> 
   const theme = DIVISION_THEMES[category.id];
   const words = product.name.split(' ');
   const last = words.pop();
-  const path = `${categoryHref(category.slug)}/${ps}`;
+  const path = `/products/${category.slug}/${ps}`;
 
   return (
     <>
@@ -74,7 +74,7 @@ export default async function ProductPage({ params }: { params: Promise<Params> 
         }
         intro={detail?.tagline ?? product.description}
         crumbs={[
-          { label: 'Products', href: '/products' },
+          { label: 'Products', href: PAGES.products },
           { label: category.name, href: categoryHref(category.slug) },
           { label: product.name, href: path },
         ]}

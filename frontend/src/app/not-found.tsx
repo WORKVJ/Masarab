@@ -9,6 +9,7 @@ export const metadata: Metadata = {
 import PageHero from '@/components/sections/PageHero';
 import CategoryCards from '@/components/sections/CategoryCards';
 
+import { PAGES } from '@/lib/routes';
 export default function NotFound() {
   return (
     <>
@@ -29,7 +30,7 @@ export default function NotFound() {
           Back to home <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover:rotate-45" />
         </Link>
         <Link
-          href="/products"
+          href={PAGES.products}
           className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-6 py-3 text-sm font-bold text-slate-900 hover:border-sky-300 transition-colors"
         >
           <LayoutGrid className="w-4 h-4 text-[#0d7cae]" /> All products

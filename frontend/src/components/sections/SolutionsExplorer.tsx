@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import Image from 'next/image';
+import Image from '@/components/SeoImage';
 import Link from 'next/link';
 import { categoryHref } from '@/lib/routes';
 import { ArrowUpRight, Check, ChevronLeft, ChevronRight } from 'lucide-react';

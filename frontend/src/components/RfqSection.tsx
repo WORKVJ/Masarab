@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import Image from 'next/image';
+import Image from '@/components/SeoImage';
 import { useRouter } from 'next/navigation';
 import { submitRfq } from '@/lib/api';
 import { CATEGORIES, PRODUCT_RANGE } from '@/lib/masarContent';
@@ -12,6 +12,7 @@ import { Send, CheckCircle2, PhoneCall, AlertCircle, Mail, MapPin, ArrowUpRight,
 import SectionHeader from './sections/SectionHeader';
 import RollText from './motion/RollText';
 
+import { PAGES } from '@/lib/routes';
 const inputCls =
   'w-full px-4 py-3 rounded-xl bg-white border border-slate-200 text-slate-900 text-base sm:text-sm placeholder:text-slate-400 focus:outline-none focus:border-[#0d7cae] focus:ring-4 focus:ring-[#0d7cae]/10 transition';
 const labelCls = 'block text-xs font-bold text-slate-700 mb-1.5';
@@ -119,7 +120,7 @@ export default function RfqSection({ prefilledProduct = '' }: { prefilledProduct
     setEstimatedQuantity('');
     setSpecificationsNotes('');
     setAppliedPrefill('');
-    if (prefilledProduct) router.replace('/contact', { scroll: false });
+    if (prefilledProduct) router.replace(PAGES.contact, { scroll: false });
   };
 
   const contactItems = [

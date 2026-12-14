@@ -26,6 +26,9 @@ from .models import BlogPost
 
 BLOG_TAG = 'blog'
 
+# The website's blog list lives at /blog/<this> (frontend/src/lib/pageUrls.json), so no post may use it.
+RESERVED_SLUGS = {'fire-and-safety-equipment-saudi'}
+
 ALLOWED_TAGS = {
     'p', 'br', 'hr', 'h2', 'h3', 'h4', 'strong', 'b', 'em', 'i', 'u', 's', 'a', 'ul', 'ol', 'li',
     'blockquote', 'code', 'pre', 'img', 'figure', 'figcaption',
@@ -55,7 +58,7 @@ def unique_slug(text: str, exclude_id=None) -> str:
     base = slugify(text)[:200] or 'post'
     slug, n = base, 2
     qs = BlogPost.objects.exclude(pk=exclude_id) if exclude_id else BlogPost.objects.all()
-    while qs.filter(slug=slug).exists():
+    while slug in RESERVED_SLUGS or qs.filter(slug=slug).exists():
         slug = f'{base}-{n}'
         n += 1
     return slug
@@ -197,6 +200,8 @@ class PanelBlogSerializer(serializers.ModelSerializer):
         title = attrs.get('title', inst.title if inst else '')
         if 'slug' in attrs or inst is None:
             slug = slugify(attrs.get('slug') or '')[:220]
+            if slug in RESERVED_SLUGS:
+                raise serializers.ValidationError({'slug': 'This web address is used by the blog page itself — choose another.'})
             if slug and BlogPost.objects.exclude(pk=inst.pk if inst else None).filter(slug=slug).exists():
                 raise serializers.ValidationError({'slug': 'Another post already uses this web address.'})
             attrs['slug'] = slug or unique_slug(title, inst.pk if inst else None)

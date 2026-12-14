@@ -1,5 +1,6 @@
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import PAGE_URLS from './src/lib/pageUrls.json' with { type: 'json' };
 
 /**
  * Permanent redirects from the old masararabia.com (PHP) URLs, so existing Google rankings,
@@ -102,6 +103,13 @@ const LEGACY_VALVES = [
   'triple-duty-check-valve-os-y-type',
 ];
 
+/** Where an old destination lives now, so legacy links take one redirect instead of two. */
+function finalUrl(dest) {
+  if (PAGE_URLS.pages[dest]) return PAGE_URLS.pages[dest];
+  const m = dest.match(/^\/products\/([^/]+)$/);
+  return m && PAGE_URLS.categories[m[1]] ? `/products/${PAGE_URLS.categories[m[1]]}` : dest;
+}
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   // Self-contained server build for the DigitalOcean Droplet (deploy/deploy.sh); Vercel ignores it.
@@ -118,7 +126,10 @@ const nextConfig = {
   },
   async redirects() {
     return [
-      ...LEGACY_REDIRECTS.map(([source, destination]) => ({ source, destination, permanent: true })),
+      // SEO page addresses (src/lib/pageUrls.json): the old address of each page → its new one
+      ...Object.entries(PAGE_URLS.pages).map(([source, destination]) => ({ source, destination, permanent: true })),
+      ...Object.entries(PAGE_URLS.categories).map(([from, to]) => ({ source: `/products/${from}`, destination: `/products/${to}`, permanent: true })),
+      ...LEGACY_REDIRECTS.map(([source, destination]) => ({ source, destination: finalUrl(destination), permanent: true })),
       {
         source: `/:valve(${LEGACY_VALVES.join('|')})`,
         destination: '/products/mechanical/valves/:valve',

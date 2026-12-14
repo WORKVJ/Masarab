@@ -4,7 +4,7 @@
  */
 import { CATEGORIES, PRODUCT_RANGE, type Category } from './masarContent';
 import { PRODUCT_DETAILS, VALVES } from './catalog';
-import { categoryHref, quoteHref, rangeHref } from './routes';
+import { categoryHref, PAGES, quoteHref, rangeHref } from './routes';
 
 /** The valve catalogue is the detail page of Mechanical → "Valves & Actuators". */
 export const VALVES_PAGE = { category: 'mechanical', product: 'Valves & Actuators', slug: 'valves' } as const;
@@ -15,10 +15,11 @@ export function productSlug(categoryId: string, productName: string): string | u
   return PRODUCT_DETAILS.find((d) => d.category === categoryId && d.product === productName)?.slug;
 }
 
-/** /products/<division>/<product> when the product has a detail page, otherwise undefined. */
+/** /products/<division>/<product> when the product has a detail page, otherwise undefined.
+ *  (Product pages keep the division's original slug; only the division page itself moved to its SEO address.) */
 export function productHref(category: Category, productName: string): string | undefined {
   const slug = productSlug(category.id, productName);
-  return slug ? `${categoryHref(category.slug)}/${slug}` : undefined;
+  return slug ? `/products/${category.slug}/${slug}` : undefined;
 }
 
 export const valveHref = (slug: string) => `/products/mechanical/${VALVES_PAGE.slug}/${slug}`;
@@ -30,17 +31,17 @@ export const productLink = (category: Category, productName: string) =>
 /** Every page URL, for the sitemap. */
 export const ALL_ROUTES = [
   '/',
-  '/about',
-  '/products',
+  PAGES.about,
+  PAGES.products,
   ...CATEGORIES.flatMap((c) => [
     categoryHref(c.slug),
     ...c.products.map((p) => productHref(c, p.name)).filter((h): h is string => Boolean(h)),
   ]),
   ...VALVES.map((v) => valveHref(v.slug)),
-  '/product-range',
+  PAGES.productRange,
   ...PRODUCT_RANGE.filter((p) => !p.href).map((p) => rangeHref(p.id)),
-  '/industries',
+  PAGES.industries,
   '/brands',
-  '/clients',
-  '/contact',
+  PAGES.clients,
+  PAGES.contact,
 ];

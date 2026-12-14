@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ArrowLeft, ChevronRight, Clock, Mail, PenLine } from 'lucide-react';
-import { SITE_URL } from '@/lib/routes';
+import { SITE_URL, PAGES } from '@/lib/routes';
 import { pageMetadata } from '@/lib/seo';
 import { formatPostDate, getPost, getPosts } from '@/lib/blog';
 import PostCard from '@/components/blog/PostCard';
@@ -99,13 +99,13 @@ export default async function BlogPostPage({ params }: { params: Promise<Params>
                 Home
               </Link>
               <ChevronRight className="h-3.5 w-3.5" />
-              <Link href="/blog" className="hover:text-[#0d7cae]">
+              <Link href={PAGES.blog} className="hover:text-[#0d7cae]">
                 Blog
               </Link>
               {post.category && (
                 <>
                   <ChevronRight className="h-3.5 w-3.5" />
-                  <Link href={`/blog?category=${encodeURIComponent(post.category)}`} className="hover:text-[#0d7cae]">
+                  <Link href={`${PAGES.blog}?category=${encodeURIComponent(post.category)}`} className="hover:text-[#0d7cae]">
                     {post.category}
                   </Link>
                 </>
@@ -141,7 +141,7 @@ export default async function BlogPostPage({ params }: { params: Promise<Params>
           <div className="blog-body" dangerouslySetInnerHTML={{ __html: post.body }} />
 
           <footer className="mt-14 flex flex-col gap-5 border-t border-slate-200 pt-8 sm:flex-row sm:items-center sm:justify-between">
-            <Link href="/blog" className="inline-flex items-center gap-2 text-sm font-semibold text-slate-700 hover:text-[#0d7cae]">
+            <Link href={PAGES.blog} className="inline-flex items-center gap-2 text-sm font-semibold text-slate-700 hover:text-[#0d7cae]">
               <ArrowLeft className="h-4 w-4" /> All articles
             </Link>
             <div className="flex flex-wrap items-center gap-2 text-sm">
@@ -174,7 +174,7 @@ export default async function BlogPostPage({ params }: { params: Promise<Params>
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="flex items-end justify-between gap-4">
               <h2 className="text-2xl font-black uppercase tracking-tight text-slate-950 sm:text-3xl">More articles</h2>
-              <Link href="/blog" className="text-sm font-semibold text-[#0d7cae] hover:underline">
+              <Link href={PAGES.blog} className="text-sm font-semibold text-[#0d7cae] hover:underline">
                 View all
               </Link>
             </div>

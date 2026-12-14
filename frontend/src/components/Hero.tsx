@@ -9,7 +9,7 @@ import { useRequestQuote } from '@/lib/useRequestQuote';
 import { ABOUT, CATEGORIES, CTA, HOME_SLIDES } from '@/lib/masarContent';
 import { useCycle } from '@/lib/useCycle';
 import { useContact } from '@/components/SiteContactProvider';
-import { categoryHref } from '@/lib/routes';
+import { categoryHref, PAGES } from '@/lib/routes';
 
 export default function Hero() {
   const CONTACT = useContact();
@@ -90,7 +90,7 @@ export default function Hero() {
 
               {/* Secondary Pill Button with Dark Circle & Play Icon */}
               <Link
-                href="/products"
+                href={PAGES.products}
                 className="px-5 sm:px-6 py-2.5 sm:py-3 rounded-full bg-white/10 hover:bg-white/20 border border-white/30 text-white font-bold text-xs sm:text-sm shadow-2xs transition-all hover:scale-[1.02] active:scale-[0.98] cursor-pointer flex items-center gap-2 group"
               >
                 <div className="mx-play-ring relative w-6 h-6 rounded-full bg-white text-slate-950 flex items-center justify-center shrink-0 group-hover:bg-[#0d7cae] group-hover:scale-110 transition-[background-color,scale] duration-300 shadow-2xs">
@@ -463,7 +463,7 @@ function MovingCard6() {
       </div>
 
       {/* Clean Bottom Pill */}
-      <Link href="/contact" className="relative z-10 self-start bg-white/95 rounded-full px-3.5 py-1.5 shadow-sm border border-white flex items-center gap-1.5 text-xs font-normal text-[#0d7cae] hover:bg-white transition-colors">
+      <Link href={PAGES.contact} className="relative z-10 self-start bg-white/95 rounded-full px-3.5 py-1.5 shadow-sm border border-white flex items-center gap-1.5 text-xs font-normal text-[#0d7cae] hover:bg-white transition-colors">
         <span>Request a Quote</span>
         <ArrowUpRight className="w-3 h-3" />
       </Link>

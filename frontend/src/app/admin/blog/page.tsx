@@ -8,6 +8,7 @@ import { api, blogState, type BlogPostData, type Page } from '@/lib/panelApi';
 import { useSession } from '@/components/admin/AdminApp';
 import { btn, Card, cx, ErrorNote, formatDate, inputCls, PageHeader, Spinner, StatusBadge } from '@/components/admin/ui';
 
+import { PAGES } from '@/lib/routes';
 const FILTERS = [
   { value: '', label: 'All' },
   { value: 'published', label: 'Published' },
@@ -62,7 +63,7 @@ export default function BlogListPage() {
         intro="Articles shown on the website at /blog. Drafts stay private until you publish them."
         actions={
           <>
-            <a href="/blog" target="_blank" rel="noopener" className={btn.secondary}>
+            <a href={PAGES.blog} target="_blank" rel="noopener" className={btn.secondary}>
               <ExternalLink className="h-4 w-4" /> View blog
             </a>
             <Link href="/admin/blog/new" className={btn.primary}>

@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ArrowLeft, ArrowUpRight, Check, PhoneCall } from 'lucide-react';
 import { PRODUCT_RANGE, type RangeGroup } from '@/lib/masarContent';
-import { categoryHref, quoteHref, rangeHref, SITE_URL } from '@/lib/routes';
+import { categoryHref, PAGES, quoteHref, rangeHref, SITE_URL } from '@/lib/routes';
 import { fitDescription, fitTitle, pageMetadata } from '@/lib/seo';
 import { getSiteContact } from '@/lib/siteSettings';
 import PageHero from '@/components/sections/PageHero';
@@ -23,15 +23,15 @@ const GROUP_LABEL: Record<RangeGroup, string> = {
 };
 
 /** Lines with their own page here (the fan lines open the Cooling Solutions product page instead). */
-const PAGES = PRODUCT_RANGE.filter((p) => !p.href);
+const RANGE_PAGES = PRODUCT_RANGE.filter((p) => !p.href);
 
 /** One page per Product Range line (all pre-rendered). */
 export function generateStaticParams(): Params[] {
-  return PAGES.map((p) => ({ id: p.id }));
+  return RANGE_PAGES.map((p) => ({ id: p.id }));
 }
 export const dynamicParams = false;
 
-const find = (id: string) => PAGES.find((p) => p.id === id);
+const find = (id: string) => RANGE_PAGES.find((p) => p.id === id);
 
 export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
   const p = find((await params).id);
@@ -73,7 +73,7 @@ export default async function RangeProductPage({ params }: { params: Promise<Par
               : `${p.name} — part of the Masar Arabia product range of pipes, fittings and valves. Contact us for sizes, specifications and pricing.`
         }
         crumbs={[
-          { label: 'Product Range', href: '/product-range' },
+          { label: 'Product Range', href: PAGES.productRange },
           { label: p.name, href: rangeHref(p.id) },
         ]}
         image={p.image ? { src: p.image, alt: p.name } : undefined}
@@ -91,7 +91,7 @@ export default async function RangeProductPage({ params }: { params: Promise<Par
         >
           <PhoneCall className="w-4 h-4 text-[#0d7cae]" /> {CONTACT.phoneDisplay}
         </a>
-        <Link href="/product-range" className="inline-flex items-center gap-2 px-2 py-3 text-sm font-bold text-[#0d7cae]">
+        <Link href={PAGES.productRange} className="inline-flex items-center gap-2 px-2 py-3 text-sm font-bold text-[#0d7cae]">
           <ArrowLeft className="w-4 h-4" /> All products
         </Link>
         {p.more && (

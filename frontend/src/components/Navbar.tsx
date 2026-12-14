@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useEffect, useRef, useLayoutEffect } from 'react';
-import Image from 'next/image';
+import Image from '@/components/SeoImage';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import {
@@ -11,7 +11,7 @@ import {
 import { CATEGORIES } from '@/lib/masarContent';
 import { useContact } from '@/components/SiteContactProvider';
 import { DIVISION_THEMES } from '@/lib/divisionThemes';
-import { NAV, categoryHref, isActive } from '@/lib/routes';
+import { NAV, categoryHref, isActive, PAGES } from '@/lib/routes';
 import RollText from '@/components/motion/RollText';
 
 /** One-line summary per division in the Products dropdown (icon + colour come from the division themes). */
@@ -29,18 +29,18 @@ export default function Navbar() {
   const CONTACT = useContact();
   const pathname = usePathname() || '/';
   // on a division page the quote buttons take that division's colour
-  const division = CATEGORIES.find((c) => pathname === categoryHref(c.slug) || pathname.startsWith(`${categoryHref(c.slug)}/`));
+  const division = CATEGORIES.find((c) => pathname === categoryHref(c.slug) || pathname.startsWith(`/products/${c.slug}/`));
   const quoteStyle = division ? { background: DIVISION_THEMES[division.id]?.accent } : undefined;
   const [solutionsOpen, setSolutionsOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   // Home (video hero) and division pages open on a dark header: show the white logo until the bar docks
   const darkTop = pathname === '/' || pathname.startsWith('/products/');
-  const logoSrc = darkTop && !isScrolled ? '/images/logo-white.png' : '/images/logo-dark.png';
+  const logoSrc = darkTop && !isScrolled ? '/images/masar-arabia-logo-cooling-equipment-suppliers-in-saudi.png' : '/images/logo-dark.png';
   const [pill, setPill] = useState({ x: 0, width: 0 });
   const navRef = useRef<HTMLElement>(null);
   const linkRefs = useRef<Record<string, HTMLElement | null>>({});
-  const activeHref = NAV.find((n) => isActive(pathname, n.href))?.href ?? '';
+  const activeHref = NAV.find((n) => isActive(pathname, n.href, n.section))?.href ?? '';
 
   // Close menus whenever the page changes
   const [lastPath, setLastPath] = useState(pathname);
@@ -221,7 +221,7 @@ export default function Navbar() {
                             );
                           })}
                           <Link
-                            href="/products"
+                            href={PAGES.products}
                             className="mt-1 flex items-center justify-center gap-2 rounded-xl bg-[#0d7cae] hover:bg-[#0b6a95] text-white text-xs font-bold py-2.5 transition-colors"
                           >
                             <LayoutGrid className="w-3.5 h-3.5" /> All products
@@ -237,7 +237,7 @@ export default function Navbar() {
 
           <div className="shrink-0 flex items-center pointer-events-auto">
             <Link
-              href="/contact"
+              href={PAGES.contact}
               style={quoteStyle}
               className="group flex items-center gap-1.5 bg-[#0d7cae] hover:bg-[#0b6a95] text-white px-4 sm:px-5 py-2 rounded-full text-xs font-normal shadow-md shadow-[#0d7cae]/25 transition-all transform hover:scale-[1.02] active:scale-[0.98] whitespace-nowrap"
             >
@@ -261,7 +261,7 @@ export default function Navbar() {
 
           <div className="flex items-center gap-2">
             <Link
-              href="/contact"
+              href={PAGES.contact}
               style={quoteStyle}
               className="flex items-center gap-1.5 h-10 bg-[#0d7cae] text-white px-4 rounded-full text-[13px] font-bold shadow-[0_8px_20px_-8px_rgba(13,124,174,0.8)] active:scale-95 transition-transform"
             >
@@ -296,7 +296,7 @@ export default function Navbar() {
 
           <nav className="flex-1 overflow-y-auto px-5 py-4" aria-label="Mobile">
             {[{ href: '/', label: 'Home' }, ...NAV].map((l, i) => {
-              const on = l.href === '/' ? pathname === '/' : isActive(pathname, l.href);
+              const on = l.href === '/' ? pathname === '/' : isActive(pathname, l.href, 'section' in l ? l.section : undefined);
               return (
                 <Link
                   key={l.href}
@@ -326,7 +326,7 @@ export default function Navbar() {
               </a>
             </div>
             <Link
-              href="/contact"
+              href={PAGES.contact}
               onClick={() => setMobileMenuOpen(false)}
               className="w-full h-12 rounded-2xl bg-[#0d7cae] text-white text-sm font-bold shadow-md shadow-[#0d7cae]/25 flex items-center justify-center gap-2"
             >

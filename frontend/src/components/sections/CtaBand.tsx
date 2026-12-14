@@ -1,7 +1,7 @@
 'use client';
 
 import { useRef } from 'react';
-import Image from 'next/image';
+import Image from '@/components/SeoImage';
 import { ArrowUpRight, CheckCircle2, PhoneCall } from 'lucide-react';
 import { CTA } from '@/lib/masarContent';
 import { useContact } from '@/components/SiteContactProvider';
