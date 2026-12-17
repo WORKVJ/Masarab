@@ -17,7 +17,7 @@ export const CONTACT = {
   email: 'info@masararabia.com',
   mapUrl: 'https://maps.app.goo.gl/RAB2YFVWJQF3d8QG6',
   map2Url: 'https://www.google.com/maps/search/?api=1&query=Dammam%2C+Eastern+Province%2C+Saudi+Arabia',
-  facebook: 'https://www.facebook.com/people/Masar-Arabia/100091987398412/',
+  facebook: 'https://www.facebook.com/masar.arabia.3',
   instagram: 'https://www.instagram.com/masararabia/',
 };
 

@@ -86,6 +86,7 @@ export default async function RootLayout({
       <head>
         {/* Runs before first paint: skip the branded loader if it was already seen this session */}
         <script dangerouslySetInnerHTML={{ __html: PRELOADER_HEAD_SCRIPT }} />
+        <GoogleAnalytics />
       </head>
       {/* suppressHydrationWarning: browser extensions (Grammarly, password managers, ColorZilla …) add
           attributes to <body> before React hydrates; this ignores only <body>'s own attributes */}
@@ -110,7 +111,6 @@ export default async function RootLayout({
               <>
                 <MotionRoot />
                 <ChatContact />
-                <GoogleAnalytics />
               </>
             }
           >

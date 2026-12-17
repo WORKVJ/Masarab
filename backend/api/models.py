@@ -83,7 +83,7 @@ class SiteSettings(models.Model):
     map_url_2 = models.URLField(blank=True, default='https://www.google.com/maps/search/?api=1&query=Dammam%2C+Eastern+Province%2C+Saudi+Arabia')
     whatsapp = models.CharField(max_length=40, blank=True, default='+966 56 595 7433', help_text="Number with country code, e.g. +966 55 123 4567")
     working_hours = models.CharField(max_length=150, blank=True, help_text="e.g. Sun – Thu, 8:00 AM – 5:00 PM")
-    facebook = models.URLField(blank=True, default='https://www.facebook.com/people/Masar-Arabia/100091987398412/')
+    facebook = models.URLField(blank=True, default='https://www.facebook.com/masar.arabia.3')
     instagram = models.URLField(blank=True, default='https://www.instagram.com/masararabia/')
     linkedin = models.URLField(blank=True)
     contact_intro = models.TextField(
